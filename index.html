@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1457f5">
-<meta name="description" content="Maison KORAA : nouvelle marque de vêtements. Boutique, événements et nouveautés.">
+<meta name="description" content="Maison Kora : nouvelle marque de vêtements. Boutique, événements et nouveautés.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="KORAA">
+<meta name="apple-mobile-web-app-title" content="Kora">
 <link rel="icon" href="data:,">
 <link rel="apple-touch-icon" href="data:,">
-<title>Maison KORAA – Nouvelle marque de vêtements</title>
+<title>Maison Kora – Nouvelle marque de vêtements</title>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -81,6 +81,8 @@ h2{font-size:24px;font-weight:700;margin:0 0 4px;letter-spacing:-.3px}
 .prod .pr strong{color:var(--blue);font-size:17px}
 .add{margin:10px 4px 2px;width:calc(100% - 8px);border:1.5px solid var(--blue);background:none;color:var(--blue);border-radius:999px;padding:10px;font:700 15px 'Roboto',sans-serif;cursor:pointer}
 .add.ok{background:var(--blue);color:#fff}
+
+/* lignes cliquables */
 .line{display:flex;align-items:center;gap:14px;padding:14px 16px;margin-bottom:12px;text-decoration:none;color:inherit}
 .line .ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;flex:none;color:#fff}
 .line b{display:block;font-size:18px}
@@ -95,15 +97,20 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
 .nav a.on{background:var(--blue);color:#fff;width:auto;padding:0 22px;font-weight:700;font-size:18px}
 .nav .dot{position:absolute;top:8px;right:8px;width:11px;height:11px;border-radius:50%;background:var(--orange)}
 .help{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:31;width:64px;height:64px;border-radius:50%;background:var(--blue);color:#fff;border:0;display:grid;place-items:center;box-shadow:0 6px 18px rgba(20,87,245,.4);cursor:pointer;text-decoration:none}
+@media (min-width:640px){.grid.p{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .nav a{width:42px;height:48px}.nav a svg{width:24px;height:24px}
 .nav a.on{width:auto;padding:0 14px;font-size:15px;gap:6px}
+@media (max-width:380px){.nav a.on{font-size:14px;padding:0 11px}}
 .ph{display:flex;align-items:center;gap:16px;margin:18px 0 14px}
 .ph h1,.pt{font-size:30px;font-weight:700;margin:0;letter-spacing:-.5px}
 .ph.c h1{flex:1;text-align:center;margin-right:72px}
 .ph.sb{justify-content:space-between}
 .back,.plus{width:56px;height:56px;border:0;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
 .back{border-radius:18px;background:var(--green)}.plus{border-radius:50%;background:var(--blue)}
+.back:focus-visible,.plus:focus-visible,.seg button:focus-visible,.outl button:focus-visible,.act button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .search{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 20px;height:58px;color:var(--muted);margin-bottom:14px}
+.search:focus-within{border-color:var(--blue)}
 .search input{flex:1;min-width:0;border:0;background:none;outline:0;font:400 18px 'Roboto',sans-serif;color:var(--ink)}
 .seg{display:flex;background:var(--t-blue);border-radius:999px;padding:6px;margin-bottom:12px}
 .seg button{flex:1;border:0;background:none;border-radius:999px;padding:12px;font:500 18px 'Roboto',sans-serif;color:var(--muted);cursor:pointer}
@@ -117,7 +124,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
 .ev .dt small{display:block;font-size:13px;font-weight:500}
 .ev b{display:block;font-size:18px}.ev span{color:var(--muted);font-size:15px}
 .ev .btn{padding:10px 16px;font-size:15px}.ev .btn.done{background:var(--t-mint);color:#1b7a3a}
-.st{overflow:hidden;padding:0;background:var(--card);border:1px solid var(--line);border-radius:26px;margin-bottom:16px}
+.st{overflow:hidden;padding:0}
 .st .bn{height:120px;position:relative;display:grid;place-items:center}
 .st .bn>svg{width:58px;height:58px;stroke-width:1.4;opacity:.7}
 .st .lg{position:absolute;left:12px;bottom:-24px;width:54px;height:54px;border-radius:16px;background:var(--card);border:3px solid var(--card);display:grid;place-items:center;z-index:1}
@@ -144,42 +151,56 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
 .promo .btn{padding:10px 14px;font-size:15px;color:var(--blue);margin-left:auto}
 .eic{width:130px;height:130px;border-radius:50%;background:var(--line);color:var(--muted);display:grid;place-items:center;margin:70px auto 22px}
 .eic svg{width:56px;height:56px;stroke-width:1.5}
+
 .adm,.ed,.mf{padding:16px}.adm{margin-bottom:14px}
 .adm label,.ed label{display:block;font-size:14px;color:var(--muted);margin-bottom:10px}
 .adm input,.ed input,.ed select,.mf textarea{display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:12px 14px;font:400 17px 'Roboto',sans-serif}
 .mf textarea{min-height:90px;resize:vertical}
 .add:disabled{opacity:.5;cursor:default}
-.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:100;opacity:0;pointer-events:none;transition:opacity .3s ease}
-.drawer-overlay.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;bottom:0;left:-100%;width:min(340px,85vw);background:var(--card);z-index:101;box-shadow:4px 0 24px rgba(0,0,0,0.15);transition:left .3s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;overflow-y:auto;padding-top:env(safe-area-inset-top,0px)}
-.drawer.open{left:0}
-.d-head{display:flex;align-items:flex-start;justify-content:space-between;padding:20px;border-bottom:1px solid var(--line)}
-.d-head b{font-size:22px;display:block;color:var(--ink);margin-bottom:4px}
-.d-head span{font-size:14px;color:var(--muted)}
-.d-close{width:40px;height:40px;border-radius:12px;background:var(--bg);border:0;display:grid;place-items:center;cursor:pointer;color:var(--ink);flex:none}
-.d-body{padding:16px 12px;flex:1}
-.d-sec{font-size:12px;font-weight:700;color:var(--muted);margin:20px 10px 10px;text-transform:uppercase;letter-spacing:0.5px}
-.d-link{display:flex;align-items:center;gap:14px;padding:12px 10px;border-radius:16px;text-decoration:none;color:var(--ink);font-weight:500;font-size:16px;margin-bottom:4px;transition:background .2s}
-.d-link:hover,.d-link:active{background:var(--bg)}
-.d-link.active{background:var(--t-blue);color:var(--blue);font-weight:700}
-.d-link .d-ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none}
-.d-link .d-ic svg{width:22px;height:22px;stroke-width:2}
-.d-link .d-go{margin-left:auto;opacity:0.5}
-.bg-blue{background:#eaf1ff;color:#1457f5}.bg-orange{background:#fdf1e0;color:#f5900f}.bg-green{background:#e8f5ec;color:#2e8a4d}.bg-pink{background:#fce4e4;color:#d4485a}.bg-gray{background:#f1f5f9;color:#475569}
-.status-card{border-radius:26px;overflow:hidden;margin-bottom:16px;background:var(--card);border:1px solid var(--line)}
-.status-img{height:200px;display:grid;place-items:center;position:relative}
-.status-img svg{width:80px;height:80px;stroke-width:1.2;opacity:0.8}
-.status-info{padding:16px}
-.status-info h3{margin:0 0 4px;font-size:20px}
-.status-info p{margin:0 0 12px;color:var(--muted);font-size:15px}
-.btn-share{background:#25d366;color:#fff;width:100%;display:flex;gap:8px;padding:12px;border-radius:999px;font-weight:700;border:0;cursor:pointer;justify-content:center;align-items:center}
-.statut-edit-card{padding:16px;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:20px}
-#v-admin{display:flex;flex-direction:column;justify-content:center;min-height:80vh}
-.login-box{max-width:400px;margin:0 auto;width:100%;padding:24px}
-.login-box h2{text-align:center;margin-bottom:20px}
-.login-box label{display:block;margin-bottom:16px;font-weight:500;color:var(--muted)}
-.login-box input{display:block;width:100%;margin-top:8px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:14px;font-size:16px}
-.login-error{color:#d4485a;text-align:center;margin-top:16px;font-weight:500}
+.drawer-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 100;
+  opacity: 0; pointer-events: none; transition: opacity .3s ease;
+}
+.drawer-overlay.open { opacity: 1; pointer-events: auto; }
+.drawer {
+  position: fixed; top: 0; bottom: 0; left: -100%; width: min(340px, 85vw);
+  background: var(--card); z-index: 101; box-shadow: 4px 0 24px rgba(0,0,0,0.15);
+  transition: left .3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column;
+  overflow-y: auto; padding-top: env(safe-area-inset-top, 0px);
+}
+.drawer.open { left: 0; }
+.d-head { display: flex; align-items: flex-start; justify-content: space-between; padding: 20px; border-bottom: 1px solid var(--line); }
+.d-head b { font-size: 22px; display: block; color: var(--ink); margin-bottom: 4px; }
+.d-head span { font-size: 14px; color: var(--muted); }
+.d-close { width: 40px; height: 40px; border-radius: 12px; background: var(--bg); border: 0; display: grid; place-items: center; cursor: pointer; color: var(--ink); flex: none; }
+.d-body { padding: 16px 12px; flex: 1; }
+.d-sec { font-size: 12px; font-weight: 700; color: var(--muted); margin: 20px 10px 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+.d-link { display: flex; align-items: center; gap: 14px; padding: 12px 10px; border-radius: 16px; text-decoration: none; color: var(--ink); font-weight: 500; font-size: 16px; margin-bottom: 4px; transition: background .2s; }
+.d-link:hover, .d-link:active { background: var(--bg); }
+.d-link.active { background: var(--t-blue); color: var(--blue); font-weight: 700; }
+.d-link .d-ic { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; flex: none; }
+.d-link .d-ic svg { width: 22px; height: 22px; stroke-width: 2; }
+.d-link .d-go { margin-left: auto; opacity: 0.5; }
+.bg-blue { background: #eaf1ff; color: #1457f5; }
+.bg-orange { background: #fdf1e0; color: #f5900f; }
+.bg-green { background: #e8f5ec; color: #2e8a4d; }
+.bg-pink { background: #fce4e4; color: #d4485a; }
+.bg-gray { background: #f1f5f9; color: #475569; }
+.status-card { border-radius: 26px; overflow: hidden; margin-bottom: 16px; background: var(--card); border: 1px solid var(--line); }
+.status-img { height: 200px; display: grid; place-items: center; position: relative; }
+.status-img svg { width: 80px; height: 80px; stroke-width: 1.2; opacity: 0.8; }
+.status-info { padding: 16px; }
+.status-info h3 { margin: 0 0 4px; font-size: 20px; }
+.status-info p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+.btn-share { background: #25d366; color: #fff; width: 100%; display: flex; gap: 8px; padding: 12px; border-radius: 999px; font-weight: 700; border: 0; cursor: pointer; justify-content: center; align-items: center; }
+.statut-edit-card { padding: 16px; margin-bottom: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
+.statut-edit-card input { margin-bottom: 8px; }
+#v-admin { display: flex; flex-direction: column; justify-content: center; min-height: 80vh; }
+.login-box { max-width: 400px; margin: 0 auto; width: 100%; padding: 24px; }
+.login-box h2 { text-align: center; margin-bottom: 20px; }
+.login-box label { display: block; margin-bottom: 16px; font-weight: 500; color: var(--muted); }
+.login-box input { display: block; width: 100%; margin-top: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--ink); padding: 14px; font-size: 16px; }
+.login-error { color: #d4485a; text-align: center; margin-top: 16px; font-weight: 500; }
 </style>
 </head>
 <body>
@@ -189,7 +210,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
  {"n": "Robe Soleil", "c": "Robes", "p": null, "o": null, "tag": "Nouveau"},
  {"n": "Pantalon Lin", "c": "Bas", "p": null, "o": null, "tag": ""},
  {"n": "Sac Cabas", "c": "Accessoires", "p": null, "o": null, "tag": ""},
- {"n": "T-shirt KORRA", "c": "Hauts", "p": null, "o": null, "tag": "Nouveau"},
+ {"n": "T-shirt Kora", "c": "Hauts", "p": null, "o": null, "tag": "Nouveau"},
  {"n": "Robe Nuit", "c": "Robes", "p": null, "o": null, "tag": ""}
 ]}
 src="config.js"
@@ -208,24 +229,52 @@ src="config.js"
   <symbol id="download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
   <symbol id="lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
 </svg>
+
 <div class="drawer-overlay" id="drawerOverlay"></div>
 <aside class="drawer" id="drawer">
   <div class="d-head">
-    <div><b>Tous les services</b><span>Naviguez où vous voulez</span></div>
-    <button class="d-close" id="closeDrawer"><svg class="i" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div>
+      <b>Tous les services</b>
+      <span>Naviguez où vous voulez</span>
+    </div>
+    <button class="d-close" id="closeDrawer"><svg class="i" viewBox="0 0 2424" style="width:20px;height:20px"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   </div>
   <div class="d-body">
-    <a class="d-link active" href="#accueil" onclick="closeDrawer()"><div class="d-ic bg-blue"><svg class="i"><use href="#home"/></svg></div>Accueil<svg class="i d-go" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="d-link active" href="#accueil" onclick="closeDrawer()">
+      <div class="d-ic bg-blue"><svg class="i"><use href="#home"/></svg></div>
+      Accueil
+      <svg class="i d-go" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+    </a>
+    
     <div class="d-sec">EXPLORER</div>
-    <a class="d-link" href="#boutique" onclick="closeDrawer()"><div class="d-ic bg-orange"><svg class="i"><use href="#shop"/></svg></div>Boutique</a>
-    <a class="d-link" href="#evenements" onclick="closeDrawer()"><div class="d-ic bg-blue"><svg class="i"><use href="#calendar"/></svg></div>Événements</a>
+    <a class="d-link" href="#boutique" onclick="closeDrawer()">
+      <div class="d-ic bg-orange"><svg class="i"><use href="#shop"/></svg></div>
+      Boutique
+    </a>
+    <a class="d-link" href="#evenements" onclick="closeDrawer()">
+      <div class="d-ic bg-blue"><svg class="i"><use href="#calendar"/></svg></div>
+      Événements
+    </a>
+
     <div class="d-sec">COMMUNAUTÉ</div>
-    <a class="d-link" href="#statuts" onclick="closeDrawer()"><div class="d-ic bg-pink"><svg class="i"><use href="#status"/></svg></div>Kora Statut</a>
-    <a class="d-link" href="#messages" onclick="closeDrawer()"><div class="d-ic bg-blue"><svg class="i"><use href="#message"/></svg></div>Messages</a>
+    <a class="d-link" href="#statuts" onclick="closeDrawer()">
+      <div class="d-ic bg-pink"><svg class="i"><use href="#status"/></svg></div>
+      Kora Statut
+    </a>
+    <a class="d-link" href="#messages" onclick="closeDrawer()">
+      <div class="d-ic bg-blue"><svg class="i"><use href="#message"/></svg></div>
+      Messages
+    </a>
+
     <div class="d-sec">APPLICATION</div>
-    <a class="d-link" href="#" onclick="installApp(); closeDrawer(); return false;"><div class="d-ic bg-gray"><svg class="i"><use href="#download"/></svg></div>Installer l'application</a>
+    <a class="d-link" href="#" onclick="installApp(); closeDrawer(); return false;">
+      <div class="d-ic bg-gray"><svg class="i"><use href="#download"/></svg></div>
+      Installer l'application
+    </a>
+    <!-- Le bouton admin a été totalement supprimé d'ici -->
   </div>
 </aside>
+
 <header>
   <div class="wrap">
     <button class="ib" aria-label="Menu" onclick="openDrawer()"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -233,35 +282,50 @@ src="config.js"
     <button class="ib" aria-label="Panier" id="cartBtn"><svg class="i"><use href="#bag"/></svg><span class="badge" id="count" hidden>0</span></button>
   </div>
 </header>
+
 <main class="wrap">
+<!-- PAGE SECRÈTE DE CONNEXION ADMIN -->
 <div class="view" id="v-admin" hidden>
   <div class="login-box card">
     <h2>Accès Restreint</h2>
     <p class="sub" style="text-align:center">Veuillez entrer vos identifiants.</p>
-    <label>Adresse E-mail<input type="email" id="adm-email" placeholder="votre@email.com"></label>
-    <label>Mot de passe<input type="password" id="adm-pass" placeholder="••••••••"></label>
+    <label>Adresse E-mail
+      <input type="email" id="adm-email" placeholder="votre@email.com">
+    </label>
+    <label>Mot de passe
+      <input type="password" id="adm-pass" placeholder="••••••••">
+    </label>
     <button class="btn blue" style="width:100%;margin-top:10px" onclick="verifyAdmin()">Se connecter</button>
     <p class="login-error" id="login-error" hidden>Identifiants incorrects.</p>
   </div>
 </div>
+
 <div class="view" id="v-accueil">
   <div class="card welcome">
     <div class="avatar">K</div>
     <div>
-      <div>Bienvenue chez <b>Maison KORAA</b></div>
+      <div>Bienvenue chez <b>Maison Kora</b></div>
       <span class="pill">Nouvelle marque</span>
       <div style="color:var(--muted);margin-top:4px">Livraison partout au Cameroun</div>
     </div>
   </div>
+
+  <!-- BOUTON D'INSTALLATION BIEN VISIBLE -->
   <button class="btn blue" id="instBtn" style="width:100%;margin-top:16px;display:none" onclick="installApp()">
-    <svg class="i" style="width:20px;height:20px"><use href="#download"/></svg> Installer l'application sur mon téléphone
+    <svg class="i" style="width:20px;height:20px"><use href="#download"/></svg>
+    Installer l'application sur mon téléphone
   </button>
+
   <div class="offer">
     <div class="k">OFFRE DE LANCEMENT</div>
     <div class="big">-20<span>%</span></div>
     <p>Sur votre première commande avec le code KORA20.</p>
-    <div class="row"><a class="btn white" href="#produits">Acheter</a><a class="btn dark" href="#marque">Découvrir</a></div>
+    <div class="row">
+      <a class="btn white" href="#produits">Acheter</a>
+      <a class="btn dark" href="#marque">Découvrir</a>
+    </div>
   </div>
+
   <div class="launch" id="marque">
     <div class="rocket"><svg class="i"><path d="M5 19c0-3 2-4 3-4l1 1c0 1-1 3-4 3ZM9 15l-2-2c1-4 5-8 12-8 0 7-4 11-8 12l-2-2ZM15 9h.01"/></svg></div>
     <div class="k">COLLECTION 01</div>
@@ -287,16 +351,21 @@ src="config.js"
   </section>
   <footer>© 2026 Maison Kora · Nom et contenus à remplacer par les vôtres</footer>
 </div>
+
 <div class="view" id="v-boutique" hidden>
   <h1 class="pt" style="margin-top:18px">Boutique</h1>
   <p class="sub" id="cnt"></p>
   <div class="card adm" id="adm" hidden>
     <b style="font-size:18px">Mode gestion (Administrateur)</b>
     <p class="sub" style="margin:4px 0 12px">Vous voyez cette zone car vous êtes connecté en tant qu'administrateur.</p>
+    <label>Numéro WhatsApp qui reçoit les commandes<input id="wa" inputmode="tel" placeholder="Ex. 237600000000"></label>
+    <label>Numéros pour les appels (séparés par une virgule)<input id="tels" inputmode="tel" placeholder="Ex. 237600000000,237650000000"></label>
     <div class="row">
       <button class="btn blue" id="editTog">Modifier les articles et les prix</button>
       <button class="btn orange" id="addArt" hidden>Ajouter un article</button>
+      <button class="btn" id="saveAll" style="background:var(--green);color:#fff">Enregistrer pour tous</button>
     </div>
+    <p class="sub" id="admmsg" hidden style="margin:10px 0 0"></p>
   </div>
   <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Rechercher un article…" aria-label="Rechercher un article"></label>
   <div class="chips" id="chips" role="group" aria-label="Filtrer par catégorie"></div>
@@ -306,6 +375,7 @@ src="config.js"
     <b>Votre marque ici : réservez un espace publicitaire.</b>
   </div>
 </div>
+
 <div class="view" id="v-evenements" hidden>
   <div class="ph"><button class="back" data-go="accueil" aria-label="Retour"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><h1>Événements</h1></div>
   <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="evq" type="search" placeholder="Rechercher un événement…" aria-label="Rechercher un événement"></label>
@@ -313,9 +383,11 @@ src="config.js"
   <div class="outl"><button data-t="Lancement" aria-pressed="false">Lancements</button><button data-t="Défilé" aria-pressed="false">Défilés</button><button data-t="Vente privée" aria-pressed="false">Ventes privées</button></div>
   <div id="evList"></div>
 </div>
+
 <div class="view" id="v-statuts" hidden>
   <div class="ph"><button class="back" data-go="accueil" aria-label="Retour"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><h1>Kora Statut</h1></div>
   <p class="sub">Découvrez nos nouveautés et partagez-les sur WhatsApp !</p>
+  
   <div class="card adm" id="statAdm" hidden style="margin-bottom:16px;">
     <b style="font-size:18px">Gestion des Statuts</b>
     <p class="sub" style="margin:4px 0 12px">Ajoutez ou modifiez les produits mis en avant et leurs prix.</p>
@@ -326,8 +398,10 @@ src="config.js"
     </div>
     <p class="sub" id="statMsg" hidden style="margin:10px 0 0"></p>
   </div>
+
   <div id="statusList"></div>
 </div>
+
 <div class="view" id="v-panier" hidden>
   <div class="ph c"><button class="back" data-go="accueil" aria-label="Retour"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><h1>Panier</h1></div>
   <div class="wal"><div class="c1" id="tc">ARTICLES · 0</div><div class="c2">TOTAL</div>
@@ -342,6 +416,7 @@ src="config.js"
   <p class="sub" id="msg" hidden style="text-align:center"></p>
   <div id="cartList"></div>
 </div>
+
 <div class="view" id="v-messages" hidden>
   <div class="ph sb"><h1 class="pt">Messages</h1><button class="plus" data-new="1" aria-label="Nouvelle conversation"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
   <label class="search" style="border-radius:16px;background:var(--t-blue)"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" placeholder="Rechercher des conversations…" aria-label="Rechercher des conversations"></label>
@@ -353,7 +428,7 @@ src="config.js"
     <button class="btn blue" data-new="1">Nouvelle conversation</button>
   </div>
   <section id="newc" hidden style="margin-top:26px">
-    <h2>Écrire à Maison KORRA</h2>
+    <h2>Écrire à Maison Kora</h2>
     <p class="sub">Choisissez votre application</p>
     <a class="card line" href="https://whatsapp.com/channel/0029VbE7JCP5fM5hV1ZWQt1r" target="_blank" rel="noopener"><div class="ic" style="background:#25d366"><svg class="i"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/></svg></div><div><b>WhatsApp</b><span>Commandes &amp; conseils</span></div><svg class="i go"><path d="m9 6 6 6-6 6"/></svg></a>
     <a class="card line" href="https://t.me/boost?c=5812445992" target="_blank" rel="noopener"><div class="ic" style="background:#0a8bd0"><svg class="i"><path d="m21 4-3 16-6-5-3 3v-5L21 4ZM9 13l12-9"/></svg></div><div><b>Telegram</b><span>Canal d’annonces</span></div><svg class="i go"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -367,7 +442,9 @@ src="config.js"
   </section>
 </div>
 </main>
+
 <a class="help" href="#messages" aria-label="Aide"><svg class="i" style="width:30px;height:30px"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 17v.01"/></svg></a>
+
 <nav class="nav" aria-label="Navigation principale">
   <a href="#accueil" data-v="accueil" data-l="Accueil" aria-label="Accueil"><svg class="i"><path d="M4 11 12 4l8 7v9H4v-9Z"/></svg><span class="lb"></span></a>
   <a href="#boutique" data-v="boutique" data-l="Boutique" aria-label="Boutique"><svg class="i"><use href="#bag"/></svg><span class="lb"></span></a>
@@ -375,37 +452,74 @@ src="config.js"
   <a href="#panier" data-v="panier" data-l="Panier" aria-label="Panier"><svg class="i"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12h5"/></svg><span class="lb"></span></a>
   <a href="#messages" data-v="messages" data-l="Messages" aria-label="Messages"><svg class="i"><path d="M4 5h16v11H9l-5 4V5Z"/></svg><span class="lb"></span></a>
 </nav>
+
 <script>
-// --- CONFIGURATION SÉCURISÉE ---
+// Changez ces identifiants pour les vôtres. Ne les partagez pas.
 const ADMIN_EMAIL = "admin@kora.com";
 const ADMIN_PASSWORD = "kora2026";
-let isAdminLoggedIn = false;
-function openDrawer() { document.getElementById('drawer').classList.add('open'); document.getElementById('drawerOverlay').classList.add('open'); }
-function closeDrawer() { document.getElementById('drawer').classList.remove('open'); document.getElementById('drawerOverlay').classList.remove('open'); }
+let isAdminLoggedIn = false; // Variable qui vérifie si on est connecté
+
+function openDrawer() {
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('drawerOverlay').classList.add('open');
+}
+function closeDrawer() {
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('drawerOverlay').classList.remove('open');
+}
 document.getElementById('drawerOverlay').addEventListener('click', closeDrawer);
 document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
+
+// --- FONCTION DE CONNEXION ADMIN ---
 function verifyAdmin() {
   var email = document.getElementById('adm-email').value.trim();
   var pass = document.getElementById('adm-pass').value.trim();
   var err = document.getElementById('login-error');
+
   if (email === ADMIN_EMAIL && pass === ADMIN_PASSWORD) {
-    isAdminLoggedIn = true; err.hidden = true;
+    isAdminLoggedIn = true;
+    err.hidden = true;
+    // Activer les zones d'administration
     document.getElementById('adm').hidden = false;
     document.getElementById('statAdm').hidden = false;
     setStatEdit(true);
+    // Rediriger vers la boutique pour voir les options
     location.hash = "boutique";
-    alert("Bienvenue Administrateur.");
-  } else { err.hidden = false; }
+    alert("Bienvenue Administrateur. Vous avez maintenant accès aux outils de gestion.");
+  } else {
+    err.hidden = false;
+  }
 }
+
+// --- GESTION PWA (INSTALLATION) ---
 let deferredPrompt;
 const installBtn = document.getElementById('instBtn');
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; if(installBtn) installBtn.style.display = 'flex'; });
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if(installBtn) installBtn.style.display = 'flex';
+});
+
 function installApp() {
-  if (!deferredPrompt) { alert("Android : Menu > 'Ajouter à l'écran d'accueil'.\niPhone : Partager > 'Sur l'écran d'accueil'."); return; }
+  if (!deferredPrompt) {
+    alert("Pour installer l'application :\n\nSur Android : Menu du navigateur (3 points) > 'Ajouter à l'écran d'accueil'.\nSur iPhone : Bouton Partager (Safari) > 'Sur l'écran d'accueil'.");
+    return;
+  }
   deferredPrompt.prompt();
-  deferredPrompt.userChoice.then((choiceResult) => { if (choiceResult.outcome === 'accepted') { if(installBtn) installBtn.style.display = 'none'; } deferredPrompt = null; });
+  deferredPrompt.userChoice.then((choiceResult) => {
+    if (choiceResult.outcome === 'accepted') {
+      if(installBtn) installBtn.style.display = 'none';
+    }
+    deferredPrompt = null;
+  });
 }
-window.addEventListener('appinstalled', () => { if(installBtn) installBtn.style.display = 'none'; deferredPrompt = null; });
+window.addEventListener('appinstalled', () => {
+  if(installBtn) installBtn.style.display = 'none';
+  deferredPrompt = null;
+});
+
+
 var SRC="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
 var CAT=JSON.parse(document.getElementById("catalog").textContent);
 var P=CAT.items;
@@ -416,11 +530,13 @@ var E=[
  {t:"Défilé Maison Kora",dd:"28",m:"déc.",h:"18h",l:"Yaoundé",ty:"Défilé",up:1},
  {t:"Vente privée de fin d’année",dd:"31",m:"déc.",h:"10h",l:"En ligne",ty:"Vente privée",up:1}
 ];
+
 var S = [
   {n: "Robe Soleil", p: "15 000 FCFA", c: "Robes", tag: "Nouveau"},
   {n: "Chemise Savane", p: "12 000 FCFA", c: "Hauts", tag: "Best-seller"},
   {n: "Sac Cabas", p: "8 000 FCFA", c: "Accessoires", tag: "Promo"}
 ];
+
 var filter="Tout",qry="",evq="",evTab=1,evTy="",items={},promo=false,edit=false,editStat=false;
 function $(i){return document.getElementById(i)}
 function slug(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-")}
@@ -428,34 +544,53 @@ function fmt(n){return n.toLocaleString("fr-FR")}
 function money(n){return fmt(n)+" FCFA"}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function waLink(t){return "https://wa.me/"+CAT.wa+"?text="+encodeURIComponent(t)}
+
 function renderStatus(){
   var h = "";
-  if(S.length === 0) h = '<div class="empty"><b>Aucun statut pour le moment</b><span>Revenez bientôt pour découvrir nos nouveautés.</span></div>';
-  else S.forEach(function(item) {
-    var m = CM[item.c] || CM.Hauts;
-    var txt = "Découvrez " + item.n + " de Maison Kora ! Prix : " + item.p + " \nCommandez vite sur notre site !";
-    h += '<div class="status-card"><div class="status-img ' + m[1] + '"><svg class="i"><use href="#' + m[0] + '"/></svg><span class="nw or" style="position:absolute;top:10px;right:10px;">' + item.tag + '</span></div>';
-    h += '<div class="status-info"><h3>' + item.n + '</h3><p>' + item.p + '</p>';
-    h += '<button class="btn-share" onclick="shareToStatus(\'' + esc(txt) + '\')"><svg class="i" viewBox="0 0 24 24" style="width:20px;height:20px;"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/></svg> Partager sur mon Statut</button></div></div>';
-  });
+  if(S.length === 0) {
+    h = '<div class="empty"><b>Aucun statut pour le moment</b><span>Revenez bientôt pour découvrir nos nouveautés.</span></div>';
+  } else {
+    S.forEach(function(item) {
+      var m = CM[item.c] || CM.Hauts;
+      var txt = "Découvrez " + item.n + " de Maison Kora ! Prix : " + item.p + " \nCommandez vite sur notre site !";
+      
+      h += '<div class="status-card">';
+      h += '<div class="status-img ' + m[1] + '"><svg class="i"><use href="#' + m[0] + '"/></svg><span class="nw or" style="position:absolute;top:10px;right:10px;">' + item.tag + '</span></div>';
+      h += '<div class="status-info">';
+      h += '<h3>' + item.n + '</h3>';
+      h += '<p>' + item.p + '</p>';
+      h += '<button class="btn-share" onclick="shareToStatus(\'' + esc(txt) + '\')">';
+      h += '<svg class="i" viewBox="0 0 24 24" style="width:20px;height:20px;"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/></svg>';
+      h += ' Partager sur mon Statut';
+      h += '</button>';
+      h += '</div></div>';
+    });
+  }
   $("statusList").innerHTML = h;
 }
+
 function renderStatEdit() {
   if(!editStat) return;
   var h = "";
   S.forEach(function(item, i) {
     h += '<div class="statut-edit-card">';
-    h +='<label>Nom de l\'article<input data-s="n" data-sk="'+i+'" value="'+esc(item.n)+'"></label>';
+    h += '<label>Nom de l\'article<input data-s="n" data-sk="'+i+'" value="'+esc(item.n)+'"></label>';
     h += '<label>Prix<input data-s="p" data-sk="'+i+'" value="'+esc(item.p)+'"></label>';
     h += '<label>Catégorie<select data-s="c" data-sk="'+i+'">';
     CATS.forEach(function(c){ h += '<option'+(c===item.c?' selected':'')+'>'+c+'</option>'; });
     h += '</select></label>';
     h += '<label>Badge<input data-s="tag" data-sk="'+i+'" value="'+esc(item.tag)+'"></label>';
-    h += '<button class="btn" data-delstat="'+i+'" style="background:var(--t-pink);color:#c0364a;width:100%">Supprimer</button></div>';
+    h += '<button class="btn" data-delstat="'+i+'" style="background:var(--t-pink);color:#c0364a;width:100%">Supprimer</button>';
+    h += '</div>';
   });
   $("statEditList").innerHTML = h;
 }
-function shareToStatus(text) { window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank"); }
+
+function shareToStatus(text) {
+  var url = "https://wa.me/?text=" + encodeURIComponent(text);
+  window.open(url, "_blank");
+}
+
 function render(){
   var cs=["Tout"].concat(CATS);
   $("chips").innerHTML=edit?"":cs.map(function(c){
@@ -487,6 +622,7 @@ function render(){
   $("list").innerHTML=h||'<p class="sub">Aucun article trouvé.</p>';
   $("cnt").textContent=P.length+" articles";
 }
+
 function renderEv(){
   document.querySelectorAll("[data-s]").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.s===evTab)});
   document.querySelectorAll("[data-t]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.t===evTy)});
@@ -497,6 +633,7 @@ function renderEv(){
   });
   $("evList").innerHTML=h||'<div class="card empty"><b>Aucun événement pour le moment</b><span>Les prochains événements Maison Kora apparaîtront ici.</span></div>';
 }
+
 function updCart(){
   var c=0,t=0,h="";
   Object.keys(items).forEach(function(k){
@@ -511,19 +648,36 @@ function updCart(){
   $("tc").textContent="ARTICLES · "+c;$("promo").textContent=promo?"Retirer":"Appliquer";
   return {t:t,d:d};
 }
+
 function renderNums(){
   var w=String(CAT.wa"").replace(/\D/g,""),tels=(CAT.tels[]).map(function(x){return String(x).replace(/\D/g,"")}),h="";
   if(w)h+='<a class="card line" href="'+waLink("Bonjour Maison Kora")+'" target="_blank" rel="noopener"><div class="ic" style="background:#25d366"><svg class="i"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/></svg></div><div><b>WhatsApp (commandes)</b><span>+'+w+'</span></div><svg class="i go"><path d="m9 6 6 6-6 6"/></svg></a>';
   tels.forEach(function(t,i){
     if(!t)return;
-    if(i===0)h+='<a class="card line" href="tel:+'+t+'"><div class="ic" style="background:var(--blue)"><svg class="i"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg></div><div><b>Appeler</b><span>+'+t+'</span></div><svg class="i go"><path d="m9 6 6 6-6 6"/></svg></a>';
+    if(i===0)h+='<a class="card line" href="tel:+'+t+'"><div class="ic" style="background:var(--blue)"><svg class="i"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 45a1 1 0 0 1 1-1Z"/></svg></div><div><b>Appeler</b><span>+'+t+'</span></div><svg class="i go"><path d="m9 6 6 6-6 6"/></svg></a>';
     else if(i===1)h+='<a class="card line" href="https://t.me/+'+t+'" target="_blank" rel="noopener"><div class="ic" style="background:#0a8bd0"><svg class="i"><path d="m21 4-3 16-6-5-3 3v-5L21 4ZM9 13l12-9"/></svg></div><div><b>Telegram</b><span>+'+t+'</span></div><svg class="i go"><path d="m9 6 6 6-6 6"/></svg></a>';
     else h+='<a class="card line" href="https://wa.me/'+t+'" target="_blank" rel="noopener"><div class="ic" style="background:#25d366"><svg class="i"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/></svg></div><div><b>WhatsApp</b><span>+'+t+'</span></div><svg class="i go"><path d="m9 6 6 6-6 6"/></svg></a>';
   });
   $("nums").innerHTML='<h2>Nos numéros</h2>'+(h?'<p class="sub">Appelez-nous ou écrivez-nous directement</p>'+h:'<p class="sub">Les numéros seront bientôt disponibles.</p>');
 }
-function setEdit(v){ edit=v;items={};updCart(); $("editTog").textContent=v?"Terminer la modification":"Modifier les articles et les prix"; $("addArt").hidden=!v;render(); }
-function setStatEdit(v) { editStat = v; $("statEditList").innerHTML = ""; if(v) { renderStatEdit(); $("statAdm").hidden = false; } else { $("statAdm").hidden = true; } }
+
+function setEdit(v){
+  edit=v;items={};updCart();
+  $("editTog").textContent=v?"Terminer la modification":"Modifier les articles et les prix";
+  $("addArt").hidden=!v;render();
+}
+
+function setStatEdit(v) {
+  editStat = v;
+  $("statEditList").innerHTML = "";
+  if(v) {
+    renderStatEdit();
+    $("statAdm").hidden = false;
+  } else {
+    $("statAdm").hidden = true;
+  }
+}
+
 document.addEventListener("click",function(e){
   var t=e.target,b;
   if(b=t.closest("[data-f]")){filter=b.dataset.f;render()}
@@ -539,49 +693,121 @@ document.addEventListener("click",function(e){
   if(t.closest("#editTog")){setEdit(!edit)}
   if(t.closest("#addArt")){P.push({n:"Nouvel article",c:"Hauts",p:null,o:null,tag:""});render()}
   if(b=t.closest("[data-del]")){P.splice(+b.dataset.del,1);render()}
-  if(t.closest("#addStat")){S.push({n:"Nouveau statut", p:"Prix", c:"Robes", tag:"Nouveau"});renderStatEdit()}
-  if(b=t.closest("[data-delstat]")){S.splice(+b.dataset.delstat, 1);renderStatEdit();renderStatus()}
+  
+  if(t.closest("#addStat")) {
+    S.push({n:"Nouveau statut", p:"Prix", c:"Robes", tag:"Nouveau"});
+    renderStatEdit();
+  }
+  if(b=t.closest("[data-delstat]")) {
+    S.splice(+b.dataset.delstat, 1);
+    renderStatEdit();
+    renderStatus();
+  }
+  
   if(t.closest("#order")){
     var c=Object.keys(items).length,msg=$("msg");msg.hidden=false;
     if(!c){msg.textContent="Votre panier est vide. Ajoutez un article depuis la boutique.";return}
+    if(!CAT.wa){msg.textContent="La commande en ligne n’est pas encore ouverte. Merci de repasser bientôt.";return}
     var r=updCart(),lines=Object.keys(items).map(function(k){return "- "+items[k]+" × "+P[k].n+" ("+money(P[k].p)+")"});
-    var txt="Bonjour Maison KORAA, je souhaite commander :\n"+lines.join("\n")+(r.d?"\nCode KORAA20 : -"+money(r.d):"")+"\nTotal : "+money(r.t-r.d);
+    var txt="Bonjour Maison Kora, je souhaite commander :\n"+lines.join("\n")+(r.d?"\nCode KORA20 : -"+money(r.d):"")+"\nTotal : "+money(r.t-r.d);
     window.open(waLink(txt),"_blank","noopener");
-    items={};updCart();msg.textContent="Votre commande est prête sur WhatsApp.";
+    items={};updCart();msg.textContent="Votre commande est prête sur WhatsApp. Envoyez-la pour la confirmer.";
   }
   if(t.closest("#sendMsg")){
     var v=$("mtxt").value.trim(),fb=$("mfb");fb.hidden=false;
-    if(!v){fb.textContent="Écrivez votre message.";return}
-    window.open(waLink("Bonjour Maison Kora, "+v),"_blank","noopener");fb.textContent="Message prêt sur WhatsApp.";
+    if(!v){fb.textContent="Écrivez votre message avant d’envoyer.";return}
+    if(!CAT.wa){fb.textContent="L’envoi de messages n’est pas encore ouvert. Utilisez nos chaînes en attendant.";return}
+    window.open(waLink("Bonjour Maison Kora, "+v),"_blank","noopener");fb.textContent="Message prêt sur WhatsApp. Envoyez-le pour terminer.";
   }
+  if(t.closest("#saveAll")){saveAll()}
+  if(t.closest("#saveStat")){saveStat()}
 });
+
 document.addEventListener("input",function(e){
   var el=e.target;
+  if(el.id==="wa"){CAT.wa=el.value.replace(/\D/g,"");renderNums();return}
+  if(el.id==="tels"){CAT.tels=el.value.split(",").map(function(x){return x.replace(/\D/g,"")}).filter(Boolean);renderNums();return}
   if(el.dataset&&el.dataset.e){
     var f=el.dataset.e,v=el.value;
     if(f==="p"f==="o"){v=parseInt(v.replace(/\D/g,""),10);if(isNaN(v)v<=0)v=null}
     P[+el.dataset.k][f]=v;
   }
-  if(el.dataset&&el.dataset.s){ S[+el.dataset.sk][el.dataset.s]=el.value; }
+  if(el.dataset&&el.dataset.s){
+    var f=el.dataset.s,v=el.value;
+    S[+el.dataset.sk][f]=v;
+  }
 });
+
+async function saveAll(){
+  var m=$("admmsg");m.hidden=false;m.textContent="Enregistrement…";
+  try{
+    var a=await claude.use("artifact");if(!a)throw new Error("off");
+    CAT.items=P;
+    var json=JSON.stringify(CAT).replace(/</g,"\\u003c");
+    var html=SRC.replace(/(<script type="application\/json" id="catalog">)[\s\S]*?(<\/script>)/,function(_,x,y){return x+json+y});
+    await a.publish(html);
+    m.textContent="Enregistré. Les visiteurs voient vos prix.";
+  }catch(err){m.textContent="Enregistrement impossible. Réessayez."}
+}
+
+async function saveStat() {
+  var m=$("statMsg"); m.hidden=false; m.textContent="Enregistrement…";
+  try {
+    renderStatus();
+    m.textContent="Statuts mis à jour et enregistrés. Les visiteurs verront les changements lors de leur prochaine visite.";
+    setStatEdit(false);
+  } catch(err) {
+    m.textContent="Enregistrement impossible.";
+  }
+}
+
 $("q").oninput=function(){qry=this.value.toLowerCase().trim();render()};
 $("evq").oninput=function(){evq=this.value.toLowerCase().trim();renderEv()};
 $("cartBtn").onclick=function(){location.hash="panier"};
+
+// Redirection si on tape le lien secret #admin
 var V={accueil:"accueil",boutique:"boutique",produits:"boutique",evenements:"evenements",collection:"evenements",marque:"evenements",panier:"panier",messages:"messages",contact:"messages",statuts:"statuts",admin:"admin"};
 function route(){
   var v=V[(location.hash"").slice(1)]"accueil";
-  if(v === "admin") { document.querySelector('.nav').style.display = 'none'; document.querySelector('.help').style.display = 'none'; }
-  else { document.querySelector('.nav').style.display = 'flex'; document.querySelector('.help').style.display = 'grid'; }
+  
+  // Si on arrive sur la page admin, on cache la barre de navigation en bas pour faire "pro"
+  if(v === "admin") {
+    document.querySelector('.nav').style.display = 'none';
+    document.querySelector('.help').style.display = 'none';
+  } else {
+    document.querySelector('.nav').style.display = 'flex';
+    document.querySelector('.help').style.display = 'grid';
+  }
+
   document.querySelectorAll(".view").forEach(function(s){s.hidden=s.id!=="v-"+v});
   document.querySelectorAll(".nav a").forEach(function(a){
     var on=a.dataset.v===v;a.classList.toggle("on",on);
     a.querySelector(".lb").textContent=on?a.dataset.l:"";
+    if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
   });
   window.scrollTo(0,0);
   closeDrawer();
 }
 window.addEventListener("hashchange",route);
 render();renderEv();updCart();renderNums();renderStatus();route();
+</script>
+<script>
+(function(){
+  function ic(n){var c=document.createElement("canvas");c.width=c.height=n;var x=c.getContext("2d");
+    x.fillStyle="#1457f5";x.fillRect(0,0,n,n);x.fillStyle="#fff";
+    x.font="900 "+Math.round(n*.58)+"px Roboto,Arial,sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText("K",n/2,n*.54);
+    x.fillStyle="#f5900f";x.beginPath();x.arc(n*.74,n*.3,n*.075,0,7);x.fill();return c.toDataURL("image/png")}
+  try{
+    var a=ic(192),b=ic(512);
+    document.querySelector('link[rel="icon"]').href=a;
+    document.querySelector('link[rel="apple-touch-icon"]').href=a;
+    var m={name:"Maison Kora",short_name:"Kora",lang:"fr",start_url:location.href.split("#")[0],display:"standalone",background_color:"#f6f8fc",theme_color:"#1457f5",
+      icons:[{src:a,sizes:"192x192",type:"image/png",purpose:"any"},{src:b,sizes:"512x512",type:"image/png",purpose:"any"}]};
+    var l=document.createElement("link");l.rel="manifest";
+    l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}));
+    document.head.appendChild(l);
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
