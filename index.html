@@ -286,8 +286,7 @@ document.querySelectorAll("[data-s]").forEach(function(b){b.setAttribute("aria-p
 document.querySelectorAll("[data-t]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.t===evTy)});
 var h="";
 E.forEach(function(e,i){
-if(e.up!==evTab(evTy&&e.ty!==evTy)(evq&&(e.t+" "+e.l).toLowerCase().indexOf(evq)<0))return;
-h+='<div class="card ev"><div class="dt"><div>'+e.dd+'<small>'+e.m+'</small></div></div><div style="flex:1;min-width:0"><b>'+e.t+'</b><span>'+e.h+' · '+e.l+'</span></div><button class="btn '+(e.r?'done':'blue')+'" data-b="'+i+'">'+(e.r?'Réservé':'Réserver')+'</button></div>';
+if(e.up!==evTab(evTy&&e.ty!==evTy)(evq&&(e.t+" "+e.l).toLowerCase().indexOf(evq)<0))return;h+='<div class="card ev"><div class="dt"><div>'+e.dd+'<small>'+e.m+'</small></div></div><div style="flex:1;min-width:0"><b>'+e.t+'</b><span>'+e.h+' · '+e.l+'</span></div><button class="btn '+(e.r?'done':'blue')+'" data-b="'+i+'">'+(e.r?'Réservé':'Réserver')+'</button></div>';
 });
 $("evList").innerHTML=h||'<div class="card empty"><b>Aucun événement pour le moment</b><span>Les prochains événements Maison Koraa apparaîtront ici.</span></div>';
 }
@@ -431,38 +430,18 @@ if(f==="p"f==="o"){v=parseInt(v.replace(/\D/g,""),10);if(isNaN(v)v<=0)v=null}
 P[+el.dataset.k][f]=v;
 }
 });
-function sbHead(tok){return {"apikey":SB.key,"Content-Type":"application/json","Authorization":"Bearer "+(tok||SB.key)}}
-async function sbLoad(){
-if(!SB.url||!SB.key)return;
-try{
-var r=await fetch(SB.url+"/rest/v1/catalogue?id=eq.1&select=data",{headers:sbHead()});
-var d=await r.json();
-if(r.ok&&d&&d[0]&&d[0].data&&d[0].data.items){CAT=d[0].data;if(!CAT.statuts)CAT.statuts=[];P=CAT.items;items={};render();renderSt();renderNums();updCart()}
-}catch(e){}
-}
-async function sbSave(){
-var h=sbHead(sess.token);h["Prefer"]="resolution=merge-duplicates,return=minimal";
-var r=await fetch(SB.url+"/rest/v1/catalogue?on_conflict=id",{method:"POST",headers:h,body:JSON.stringify([{id:1,data:CAT}])});
-if(!r.ok)throw new Error("save");
-}
 async function saveAll(){
 var ms=document.querySelectorAll(".admmsg");
 function say(x){ms.forEach(function(e){e.hidden=false;e.textContent=x})}
 say("Enregistrement…");
 try{
+var a=await claude.use("artifact");if(!a)throw new Error("off");
 CAT.items=P;
-var a=null;
-try{a=window.claude&&claude.use?await claude.use("artifact"):null}catch(e){}
-if(a){
 var json=JSON.stringify(CAT).replace(/</g,"\\u003c");
 var html=SRC.replace(/(<script type="application\/json" id="catalog">)[\s\S]*?(<\/script>)/,function(_,x,y){return x+"\n"+json+"\n"+y});
 await a.publish(html);
-}else if(SB.url&&SB.key){
-if(!sess){say("Connectez-vous d’abord dans l’espace administrateur.");return}
-await sbSave();
-}else{say("L’enregistrement pour tous sera disponible une fois Supabase relié au site.");return}
 say("Enregistré. Les visiteurs voient vos changements.");
-}catch(err){say("Enregistrement impossible. Réessayez.")}
+}catch(err){say(window.claude?"Enregistrement impossible. Réessayez.":"L’enregistrement pour tous sera disponible une fois Supabase relié au site.")}
 }
 if(window.claude&&claude.use){
 Promise.all([claude.use("user"),claude.use("artifact")]).then(function(r){
@@ -490,7 +469,7 @@ function go(n){var v=V[n]||"accueil";try{if(location.hash!=="#"+v)history.pushSt
 window.addEventListener("hashchange",function(){route()});
 window.addEventListener("popstate",function(){route()});
 function safe(f){try{f()}catch(e){}}
-safe(render);safe(renderEv);safe(updCart);safe(renderNums);safe(renderSt);route();window.__koraaOK=1;sbLoad();
+safe(render);safe(renderEv);safe(updCart);safe(renderNums);safe(renderSt);route();window.__koraaOK=1;
 </script>
 <script>
 (function(){
