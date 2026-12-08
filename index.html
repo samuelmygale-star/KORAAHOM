@@ -13,403 +13,225 @@
 <link rel="apple-touch-icon" href="data:,">
 <title>Maison Koraa – Nouvelle marque de vêtements</title>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#f6f8fc;--card:#ffffff;--line:#dfe5f0;--ink:#0f172a;--muted:#7b86a0;
-  --blue:#1457f5;--green:#94b223;--orange:#f5900f;--navy:#0f172a;
-  --t-blue:#eaf1ff;--t-cream:#fdf1e0;--t-mint:#e8f5ec;--t-pink:#fce4e4;
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0a0f1d;--card:#131a2c;--line:#25304a;--ink:#f2f5fb;--muted:#93a0bd;
-  --t-blue:#17264d;--t-cream:#3a2a12;--t-mint:#15301f;--t-pink:#3d1c22;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0a0f1d;--card:#131a2c;--line:#25304a;--ink:#f2f5fb;--muted:#93a0bd;--t-blue:#17264d;--t-cream:#3a2a12;--t-mint:#15301f;--t-pink:#3d1c22;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Roboto',system-ui,'Segoe UI',Arial,sans-serif;line-height:1.45;padding-bottom:110px}
-.wrap{max-width:720px;margin:0 auto;padding:0 16px}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-weight:900;font-size:26px;letter-spacing:-1px;color:var(--blue)}
-.logo small{display:block;font-size:9px;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:-4px}
-.logo i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--orange);margin-left:3px}
-.ib{width:44px;height:44px;border:0;background:none;color:var(--ink);display:grid;place-items:center;border-radius:50%;cursor:pointer;position:relative}
-.ib:focus-visible,.btn:focus-visible,.nav a:focus-visible,.help:focus-visible,.chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.badge{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--orange);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
-svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.card{background:var(--card);border:1px solid var(--line);border-radius:26px}
-section{margin-top:22px}
-h2{font-size:24px;font-weight:700;margin:0 0 4px;letter-spacing:-.3px}
-.sub{color:var(--muted);margin:0 0 14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 24px;font:700 17px 'Roboto',sans-serif;cursor:pointer;text-decoration:none}
-.btn.blue{background:var(--blue);color:#fff}
-.btn.white{background:#fff;color:#5d7a0a}
-.btn.orange{background:var(--orange);color:#fff}
-.btn.dark{background:rgba(0,0,0,.28);color:#fff}
-
-/* profil / accueil */
-.welcome{display:flex;align-items:center;gap:14px;padding:16px;margin-top:16px}
-.avatar{width:64px;height:64px;border-radius:50%;border:3px solid var(--blue);background:linear-gradient(135deg,var(--blue),#6b9bff);flex:none;display:grid;place-items:center;color:#fff;font-weight:900;font-size:24px}
-.pill{display:inline-block;background:var(--t-mint);color:#1b7a3a;font-weight:700;font-size:14px;border-radius:999px;padding:3px 14px}
-.welcome b{font-size:19px}
-
-/* grand bloc vert = offre */
-.offer{background:var(--green);color:#fff;border-radius:26px;padding:22px;margin-top:16px}
-.offer .k{font-weight:700;font-size:15px;opacity:.95}
-.offer .big{font-size:56px;font-weight:700;line-height:1;margin:14px 0 6px}
-.offer .big span{font-size:26px;margin-left:6px}
-.offer p{margin:0 0 16px;font-weight:500}
-.row{display:flex;gap:12px;flex-wrap:wrap}
-.row .btn{flex:1 1 150px}
-
-/* bloc sombre = lancement */
-.launch{background:var(--navy);color:#fff;border-radius:26px;padding:22px;position:relative;overflow:hidden;margin-top:16px}
-.launch .k{color:#aab4cc;font-weight:500;font-size:15px}
-.launch h1{font-size:30px;line-height:1.15;margin:6px 0 8px;max-width:78%;letter-spacing:-.5px}
-.launch p{color:#d4dbec;margin:0 0 18px;max-width:80%}
-.launch .rocket{position:absolute;top:18px;right:18px;width:62px;height:62px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:#fff}
-.launch::after{content:"";position:absolute;right:-60px;bottom:-70px;width:190px;height:190px;border-radius:50%;background:#1d2740}
-
-/* grille catégories */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.cat{padding:12px;text-decoration:none;color:inherit;display:block}
-.cat .tile{aspect-ratio:1.7/1;border-radius:20px;display:grid;place-items:center;margin-bottom:12px;color:var(--blue)}
-.cat .tile svg{width:64px;height:64px;stroke-width:1.5}
-.cat b{font-size:19px;display:block;padding:0 4px}
-.cat span{color:var(--muted);font-size:16px;padding:0 4px}
-.t-blue{background:var(--t-blue)}.t-cream{background:var(--t-cream);color:var(--orange)!important}.t-mint{background:var(--t-mint);color:#2e8a4d!important}.t-pink{background:var(--t-pink);color:#d4485a!important}
-
-/* produits */
-.chips{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
-.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;font:500 16px 'Roboto',sans-serif;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
-.prod{padding:12px}
-.prod .tile{aspect-ratio:1/1.05;border-radius:20px;display:grid;place-items:center;margin-bottom:10px;position:relative}
-.prod .tile svg{width:78px;height:78px;stroke-width:1.4}
-.tag{position:absolute;top:10px;left:10px;background:var(--orange);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px}
-.prod b{display:block;font-size:17px;padding:0 4px}
-.prod .pr{padding:0 4px;color:var(--muted);font-size:15px}
-.prod .pr strong{color:var(--blue);font-size:17px}
-.add{margin:10px 4px 2px;width:calc(100% - 8px);border:1.5px solid var(--blue);background:none;color:var(--blue);border-radius:999px;padding:10px;font:700 15px 'Roboto',sans-serif;cursor:pointer}
-.add.ok{background:var(--blue);color:#fff}
-
-/* lignes cliquables */
-.line{display:flex;align-items:center;gap:14px;padding:14px 16px;margin-bottom:12px;text-decoration:none;color:inherit}
-.line .ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;flex:none;color:#fff}
-.line b{display:block;font-size:18px}
-.line span{color:var(--muted);font-size:15px}
-.line .go{margin-left:auto;color:var(--muted)}
-.ad{background:var(--orange);color:#fff;border-radius:26px;padding:18px;display:flex;gap:14px;align-items:center;margin-top:16px}
-.ad .ic{width:54px;height:54px;border-radius:50%;background:#fff;color:var(--orange);display:grid;place-items:center;flex:none}
-.ad b{font-size:19px;line-height:1.3}
-footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
-
-/* navigation pastille + aide */
-.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(660px,calc(100% - 28px));z-index:30;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 6px 24px rgba(15,23,42,.12)}
-.nav a{color:var(--muted);text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;width:52px;height:52px;border-radius:999px;position:relative}
-.nav a.on{background:var(--blue);color:#fff;width:auto;padding:0 22px;font-weight:700;font-size:18px}
-.nav .dot{position:absolute;top:8px;right:8px;width:11px;height:11px;border-radius:50%;background:var(--orange)}
-.help{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:31;width:64px;height:64px;border-radius:50%;background:var(--blue);color:#fff;border:0;display:grid;place-items:center;box-shadow:0 6px 18px rgba(20,87,245,.4);cursor:pointer;text-decoration:none}
-@media (min-width:640px){.grid.p{grid-template-columns:repeat(3,1fr)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-.nav a{width:42px;height:48px}.nav a svg{width:24px;height:24px}
-.nav a.on{width:auto;padding:0 14px;font-size:15px;gap:6px}
-@media (max-width:380px){.nav a.on{font-size:14px;padding:0 11px}}
-.ph{display:flex;align-items:center;gap:16px;margin:18px 0 14px}
-.ph h1,.pt{font-size:30px;font-weight:700;margin:0;letter-spacing:-.5px}
-.ph.c h1{flex:1;text-align:center;margin-right:72px}
-.ph.sb{justify-content:space-between}
-.back,.plus{width:56px;height:56px;border:0;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
-.back{border-radius:18px;background:var(--green)}.plus{border-radius:50%;background:var(--blue)}
-.back:focus-visible,.plus:focus-visible,.seg button:focus-visible,.outl button:focus-visible,.act button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.search{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 20px;height:58px;color:var(--muted);margin-bottom:14px}
-.search:focus-within{border-color:var(--blue)}
-.search input{flex:1;min-width:0;border:0;background:none;outline:0;font:400 18px 'Roboto',sans-serif;color:var(--ink)}
-.seg{display:flex;background:var(--t-blue);border-radius:999px;padding:6px;margin-bottom:12px}
-.seg button{flex:1;border:0;background:none;border-radius:999px;padding:12px;font:500 18px 'Roboto',sans-serif;color:var(--muted);cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink)}
-.outl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-.outl button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:16px 4px;font:700 15px 'Roboto',sans-serif;cursor:pointer}
-.outl button[aria-pressed="true"]{border:2px solid var(--blue);color:var(--blue)}
-.empty{text-align:center;padding:26px 18px}.empty b{display:block;font-size:19px;margin-bottom:8px}.empty span{color:var(--muted)}
-.ev{display:flex;gap:14px;align-items:center;padding:14px;margin-bottom:12px}
-.ev .dt{width:64px;height:64px;border-radius:18px;background:var(--t-blue);color:var(--blue);display:grid;place-items:center;text-align:center;font-weight:700;font-size:22px;line-height:1;flex:none}
-.ev .dt small{display:block;font-size:13px;font-weight:500}
-.ev b{display:block;font-size:18px}.ev span{color:var(--muted);font-size:15px}
-.ev .btn{padding:10px 16px;font-size:15px}.ev .btn.done{background:var(--t-mint);color:#1b7a3a}
-.st{overflow:hidden;padding:0}
-.st .bn{height:120px;position:relative;display:grid;place-items:center}
-.st .bn>svg{width:58px;height:58px;stroke-width:1.4;opacity:.7}
-.st .lg{position:absolute;left:12px;bottom:-24px;width:54px;height:54px;border-radius:16px;background:var(--card);border:3px solid var(--card);display:grid;place-items:center;z-index:1}
-.st .nw{position:absolute;top:10px;right:10px;background:#0f7a35;color:#fff;font-weight:700;font-size:12px;border-radius:999px;padding:4px 10px}
-.st .nw.or{background:var(--orange)}
-.st .bd{padding:32px 14px 14px}.st .bd b{font-size:19px;display:block}
-.st .sl{color:var(--muted);font-size:15px;margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cp{display:inline-block;background:var(--t-blue);color:var(--blue);font-weight:500;border-radius:999px;padding:6px 12px;font-size:15px}
-.st .pr{margin-top:10px;color:var(--muted)}.st .pr strong{color:var(--blue);font-size:17px}
-.st .add{margin:12px 0 0;width:100%}.wal{position:relative;background:var(--navy);border-radius:44px;padding:64px 22px 26px;margin:50px 10px 20px;text-align:center;color:#aab4cc}
-.wal .c1,.wal .c2{position:absolute;left:20px;right:20px;border-radius:26px 26px 0 0;text-align:left;color:#fff;font-size:14px}
-.wal .c1{top:-40px;height:80px;background:var(--orange);padding:6px 18px}
-.wal .c2{top:-14px;height:70px;background:var(--blue);padding:10px 18px}
-.wal .in{border:2px dashed #2b3654;border-radius:30px;padding:26px 10px 22px}
-.wal .tot{font-size:34px;color:#fff;font-weight:700;margin-top:6px}
-.stat{display:flex;justify-content:space-between;padding:18px 22px;margin-bottom:18px}
-.stat .sub{margin:0}.stat b{font-size:22px}
-.act{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
-.act button{border:0;border-radius:22px;padding:18px 6px;color:#fff;font:700 16px 'Roboto',sans-serif;cursor:pointer;display:grid;gap:6px;justify-items:center}
-.promo{background:var(--blue);color:#fff;border-radius:26px;padding:18px;display:flex;gap:12px;align-items:center;margin-bottom:18px}
-.promo .gf{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
-.promo b{font-size:19px;display:block}.promo span{opacity:.85;font-size:15px}
-.promo .btn{padding:10px 14px;font-size:15px;color:var(--blue);margin-left:auto}
-.eic{width:130px;height:130px;border-radius:50%;background:var(--line);color:var(--muted);display:grid;place-items:center;margin:70px auto 22px}
-.eic svg{width:56px;height:56px;stroke-width:1.5}
-
-.adm,.ed,.mf{padding:16px}.adm{margin-bottom:14px}
-.adm label,.ed label{display:block;font-size:14px;color:var(--muted);margin-bottom:10px}
-.adm input,.ed input,.ed select,.mf textarea{display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:12px 14px;font:400 17px 'Roboto',sans-serif}
-.mf textarea{min-height:90px;resize:vertical}
-.add:disabled{opacity:.5;cursor:default}
-
-.ed textarea{display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:12px 14px;font:400 17px 'Roboto',sans-serif;min-height:80px}
-.drawer{position:fixed;inset:0;z-index:60;display:none}.drawer.open{display:block}
-.dr-bg{position:absolute;inset:0;background:rgba(15,23,42,.55)}
-.dr-p{position:absolute;top:0;bottom:0;left:0;width:min(320px,86%);background:var(--card);padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));overflow:auto;border-radius:0 26px 26px 0}
-.dr-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.dl{display:flex;align-items:center;gap:14px;padding:10px;border-radius:18px;color:var(--ink);text-decoration:none;font-weight:500;font-size:18px}
-.dl:hover,.dl:focus-visible{background:var(--t-blue);outline:0}
-.dl .ic2{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--t-blue);color:var(--blue);flex:none}
-.dr-p hr{border:0;border-top:1px solid var(--line);margin:14px 0}
-.story{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}
-.bub{flex:none;width:78px;text-align:center;text-decoration:none;color:var(--ink)}
-.ring{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:conic-gradient(var(--blue),var(--green),var(--orange),var(--blue));margin:0 auto 6px}
-.ring .in{width:62px;height:62px;border-radius:50%;border:3px solid var(--bg);display:grid;place-items:center;color:#fff}
-.bub small{display:block;font-size:13px;line-height:1.2;max-height:2.4em;overflow:hidden}
-.sc{padding:12px;margin-bottom:14px}
-.sc .sh{border-radius:20px;padding:22px 20px 34px;color:#fff;margin-bottom:12px;min-height:170px;position:relative}
-.sc .sh b{font-size:24px;display:block;line-height:1.2;margin-bottom:8px}
-.sc .sh p{margin:0;font-size:18px}
-.sc .sh em{position:absolute;right:16px;bottom:10px;font-size:12px;font-weight:700;font-style:normal;letter-spacing:1px;opacity:.85}
-.sc .row .btn{padding:12px 6px;font-size:16px;flex:1 1 90px}
-</style>
+<style>:root{--bg:#f6f8fc;--card:#ffffff;--line:#dfe5f0;--ink:#0f172a;--muted:#7b86a0;--blue:#1457f5;--green:#94b223;--orange:#f5900f;--navy:#0f172a;--t-blue:#eaf1ff;--t-cream:#fdf1e0;--t-mint:#e8f5ec;--t-pink:#fce4e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0f1d;--card:#131a2c;--line:#25304a;--ink:#f2f5fb;--muted:#93a0bd;--t-blue:#17264d;--t-cream:#3a2a12;--t-mint:#15301f;--t-pink:#3d1c22;color-scheme:dark}}:root[data-theme="dark"]{--bg:#0a0f1d;--card:#131a2c;--line:#25304a;--ink:#f2f5fb;--muted:#93a0bd;--t-blue:#17264d;--t-cream:#3a2a12;--t-mint:#15301f;--t-pink:#3d1c22;color-scheme:dark}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Roboto',system-ui,'Segoe UI',Arial,sans-serif;line-height:1.45;padding-bottom:110px}.wrap{max-width:720px;margin:0 auto;padding:0 16px}header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}.logo{font-weight:900;font-size:26px;letter-spacing:-1px;color:var(--blue)}.logo small{display:block;font-size:9px;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:-4px}.logo i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--orange);margin-left:3px}.ib{width:44px;height:44px;border:0;background:none;color:var(--ink);display:grid;place-items:center;border-radius:50%;cursor:pointer;position:relative}.ib:focus-visible,.btn:focus-visible,.nav a:focus-visible,.help:focus-visible,.chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.badge{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--orange);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.card{background:var(--card);border:1px solid var(--line);border-radius:26px}section{margin-top:22px}h2{font-size:24px;font-weight:700;margin:0 0 4px;letter-spacing:-.3px}.sub{color:var(--muted);margin:0 0 14px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 24px;font:700 17px 'Roboto',sans-serif;cursor:pointer;text-decoration:none}.btn.blue{background:var(--blue);color:#fff}.btn.white{background:#fff;color:#5d7a0a}.btn.orange{background:var(--orange);color:#fff}.btn.dark{background:rgba(0,0,0,.28);color:#fff}/* profil / accueil */.welcome{display:flex;align-items:center;gap:14px;padding:16px;margin-top:16px}.avatar{width:64px;height:64px;border-radius:50%;border:3px solid var(--blue);background:linear-gradient(135deg,var(--blue),#6b9bff);flex:none;display:grid;place-items:center;color:#fff;font-weight:900;font-size:24px}.pill{display:inline-block;background:var(--t-mint);color:#1b7a3a;font-weight:700;font-size:14px;border-radius:999px;padding:3px 14px}.welcome b{font-size:19px}/* grand bloc vert = offre */.offer{background:var(--green);color:#fff;border-radius:26px;padding:22px;margin-top:16px}.offer .k{font-weight:700;font-size:15px;opacity:.95}.offer .big{font-size:56px;font-weight:700;line-height:1;margin:14px 0 6px}.offer .big span{font-size:26px;margin-left:6px}.offer p{margin:0 0 16px;font-weight:500}.row{display:flex;gap:12px;flex-wrap:wrap}.row .btn{flex:1 1 150px}/* bloc sombre = lancement */.launch{background:var(--navy);color:#fff;border-radius:26px;padding:22px;position:relative;overflow:hidden;margin-top:16px}.launch .k{color:#aab4cc;font-weight:500;font-size:15px}.launch h1{font-size:30px;line-height:1.15;margin:6px 0 8px;max-width:78%;letter-spacing:-.5px}.launch p{color:#d4dbec;margin:0 0 18px;max-width:80%}.launch .rocket{position:absolute;top:18px;right:18px;width:62px;height:62px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:#fff}.launch::after{content:"";position:absolute;right:-60px;bottom:-70px;width:190px;height:190px;border-radius:50%;background:#1d2740}/* grille catégories */.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cat{padding:12px;text-decoration:none;color:inherit;display:block}.cat .tile{aspect-ratio:1.7/1;border-radius:20px;display:grid;place-items:center;margin-bottom:12px;color:var(--blue)}.cat .tile svg{width:64px;height:64px;stroke-width:1.5}.cat b{font-size:19px;display:block;padding:0 4px}.cat span{color:var(--muted);font-size:16px;padding:0 4px}.t-blue{background:var(--t-blue)}.t-cream{background:var(--t-cream);color:var(--orange)!important}.t-mint{background:var(--t-mint);color:#2e8a4d!important}.t-pink{background:var(--t-pink);color:#d4485a!important}/* produits */.chips{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;font:500 16px 'Roboto',sans-serif;cursor:pointer}.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}.prod{padding:12px}.prod .tile{aspect-ratio:1/1.05;border-radius:20px;display:grid;place-items:center;margin-bottom:10px;position:relative}.prod .tile svg{width:78px;height:78px;stroke-width:1.4}.tag{position:absolute;top:10px;left:10px;background:var(--orange);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px}.prod b{display:block;font-size:17px;padding:0 4px}.prod .pr{padding:0 4px;color:var(--muted);font-size:15px}.prod .pr strong{color:var(--blue);font-size:17px}.add{margin:10px 4px 2px;width:calc(100% - 8px);border:1.5px solid var(--blue);background:none;color:var(--blue);border-radius:999px;padding:10px;font:700 15px 'Roboto',sans-serif;cursor:pointer}.add.ok{background:var(--blue);color:#fff}/* lignes cliquables */.line{display:flex;align-items:center;gap:14px;padding:14px 16px;margin-bottom:12px;text-decoration:none;color:inherit}.line .ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;flex:none;color:#fff}.line b{display:block;font-size:18px}.line span{color:var(--muted);font-size:15px}.line .go{margin-left:auto;color:var(--muted)}.ad{background:var(--orange);color:#fff;border-radius:26px;padding:18px;display:flex;gap:14px;align-items:center;margin-top:16px}.ad .ic{width:54px;height:54px;border-radius:50%;background:#fff;color:var(--orange);display:grid;place-items:center;flex:none}.ad b{font-size:19px;line-height:1.3}footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}/* navigation pastille + aide */.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(660px,calc(100% - 28px));z-index:30;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 6px 24px rgba(15,23,42,.12)}.nav a{color:var(--muted);text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;width:52px;height:52px;border-radius:999px;position:relative}.nav a.on{background:var(--blue);color:#fff;width:auto;padding:0 22px;font-weight:700;font-size:18px}.nav .dot{position:absolute;top:8px;right:8px;width:11px;height:11px;border-radius:50%;background:var(--orange)}.help{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:31;width:64px;height:64px;border-radius:50%;background:var(--blue);color:#fff;border:0;display:grid;place-items:center;box-shadow:0 6px 18px rgba(20,87,245,.4);cursor:pointer;text-decoration:none}@media (min-width:640px){.grid.p{grid-template-columns:repeat(3,1fr)}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}.nav a{width:42px;height:48px}.nav a svg{width:24px;height:24px}.nav a.on{width:auto;padding:0 14px;font-size:15px;gap:6px}@media (max-width:380px){.nav a.on{font-size:14px;padding:0 11px}}.ph{display:flex;align-items:center;gap:16px;margin:18px 0 14px}.ph h1,.pt{font-size:30px;font-weight:700;margin:0;letter-spacing:-.5px}.ph.c h1{flex:1;text-align:center;margin-right:72px}.ph.sb{justify-content:space-between}.back,.plus{width:56px;height:56px;border:0;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}.back{border-radius:18px;background:var(--green)}.plus{border-radius:50%;background:var(--blue)}.back:focus-visible,.plus:focus-visible,.seg button:focus-visible,.outl button:focus-visible,.act button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.search{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 20px;height:58px;color:var(--muted);margin-bottom:14px}.search:focus-within{border-color:var(--blue)}.search input{flex:1;min-width:0;border:0;background:none;outline:0;font:400 18px 'Roboto',sans-serif;color:var(--ink)}.seg{display:flex;background:var(--t-blue);border-radius:999px;padding:6px;margin-bottom:12px}.seg button{flex:1;border:0;background:none;border-radius:999px;padding:12px;font:500 18px 'Roboto',sans-serif;color:var(--muted);cursor:pointer}.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink)}.outl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.outl button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:16px 4px;font:700 15px 'Roboto',sans-serif;cursor:pointer}.outl button[aria-pressed="true"]{border:2px solid var(--blue);color:var(--blue)}.empty{text-align:center;padding:26px 18px}.empty b{display:block;font-size:19px;margin-bottom:8px}.empty span{color:var(--muted)}.ev{display:flex;gap:14px;align-items:center;padding:14px;margin-bottom:12px}.ev .dt{width:64px;height:64px;border-radius:18px;background:var(--t-blue);color:var(--blue);display:grid;place-items:center;text-align:center;font-weight:700;font-size:22px;line-height:1;flex:none}.ev .dt small{display:block;font-size:13px;font-weight:500}.ev b{display:block;font-size:18px}.ev span{color:var(--muted);font-size:15px}.ev .btn{padding:10px 16px;font-size:15px}.ev .btn.done{background:var(--t-mint);color:#1b7a3a}.st{overflow:hidden;padding:0}.st .bn{height:120px;position:relative;display:grid;place-items:center}.st .bn>svg{width:58px;height:58px;stroke-width:1.4;opacity:.7}.st .lg{position:absolute;left:12px;bottom:-24px;width:54px;height:54px;border-radius:16px;background:var(--card);border:3px solid var(--card);display:grid;place-items:center;z-index:1}.st .nw{position:absolute;top:10px;right:10px;background:#0f7a35;color:#fff;font-weight:700;font-size:12px;border-radius:999px;padding:4px 10px}.st .nw.or{background:var(--orange)}.st .bd{padding:32px 14px 14px}.st .bd b{font-size:19px;display:block}.st .sl{color:var(--muted);font-size:15px;margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cp{display:inline-block;background:var(--t-blue);color:var(--blue);font-weight:500;border-radius:999px;padding:6px 12px;font-size:15px}.st .pr{margin-top:10px;color:var(--muted)}.st .pr strong{color:var(--blue);font-size:17px}.st .add{margin:12px 0 0;width:100%}.wal{position:relative;background:var(--navy);border-radius:44px;padding:64px 22px 26px;margin:50px 10px 20px;text-align:center;color:#aab4cc}.wal .c1,.wal .c2{position:absolute;left:20px;right:20px;border-radius:26px 26px 0 0;text-align:left;color:#fff;font-size:14px}.wal .c1{top:-40px;height:80px;background:var(--orange);padding:6px 18px}.wal .c2{top:-14px;height:70px;background:var(--blue);padding:10px 18px}.wal .in{border:2px dashed #2b3654;border-radius:30px;padding:26px 10px 22px}.wal .tot{font-size:34px;color:#fff;font-weight:700;margin-top:6px}.stat{display:flex;justify-content:space-between;padding:18px 22px;margin-bottom:18px}.stat .sub{margin:0}.stat b{font-size:22px}.act{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.act button{border:0;border-radius:22px;padding:18px 6px;color:#fff;font:700 16px 'Roboto',sans-serif;cursor:pointer;display:grid;gap:6px;justify-items:center}.promo{background:var(--blue);color:#fff;border-radius:26px;padding:18px;display:flex;gap:12px;align-items:center;margin-bottom:18px}.promo .gf{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}.promo b{font-size:19px;display:block}.promo span{opacity:.85;font-size:15px}.promo .btn{padding:10px 14px;font-size:15px;color:var(--blue);margin-left:auto}.eic{width:130px;height:130px;border-radius:50%;background:var(--line);color:var(--muted);display:grid;place-items:center;margin:70px auto 22px}.eic svg{width:56px;height:56px;stroke-width:1.5}.adm,.ed,.mf{padding:16px}.adm{margin-bottom:14px}.adm label,.ed label{display:block;font-size:14px;color:var(--muted);margin-bottom:10px}.adm input,.ed input,.ed select,.mf textarea{display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:12px 14px;font:400 17px 'Roboto',sans-serif}.mf textarea{min-height:90px;resize:vertical}.add:disabled{opacity:.5;cursor:default}.ed textarea{display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:12px 14px;font:400 17px 'Roboto',sans-serif;min-height:80px}.drawer{position:fixed;inset:0;z-index:60;display:none}.drawer.open{display:block}.dr-bg{position:absolute;inset:0;background:rgba(15,23,42,.55)}.dr-p{position:absolute;top:0;bottom:0;left:0;width:min(320px,86%);background:var(--card);padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));overflow:auto;border-radius:0 26px 26px 0}.dr-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.dl{display:flex;align-items:center;gap:14px;padding:10px;border-radius:18px;color:var(--ink);text-decoration:none;font-weight:500;font-size:18px}.dl:hover,.dl:focus-visible{background:var(--t-blue);outline:0}.dl .ic2{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--t-blue);color:var(--blue);flex:none}.dr-p hr{border:0;border-top:1px solid var(--line);margin:14px 0}.story{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}.bub{flex:none;width:78px;text-align:center;text-decoration:none;color:var(--ink)}.ring{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:conic-gradient(var(--blue),var(--green),var(--orange),var(--blue));margin:0 auto 6px}.ring .in{width:62px;height:62px;border-radius:50%;border:3px solid var(--bg);display:grid;place-items:center;color:#fff}.bub small{display:block;font-size:13px;line-height:1.2;max-height:2.4em;overflow:hidden}.sc{padding:12px;margin-bottom:14px}.sc .sh{border-radius:20px;padding:22px 20px 34px;color:#fff;margin-bottom:12px;min-height:170px;position:relative}.sc .sh b{font-size:24px;display:block;line-height:1.2;margin-bottom:8px}.sc .sh p{margin:0;font-size:18px}.sc .sh em{position:absolute;right:16px;bottom:10px;font-size:12px;font-weight:700;font-style:normal;letter-spacing:1px;opacity:.85}.sc .row .btn{padding:12px 6px;font-size:16px;flex:1 1 90px}</style>
 </head>
 <body>
+<div id="errbar" role="alert" hidden style="position:fixed;left:8px;right:8px;top:8px;z-index:999;background:#b00020;color:#fff;padding:10px 14px;border-radius:12px;font:14px/1.35 sans-serif"></div>
+<script>
+function koraaErr(t){var b=document.getElementById("errbar");if(b){b.hidden=false;b.textContent=t}}
+window.onerror=function(m,u,l){koraaErr("Erreur : "+m+" (ligne "+l+")")};
+setTimeout(function(){if(!window.__koraaOK)koraaErr("Le site n’a pas démarré. Le fichier index.html est peut-être incomplet : vérifiez qu’il se termine par </html>.")},2500);
+</script>
 <script>var SB={url:"",key:"",admins:[]};</script>
-<script src="config.js"></script>
 <!--
-  === VOS PRIX ET VOS NUMEROS ===
- wa  : numéro WhatsApp des commandes, avec l’indicatif, sans + (ex. 237600000000)
- tel : numéro pour les appels (facultatif)
- p   : prix en nombre sans espace (ex. 15000). null = "Prix à définir"
- o   : ancien prix (facultatif, sinon null)   tag : "", "Nouveau" ou "Promo"
- c   : catégorie = Hauts, Robes, Bas ou Accessoires
- statuts : t = titre, d = texte, c = couleur (blue, orange, green ou dark)
- Pour ajouter un article, copiez une ligne { ... } et pensez à la virgule.
+=== VOS PRIX ET VOS NUMEROS ===
+wa  : numéro WhatsApp des commandes, avec l’indicatif, sans + (ex. 237600000000)
+wa2 : second numéro WhatsApp   tel : numéro d’appel   tg : numéro Telegram
+p   : prix en nombre sans espace (ex. 15000). null = "Prix à définir"
+o   : ancien prix (facultatif, sinon null)   tag : "", "Nouveau" ou "Promo"
+c   : catégorie = Hauts, Robes, Bas ou Accessoires
+statuts : t = titre, d = texte, c = couleur (blue, orange, green ou dark)
+Pour ajouter un article, copiez une ligne { ... } et pensez à la virgule.
 -->
 <script type="application/json" id="catalog">
-{"wa": "", "tel": "", "items": [
- {"n": "Chemise Savane", "c": "Hauts", "p": null, "o": null, "tag": ""},
- {"n": "Robe Soleil", "c": "Robes", "p": null, "o": null, "tag": "Nouveau"},
- {"n": "Pantalon Lin", "c": "Bas", "p": null, "o": null, "tag": ""},
- {"n": "Sac Cabas", "c": "Accessoires", "p": null, "o": null, "tag": ""},
- {"n": "T-shirt Koraa", "c": "Hauts", "p": null, "o": null, "tag": "Nouveau"},
- {"n": "Robe Nuit", "c": "Robes", "p": null, "o": null, "tag": ""}
+{"wa": "237657873026", "wa2": "237640425445", "tel": "237640425445", "tg": "237657779314", "items": [
+{"n": "Chemise Savane", "c": "Hauts", "p": null, "o": null, "tag": ""},
+{"n": "Robe Soleil", "c": "Robes", "p": null, "o": null, "tag": "Nouveau"},
+{"n": "Pantalon Lin", "c": "Bas", "p": null, "o": null, "tag": ""},
+{"n": "Sac Cabas", "c": "Accessoires", "p": null, "o": null, "tag": ""},
+{"n": "T-shirt Koraa", "c": "Hauts", "p": null, "o": null, "tag": "Nouveau"},
+{"n": "Robe Nuit", "c": "Robes", "p": null, "o": null, "tag": ""}
 ], "statuts": [
- {"t": "Collection 01 arrive", "d": "Les premières pièces Maison Koraa sont bientôt là. Soyez parmi les premiers à les porter.", "c": "blue"},
- {"t": "Offre de lancement", "d": "-20 % sur votre première commande avec le code KORAA20.", "c": "orange"},
- {"t": "Notre premier défilé", "d": "Rendez-vous le 28 décembre à 18h pour découvrir la collection en direct.", "c": "green"}
+{"t": "Collection 01 arrive", "d": "Les premières pièces Maison Koraa sont bientôt là. Soyez parmi les premiers à les porter.", "c": "blue"},
+{"t": "Offre de lancement", "d": "-20 % sur votre première commande avec le code KORAA20.", "c": "orange"},
+{"t": "Notre premier défilé", "d": "Rendez-vous le 28 décembre à 18h pour découvrir la collection en direct.", "c": "green"}
 ]}
 </script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="shirt" viewBox="0 0 24 24"><path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0Z"/></symbol>
-  <symbol id="dress" viewBox="0 0 24 24"><path d="M9 3h6l-1 5 4 13H6L10 8 9 3Z"/><path d="M10 8h4"/></symbol>
-  <symbol id="pants" viewBox="0 0 24 24"><path d="M7 3h10l1 18h-5l-1-10-1 10H6L7 3Z"/></symbol>
-  <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></symbol>
+<symbol id="shirt" viewBox="0 0 24 24"><path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0Z"/></symbol>
+<symbol id="dress" viewBox="0 0 24 24"><path d="M9 3h6l-1 5 4 13H6L10 8 9 3Z"/><path d="M10 8h4"/></symbol>
+<symbol id="pants" viewBox="0 0 24 24"><path d="M7 3h10l1 18h-5l-1-10-1 10H6L7 3Z"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></symbol>
 </svg>
-
 <header>
-  <div class="wrap">
-    <button class="ib" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="dr"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="logo" aria-label="Maison Koraa">Koraa<i></i><small>Maison de mode</small></div>
-    <button class="ib" aria-label="Panier" id="cartBtn"><svg class="i"><use href="#bag"/></svg><span class="badge" id="count" hidden>0</span></button>
-  </div>
+<div class="wrap">
+<button class="ib" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="dr"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="logo" aria-label="Maison Koraa">Koraa<i></i><small>Maison de mode</small></div>
+<button class="ib" aria-label="Panier" id="cartBtn"><svg class="i"><use href="#bag"/></svg><span class="badge" id="count" hidden>0</span></button>
+</div>
 </header>
-
 <div class="drawer" id="dr">
-  <div class="dr-bg" data-close="1"></div>
-  <aside class="dr-p" role="dialog" aria-label="Menu">
-    <div class="dr-h"><div class="logo">Koraa<i></i><small>Maison de mode</small></div><button class="ib" data-close="1" aria-label="Fermer le menu">✕</button></div>
-    <a class="dl" href="#accueil"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4v-9Z"/></svg></span>Accueil</a><a class="dl" href="#boutique"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><use href="#bag"/></svg></span>Boutique</a><a class="dl" href="#evenements"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 0 0 4v4h16v-4a2 2 0 0 1 0-4V6H4v2Z"/></svg></span>Événements</a><a class="dl" href="#panier"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12h5"/></svg></span>Panier</a><a class="dl" href="#messages"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></svg></span>Messages</a><a class="dl" href="#statut"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>Koraa Statut</a>
-    <hr>
-    <button class="btn blue" id="instMenu" style="width:100%">Télécharger l’application</button>
-    <p class="sub" id="instHelp" hidden style="margin:12px 4px 0"></p>
-  </aside>
+<div class="dr-bg" data-close="1"></div>
+<aside class="dr-p" role="dialog" aria-label="Menu">
+<div class="dr-h"><div class="logo">Koraa<i></i><small>Maison de mode</small></div><button class="ib" data-close="1" aria-label="Fermer le menu">✕</button></div>
+<a class="dl" href="#accueil"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4v-9Z"/></svg></span>Accueil</a><a class="dl" href="#boutique"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><use href="#bag"/></svg></span>Boutique</a><a class="dl" href="#evenements"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 0 0 4v4h16v-4a2 2 0 0 1 0-4V6H4v2Z"/></svg></span>Événements</a><a class="dl" href="#panier"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12h5"/></svg></span>Panier</a><a class="dl" href="#messages"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></svg></span>Messages</a><a class="dl" href="#statut"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>Koraa Statut</a>
+<hr>
+<button class="btn blue" id="instMenu" style="width:100%">Télécharger l’application</button>
+<p class="sub" id="instHelp" hidden style="margin:12px 4px 0"></p>
+</aside>
 </div>
 <main class="wrap">
 <div class="view" id="v-accueil">
-  <div class="card welcome">
-    <div class="avatar">K</div>
-    <div>
-      <div>Bienvenue chez<b>Maison Koraa</b></div>
-      <span class="pill">Nouvelle marque</span>
-      <div style="color:var(--muted);margin-top:4px">Livraison partout au Cameroun</div>
-    </div>
-  </div>
-
-  <section id="stSec">
-    <h2>Koraa Statut</h2>
-    <p class="sub">Nos projets du moment</p>
-    <div class="story" id="stStrip"></div>
-  </section>
-  <div class="offer">
-    <div class="k">OFFRE DE LANCEMENT</div>
-    <div class="big">-20<span>%</span></div>
-    <p>Sur votre première commande avec le code KORAA20.</p>
-    <div class="row">
-      <a class="btn white" href="#produits">Acheter</a>
-      <a class="btn dark" href="#marque">Découvrir</a>
-    </div>
-  </div>
-
-  <div class="launch" id="marque">
-    <div class="rocket"><svg class="i"><path d="M5 19c0-3 2-4 3-4l1 1c0 1-1 3-4 3ZM9 15l-2-2c1-4 5-8 12-8 0 7-4 11-8 12l-2-2ZM15 9h.01"/></svg></div>
-    <div class="k">COLLECTION 01</div>
-    <h1>Une marque née ici, portée partout.</h1>
-    <p>Des coupes soignées, des tissus choisis, des prix justes. Soyez parmi les premiers à la porter.</p>
-    <a class="btn blue" href="#boutique">Voir la boutique</a>
-  </div>
-  <button class="btn orange" id="inst" hidden style="width:100%;margin-top:16px">Installer l’application</button>
-  <section>
-    <h2>Explorer</h2>
-    <p class="sub">Choisissez où aller</p>
-    <div class="grid">
-      <a class="card cat" href="#boutique"><div class="tile t-blue"><svg class="i"><use href="#bag"/></svg></div><b>Boutique</b><span>Tous les articles</span></a>
-      <a class="card cat" href="#collection"><div class="tile t-cream"><svg class="i" viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 0 0 4v4h16v-4a2 2 0 0 1 0-4V6H4v2Z"/></svg></div><b>Événements</b><span>Lancements &amp; défilés</span></a>
-      <a class="card cat" href="#panier"><div class="tile t-mint"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12h5"/></svg></div><b>Panier</b><span>Vos articles</span></a>
-      <a class="card cat" href="#contact"><div class="tile t-pink"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></svg></div><b>Messages</b><span>WhatsApp &amp; Telegram</span></a>
-    </div>
-  </section>
-  <section>
-    <h2>Rejoignez-nous</h2>
-    <p class="sub">Suivez nos chaînes et les nouveautés en direct</p>
-    <a class="card line" href="https://whatsapp.com/channel/0029VbE7JCP5fM5hV1ZWQt1r" target="_blank" rel="noopener"><div class="ic" style="background:#25d366"><svg class="i"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/></svg></div><div><b>WhatsApp</b><span>Notre chaîne officielle</span></div><svg class="i go"><path d="m9 6 6 6-6 6"/></svg></a>
-    <a class="card line" href="https://t.me/boost?c=5812445992" target="_blank" rel="noopener"><div class="ic" style="background:#0a8bd0"><svg class="i"><path d="m21 4-3 16-6-5-3 3v-5L21 4ZM9 13l12-9"/></svg></div><div><b>Telegram</b><span>Canal d’annonces</span></div><svg class="i go"><path d="m9 6 6 6-6 6"/></svg></a>
-  </section>
-  <footer>© 2026 Maison Koraa · Nom et contenus à remplacer par les vôtres · <a href="#admin" style="color:inherit">Administration</a></footer>
+<div class="card welcome">
+<div class="avatar">K</div>
+<div>
+<div>Bienvenue chez <b>Maison Koraa</b></div>
+<span class="pill">Nouvelle marque</span>
+<div style="color:var(--muted);margin-top:4px">Livraison partout au Cameroun</div>
+</div>
+</div>
+<section id="stSec">
+<h2>Koraa Statut</h2>
+<p class="sub">Nos projets du moment</p>
+<div class="story" id="stStrip"></div>
+</section>
+<div class="offer">
+<div class="k">OFFRE DE LANCEMENT</div>
+<div class="big">-20<span>%</span></div>
+<p>Sur votre première commande avec le code KORAA20.</p>
+<div class="row">
+<a class="btn white" href="#produits">Acheter</a>
+<a class="btn dark" href="#marque">Découvrir</a>
+</div>
+</div>
+<div class="launch" id="marque">
+<div class="rocket"><svg class="i"><path d="M5 19c0-3 2-4 3-4l1 1c0 1-1 3-4 3ZM9 15l-2-2c1-4 5-8 12-8 0 7-4 11-8 12l-2-2ZM15 9h.01"/></svg></div>
+<div class="k">COLLECTION 01</div>
+<h1>Une marque née ici, portée partout.</h1>
+<p>Des coupes soignées, des tissus choisis, des prix justes. Soyez parmi les premiers à la porter.</p>
+<a class="btn blue" href="#boutique">Voir la boutique</a>
+</div>
+<button class="btn orange" id="inst" hidden style="width:100%;margin-top:16px">Installer l’application</button>
+<section>
+<h2>Explorer</h2>
+<p class="sub">Choisissez où aller</p>
+<div class="grid">
+<a class="card cat" href="#boutique"><div class="tile t-blue"><svg class="i"><use href="#bag"/></svg></div><b>Boutique</b><span>Tous les articles</span></a>
+<a class="card cat" href="#collection"><div class="tile t-cream"><svg class="i" viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 0 0 4v4h16v-4a2 2 0 0 1 0-4V6H4v2Z"/></svg></div><b>Événements</b><span>Lancements &amp; défilés</span></a>
+<a class="card cat" href="#panier"><div class="tile t-mint"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12h5"/></svg></div><b>Panier</b><span>Vos articles</span></a>
+<a class="card cat" href="#contact"><div class="tile t-pink"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></svg></div><b>Messages</b><span>WhatsApp &amp; Telegram</span></a>
+</div>
+</section>
+<section>
+<h2>Rejoignez-nous</h2>
+<p class="sub">Suivez nos chaînes et les nouveautés en direct</p>
+<a class="card line" href="https://whatsapp.com/channel/0029VbE7JCP5fM5hV1ZWQt1r" target="_blank" rel="noopener"><div class="ic" style="background:#25d366"><svg class="i"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/></svg></div><div><b>WhatsApp</b><span>Notre chaîne officielle</span></div><svg class="i go"><path d="m9 6 6 6-6 6"/></svg></a>
+<a class="card line" href="https://t.me/boost?c=5812445992" target="_blank" rel="noopener"><div class="ic" style="background:#0a8bd0"><svg class="i"><path d="m21 4-3 16-6-5-3 3v-5L21 4ZM9 13l12-9"/></svg></div><div><b>Telegram</b><span>Canal d’annonces</span></div><svg class="i go"><path d="m9 6 6 6-6 6"/></svg></a>
+</section>
+<footer>© 2026 Maison Koraa · Nom et contenus à remplacer par les vôtres · v4</footer>
 </div>
 <div class="view" id="v-boutique" hidden>
-  <h1 class="pt" style="margin-top:18px">Boutique</h1>
-  <p class="sub" id="cnt"></p>
-  <div class="card adm" id="adm" hidden>
-    <b style="font-size:18px">Mode gestion</b>
-    <p class="sub" style="margin:4px 0 12px">Vous seul voyez cette zone. Les visiteurs peuvent uniquement consulter et commander.</p>
-    <label>Numéro WhatsApp qui reçoit les commandes (avec l’indicatif, sans +)<input id="wa" inputmode="tel" placeholder="Ex. 237600000000"></label>
-    <label>Numéro pour les appels (facultatif, même format)<input id="tel" inputmode="tel" placeholder="Ex. 237600000000"></label>
-    <div class="row">
-      <button class="btn blue" id="editTog">Modifier les articles</button>
-      <button class="btn orange" id="addArt" hidden>Ajouter un article</button>
-      <button class="btn" data-save="1" style="background:var(--green);color:#fff">Enregistrer pour tous</button>
-    </div>
-    <p class="sub admmsg" hidden style="margin:10px 0 0"></p>
-  </div>
-  <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Rechercher un article…" aria-label="Rechercher un article"></label>
-  <div class="chips" id="chips" role="group" aria-label="Filtrer par catégorie"></div>
-  <div class="grid p" id="list"></div>
-  <div class="ad">
-    <div class="ic"><svg class="i"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1ZM17 9a4 4 0 0 1 0 6"/></svg></div>
-    <b>Votre marque ici : réservez un espace publicitaire.</b>
-  </div>
+<h1 class="pt" style="margin-top:18px">Boutique</h1>
+<p class="sub" id="cnt"></p>
+<div class="card adm" id="adm" hidden>
+<b style="font-size:18px">Mode gestion</b>
+<p class="sub" style="margin:4px 0 12px">Vous seul voyez cette zone. Les visiteurs peuvent uniquement consulter et commander.</p>
+<label>Numéro WhatsApp qui reçoit les commandes (avec l’indicatif, sans +)<input id="wa" inputmode="tel" placeholder="Ex. 237600000000"></label>
+<label>Second numéro WhatsApp<input id="wa2" inputmode="tel" placeholder="Ex. 237600000000"></label>
+<label>Numéro d’appel rapide<input id="tel" inputmode="tel" placeholder="Ex. 237600000000"></label>
+<label>Numéro Telegram<input id="tg" inputmode="tel" placeholder="Ex. 237600000000"></label>
+<div class="row">
+<button class="btn blue" id="editTog">Modifier les articles</button>
+<button class="btn orange" id="addArt" hidden>Ajouter un article</button>
+<button class="btn" data-save="1" style="background:var(--green);color:#fff">Enregistrer pour tous</button>
+</div>
+<p class="sub admmsg" hidden style="margin:10px 0 0"></p>
+</div>
+<label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Rechercher un article…" aria-label="Rechercher un article"></label>
+<div class="chips" id="chips" role="group" aria-label="Filtrer par catégorie"></div>
+<div class="grid p" id="list"></div>
+<div class="ad">
+<div class="ic"><svg class="i"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1ZM17 9a4 4 0 0 1 0 6"/></svg></div>
+<b>Votre marque ici : réservez un espace publicitaire.</b>
+</div>
 </div>
 <div class="view" id="v-evenements" hidden>
-  <div class="ph"><button class="back" data-go="accueil" aria-label="Retour"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><h1>Événements</h1></div>
-  <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="evq" type="search" placeholder="Rechercher un événement…" aria-label="Rechercher un événement"></label>
-  <div class="seg"><button data-s="1" aria-pressed="true">À venir</button><button data-s="0" aria-pressed="false">Passés</button></div>
-  <div class="outl"><button data-t="Lancement" aria-pressed="false">Lancements</button><button data-t="Défilé" aria-pressed="false">Défilés</button><button data-t="Vente privée" aria-pressed="false">Ventes privées</button></div>
-  <div id="evList"></div>
+<div class="ph"><button class="back" data-go="accueil" aria-label="Retour"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><h1>Événements</h1></div>
+<label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="evq" type="search" placeholder="Rechercher un événement…" aria-label="Rechercher un événement"></label>
+<div class="seg"><button data-s="1" aria-pressed="true">À venir</button><button data-s="0" aria-pressed="false">Passés</button></div>
+<div class="outl"><button data-t="Lancement" aria-pressed="false">Lancements</button><button data-t="Défilé" aria-pressed="false">Défilés</button><button data-t="Vente privée" aria-pressed="false">Ventes privées</button></div>
+<div id="evList"></div>
 </div>
 <div class="view" id="v-panier" hidden>
-  <div class="ph c"><button class="back" data-go="accueil" aria-label="Retour"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><h1>Panier</h1></div>
-  <div class="wal"><div class="c1" id="tc">ARTICLES · 0</div><div class="c2">TOTAL</div>
-    <div class="in">Total à payer<div class="tot" id="tot">0 FCFA</div></div></div>
-  <div class="card stat"><div><div class="sub">Articles</div><b id="nArt">0</b></div><div style="text-align:right"><div class="sub">Réduction</div><b id="red">0 F</b></div></div>
-  <div class="act">
-    <button id="order" style="background:var(--blue)"><svg class="i" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Commander</button>
-    <button data-go="boutique" style="background:var(--green)"><svg class="i"><use href="#bag"/></svg>Boutique</button>
-    <button id="clear" style="background:var(--orange)"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>Vider</button>
-  </div>
-  <div class="promo"><div class="gf"><svg class="i" viewBox="0 0 24 24"><path d="M4 9h16v4H4zM6 13v7h12v-7M12 9v11M12 9c-3 0-4-4-1-4 2 0 1 4 1 4Zm0 0c3 0 4-4 1-4-2 0-1 4-1 4Z"/></svg></div><div><b>Code KORAA20</b><span>-20 % sur votre première commande</span></div><button class="btn white" id="promo">Appliquer</button></div>
-  <p class="sub" id="msg" hidden style="text-align:center"></p>
-  <div id="cartList"></div>
+<div class="ph c"><button class="back" data-go="accueil" aria-label="Retour"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><h1>Panier</h1></div>
+<div class="wal"><div class="c1" id="tc">ARTICLES · 0</div><div class="c2">TOTAL</div>
+<div class="in">Total à payer<div class="tot" id="tot">0 FCFA</div></div></div>
+<div class="card stat"><div><div class="sub">Articles</div><b id="nArt">0</b></div><div style="text-align:right"><div class="sub">Réduction</div><b id="red">0 F</b></div></div>
+<div class="act">
+<button id="order" style="background:var(--blue)"><svg class="i" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Commander</button>
+<button data-go="boutique" style="background:var(--green)"><svg class="i"><use href="#bag"/></svg>Boutique</button>
+<button id="clear" style="background:var(--orange)"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>Vider</button>
+</div>
+<div class="promo"><div class="gf"><svg class="i" viewBox="0 0 24 24"><path d="M4 9h16v4H4zM6 13v7h12v-7M12 9v11M12 9c-3 0-4-4-1-4 2 0 1 4 1 4Zm0 0c3 0 4-4 1-4-2 0-1 4-1 4Z"/></svg></div><div><b>Code KORAA20</b><span>-20 % sur votre première commande</span></div><button class="btn white" id="promo">Appliquer</button></div>
+<p class="sub" id="msg" hidden style="text-align:center"></p>
+<div id="cartList"></div>
 </div>
 <div class="view" id="v-messages" hidden>
-  <div class="ph sb"><h1 class="pt">Messages</h1><button class="plus" data-new="1" aria-label="Nouvelle conversation"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
-  <label class="search" style="border-radius:16px;background:var(--t-blue)"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" placeholder="Rechercher des conversations…" aria-label="Rechercher des conversations"></label>
-  <section id="nums" style="margin:6px 0 18px"></section>
-  <div style="text-align:center">
-    <div class="eic"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg></div>
-    <h2>Aucune conversation</h2>
-    <p class="sub">Commencez une nouvelle conversation en cliquant sur le bouton +</p>
-    <button class="btn blue" data-new="1">Nouvelle conversation</button>
-  </div>
-  <section id="newc" hidden style="margin-top:26px">
-    <h2>Écrire à Maison Koraa</h2>
-    <p class="sub">Choisissez votre application</p>
-    <a class="card line" href="https://whatsapp.com/channel/0029VbE7JCP5fM5hV1ZWQt1r" target="_blank" rel="noopener"><div class="ic" style="background:#25d366"><svg class="i"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/></svg></div><div><b>WhatsApp</b><span>Commandes &amp; conseils</span></div><svg class="i go"><path d="m9 6 6 6-6 6"/></svg></a>
-    <a class="card line" href="https://t.me/boost?c=5812445992" target="_blank" rel="noopener"><div class="ic" style="background:#0a8bd0"><svg class="i"><path d="m21 4-3 16-6-5-3 3v-5L21 4ZM9 13l12-9"/></svg></div><div><b>Telegram</b><span>Canal d’annonces</span></div><svg class="i go"><path d="m9 6 6 6-6 6"/></svg></a>
-    <div class="card mf" style="margin-top:6px">
-      <b style="font-size:18px">Envoyer un message</b>
-      <p class="sub" style="margin:4px 0 10px">Votre message part sur le WhatsApp de la marque.</p>
-      <textarea id="mtxt" placeholder="Votre message…" aria-label="Votre message"></textarea>
-      <button class="btn blue" id="sendMsg" style="width:100%;margin-top:10px">Envoyer sur WhatsApp</button>
-      <p class="sub" id="mfb" hidden style="margin:10px 0 0"></p>
-    </div>
-  </section>
+<div class="ph sb"><h1 class="pt">Messages</h1><button class="plus" data-new="1" aria-label="Nouvelle conversation"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<label class="search" style="border-radius:16px;background:var(--t-blue)"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" placeholder="Rechercher des conversations…" aria-label="Rechercher des conversations"></label>
+<section id="nums" style="margin:6px 0 18px"></section>
+<div style="text-align:center">
+<div class="eic"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg></div>
+<h2>Aucune conversation</h2>
+<p class="sub">Commencez une nouvelle conversation en cliquant sur le bouton +</p>
+<button class="btn blue" data-new="1">Nouvelle conversation</button>
+</div>
+<section id="newc" hidden style="margin-top:26px">
+<h2>Écrire à Maison Koraa</h2>
+<p class="sub">Choisissez votre application</p>
+<a class="card line" href="https://whatsapp.com/channel/0029VbE7JCP5fM5hV1ZWQt1r" target="_blank" rel="noopener"><div class="ic" style="background:#25d366"><svg class="i"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/></svg></div><div><b>WhatsApp</b><span>Commandes &amp; conseils</span></div><svg class="i go"><path d="m9 6 6 6-6 6"/></svg></a>
+<a class="card line" href="https://t.me/boost?c=5812445992" target="_blank" rel="noopener"><div class="ic" style="background:#0a8bd0"><svg class="i"><path d="m21 4-3 16-6-5-3 3v-5L21 4ZM9 13l12-9"/></svg></div><div><b>Telegram</b><span>Canal d’annonces</span></div><svg class="i go"><path d="m9 6 6 6-6 6"/></svg></a>
+<div class="card mf" style="margin-top:6px">
+<b style="font-size:18px">Envoyer un message</b>
+<p class="sub" style="margin:4px 0 10px">Votre message part sur le WhatsApp de la marque.</p>
+<textarea id="mtxt" placeholder="Votre message…" aria-label="Votre message"></textarea>
+<button class="btn blue" id="sendMsg" style="width:100%;margin-top:10px">Envoyer sur WhatsApp</button>
+<p class="sub" id="mfb" hidden style="margin:10px 0 0"></p>
+</div>
+</section>
 </div>
 <div class="view" id="v-statut" hidden>
-  <div class="ph"><button class="back" data-go="accueil" aria-label="Retour"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><h1>Koraa Statut</h1></div>
-  <p class="sub">Nos projets et nos nouveautés. Touchez « Partager » puis choisissez WhatsApp : statut, chaîne ou contacts.</p>
-  <div class="card adm" id="stAdm" hidden>
-    <b style="font-size:18px">Gestion des statuts</b>
-    <div class="row" style="margin-top:12px">
-      <button class="btn blue" id="stTog">Gérer les statuts</button>
-      <button class="btn orange" id="addSt" hidden>Ajouter un statut</button>
-      <button class="btn" data-save="1" style="background:var(--green);color:#fff">Enregistrer pour tous</button>
-    </div>
-    <p class="sub admmsg" hidden style="margin:10px 0 0"></p>
-  </div>
-  <div id="stList"></div>
-  <p class="sub" id="stMsg" hidden style="text-align:center"></p>
+<div class="ph"><button class="back" data-go="accueil" aria-label="Retour"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><h1>Koraa Statut</h1></div>
+<p class="sub">Nos projets et nos nouveautés. Touchez « Partager » puis choisissez WhatsApp : statut, chaîne ou contacts.</p>
+<div class="card adm" id="stAdm" hidden>
+<b style="font-size:18px">Gestion des statuts</b>
+<div class="row" style="margin-top:12px">
+<button class="btn blue" id="stTog">Gérer les statuts</button>
+<button class="btn orange" id="addSt" hidden>Ajouter un statut</button>
+<button class="btn" data-save="1" style="background:var(--green);color:#fff">Enregistrer pour tous</button>
+</div>
+<p class="sub admmsg" hidden style="margin:10px 0 0"></p>
+</div>
+<div id="stList"></div>
+<p class="sub" id="stMsg" hidden style="text-align:center"></p>
 </div>
 <div class="view" id="v-admin" hidden>
-  <div class="ph"><button class="back" data-go="accueil" aria-label="Retour"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><h1>Administration</h1></div>
-  <div class="card adm" id="loginBox">
-    <p class="sub">Espace réservé aux administrateurs de Maison Koraa.</p>
-    <label>E-mail<input id="aem" type="email" autocomplete="username" inputmode="email"></label>
-    <label>Mot de passe<input id="apw" type="password" autocomplete="current-password"></label>
-    <button class="btn blue" id="doLogin" style="width:100%">Se connecter</button>
-    <p class="sub" id="amsg" hidden style="margin:12px 0 0"></p>
-  </div>
-  <div class="card adm" id="okBox" hidden>
-    <b style="font-size:18px" id="who"></b>
-    <p class="sub" style="margin:6px 0 12px">Modifiez les articles dans Boutique et les statuts dans Koraa Statut.</p>
-    <div class="row"><button class="btn blue" data-go="boutique">Boutique</button><button class="btn orange" data-go="statut">Statuts</button><button class="btn" id="doLogout" style="background:var(--t-pink);color:#c0364a">Se déconnecter</button></div>
-  </div>
+<div class="ph"><button class="back" data-go="accueil" aria-label="Retour"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><h1>Administration</h1></div>
+<div class="card adm" id="loginBox">
+<p class="sub">Espace réservé aux administrateurs de Maison Koraa.</p>
+<label>E-mail<input id="aem" type="email" autocomplete="username" inputmode="email"></label>
+<label>Mot de passe<input id="apw" type="password" autocomplete="current-password"></label>
+<button class="btn blue" id="doLogin" style="width:100%">Se connecter</button>
+<p class="sub" id="amsg" hidden style="margin:12px 0 0"></p>
+</div>
+<div class="card adm" id="okBox" hidden>
+<b style="font-size:18px" id="who"></b>
+<p class="sub" style="margin:6px 0 12px">Modifiez les articles dans Boutique et les statuts dans Koraa Statut.</p>
+<div class="row"><button class="btn blue" data-go="boutique">Boutique</button><button class="btn orange" data-go="statut">Statuts</button><button class="btn" id="doLogout" style="background:var(--t-pink);color:#c0364a">Se déconnecter</button></div>
+</div>
 </div>
 </main>
-
 <a class="help" href="#messages" aria-label="Aide"><svg class="i" style="width:30px;height:30px"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 17v.01"/></svg></a>
-
 <nav class="nav" aria-label="Navigation principale">
-  <a href="#accueil" data-v="accueil" data-l="Accueil" aria-label="Accueil"><svg class="i"><path d="M4 11 12 4l8 7v9H4v-9Z"/></svg><span class="lb"></span></a>
-  <a href="#boutique" data-v="boutique" data-l="Boutique" aria-label="Boutique"><svg class="i"><use href="#bag"/></svg><span class="lb"></span></a>
-  <a href="#evenements" data-v="evenements" data-l="Événements" aria-label="Événements"><svg class="i"><path d="M4 8a2 2 0 0 0 0 4v4h16v-4a2 2 0 0 1 0-4V6H4v2Z"/></svg><span class="lb"></span></a>
-  <a href="#panier" data-v="panier" data-l="Panier" aria-label="Panier"><svg class="i"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12h5"/></svg><span class="lb"></span></a>
-  <a href="#messages" data-v="messages" data-l="Messages" aria-label="Messages"><svg class="i"><path d="M4 5h16v11H9l-5 4V5Z"/></svg><span class="lb"></span></a>
+<a href="#accueil" data-v="accueil" data-l="Accueil" aria-label="Accueil"><svg class="i"><path d="M4 11 12 4l8 7v9H4v-9Z"/></svg><span class="lb"></span></a>
+<a href="#boutique" data-v="boutique" data-l="Boutique" aria-label="Boutique"><svg class="i"><use href="#bag"/></svg><span class="lb"></span></a>
+<a href="#evenements" data-v="evenements" data-l="Événements" aria-label="Événements"><svg class="i"><path d="M4 8a2 2 0 0 0 0 4v4h16v-4a2 2 0 0 1 0-4V6H4v2Z"/></svg><span class="lb"></span></a>
+<a href="#panier" data-v="panier" data-l="Panier" aria-label="Panier"><svg class="i"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12h5"/></svg><span class="lb"></span></a>
+<a href="#messages" data-v="messages" data-l="Messages" aria-label="Messages"><svg class="i"><path d="M4 5h16v11H9l-5 4V5Z"/></svg><span class="lb"></span></a>
 </nav>
-
 <script>
 var SRC="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
-var DEF={"wa": "", "tel": "", "items": [{"n": "Chemise Savane", "c": "Hauts", "p": null, "o": null, "tag": ""}, {"n": "Robe Soleil", "c": "Robes", "p": null, "o": null, "tag": "Nouveau"}, {"n": "Pantalon Lin", "c": "Bas", "p": null, "o": null, "tag": ""}, {"n": "Sac Cabas", "c": "Accessoires", "p": null, "o": null, "tag": ""}, {"n": "T-shirt Koraa", "c": "Hauts", "p": null, "o": null, "tag": "Nouveau"}, {"n": "Robe Nuit", "c": "Robes", "p": null, "o": null, "tag": ""}], "statuts": [{"t": "Collection 01 arrive", "d": "Les premières pièces Maison Koraa sont bientôt là. Soyez parmi les premiers à les porter.", "c": "blue"}, {"t": "Offre de lancement", "d": "-20 % sur votre première commande avec le code KORAA20.", "c": "orange"}, {"t": "Notre premier défilé", "d": "Rendez-vous le 28 décembre à 18h pour découvrir la collection en direct.", "c": "green"}]};
+var DEF={wa:"237657873026",wa2:"237640425445",tel:"237640425445",tg:"237657779314",items:[],statuts:[]};
 var CAT;try{CAT=JSON.parse(document.getElementById("catalog").textContent)}catch(e){CAT=null}
 if(!CAT||!CAT.items)CAT=DEF;
 if(!CAT.statuts)CAT.statuts=DEF.statuts;
@@ -417,9 +239,9 @@ var P=CAT.items;
 var CM={Hauts:["shirt","t-blue"],Robes:["dress","t-cream"],Bas:["pants","t-mint"],Accessoires:["bag","t-pink"]};
 var CATS=["Hauts","Robes","Bas","Accessoires"];
 var E=[
- {t:"Lancement Collection 01",dd:"20",m:"déc.",h:"16h",l:"Douala",ty:"Lancement",up:1},
- {t:"Défilé Maison Koraa",dd:"28",m:"déc.",h:"18h",l:"Yaoundé",ty:"Défilé",up:1},
- {t:"Vente privée de fin d’année",dd:"31",m:"déc.",h:"10h",l:"En ligne",ty:"Vente privée",up:1}
+{t:"Lancement Collection 01",dd:"20",m:"déc.",h:"16h",l:"Douala",ty:"Lancement",up:1},
+{t:"Défilé Maison Koraa",dd:"28",m:"déc.",h:"18h",l:"Yaoundé",ty:"Défilé",up:1},
+{t:"Vente privée de fin d’année",dd:"31",m:"déc.",h:"10h",l:"En ligne",ty:"Vente privée",up:1}
 ];
 var filter="Tout",qry="",evq="",evTab=1,evTy="",items={},promo=false,edit=false,stEdit=false,dp=null;
 function $(i){return document.getElementById(i)}
@@ -429,244 +251,269 @@ function money(n){return fmt(n)+" FCFA"}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function waLink(t){return "https://wa.me/"+CAT.wa+"?text="+encodeURIComponent(t)}
 function render(){
-  var cs=["Tout"].concat(CATS);
-  $("chips").innerHTML=edit?"":cs.map(function(c){
-    var n=c==="Tout"?P.length:P.filter(function(x){return x.c===c}).length;
-    return '<button class="chip" aria-pressed="'+(c===filter)+'" data-f="'+c+'">'+c+' ('+n+')</button>';
-  }).join("");
-  var h="";
-  P.forEach(function(x,k){
-    if(!edit){
-      if(filter!=="Tout"&&x.c!==filter)return;
-      if(qry&&(x.n+" "+x.c).toLowerCase().indexOf(qry)<0)return;
-    }
-    if(edit){
-      h+='<div class="card ed"><label>Nom<input data-e="n" data-k="'+k+'" value="'+esc(x.n)+'"></label>'+
-      '<label>Catégorie<select data-e="c" data-k="'+k+'">'+CATS.map(function(c){return '<option'+(c===x.c?' selected':'')+'>'+c+'</option>'}).join("")+'</select></label>'+
-      '<label>Prix (FCFA)<input data-e="p" data-k="'+k+'" inputmode="numeric" placeholder="Ex. 15000" value="'+(x.p||"")+'"></label>'+
-      '<label>Ancien prix, facultatif<input data-e="o" data-k="'+k+'" inputmode="numeric" value="'+(x.o||"")+'"></label>'+
-      '<label>Badge<select data-e="tag" data-k="'+k+'">'+["","Nouveau","Promo"].map(function(t){return '<option value="'+t+'"'+(t===x.tag?' selected':'')+'>'+(t||"Aucun")+'</option>'}).join("")+'</select></label>'+
-      '<button class="btn" data-del="'+k+'" style="background:var(--t-pink);color:#c0364a;width:100%">Supprimer</button></div>';
-      return;
-    }
-    var m=CM[x.c]||CM.Hauts;
-    h+='<div class="card st"><div class="bn '+m[1]+'">'+(x.tag?'<span class="nw'+(x.tag==="Nouveau"?'':' or')+'">'+x.tag.toUpperCase()+'</span>':'')+
-    '<svg class="i"><use href="#'+m[0]+'"/></svg><div class="lg"><svg class="i" style="color:var(--blue)"><use href="#'+m[0]+'"/></svg></div></div>'+
-    '<div class="bd"><b>'+esc(x.n)+'</b><div class="sl">'+slug(x.n)+'</div><span class="cp">'+x.c+'</span>'+
-    '<div class="pr">'+(x.p?'<strong>'+money(x.p)+'</strong>'+(x.o?' <s>'+fmt(x.o)+'</s>':''):'<strong>Prix à définir</strong>')+'</div>'+
-    (x.p?'<button class="add" data-k="'+k+'">Ajouter au panier</button>':'<button class="add" disabled>Bientôt disponible</button>')+'</div></div>';
-  });
-  $("list").innerHTML=h||'<p class="sub">Aucun article trouvé.</p>';
-  $("cnt").textContent=P.length+" articles";
+var cs=["Tout"].concat(CATS);
+$("chips").innerHTML=edit?"":cs.map(function(c){
+var n=c==="Tout"?P.length:P.filter(function(x){return x.c===c}).length;
+return '<button class="chip" aria-pressed="'+(c===filter)+'" data-f="'+c+'">'+c+' ('+n+')</button>';
+}).join("");
+var h="";
+P.forEach(function(x,k){
+if(!edit){
+if(filter!=="Tout"&&x.c!==filter)return;
+if(qry&&(x.n+" "+x.c).toLowerCase().indexOf(qry)<0)return;
+}
+if(edit){
+h+='<div class="card ed"><label>Nom<input data-e="n" data-k="'+k+'" value="'+esc(x.n)+'"></label>'+
+'<label>Catégorie<select data-e="c" data-k="'+k+'">'+CATS.map(function(c){return '<option'+(c===x.c?' selected':'')+'>'+c+'</option>'}).join("")+'</select></label>'+
+'<label>Prix (FCFA)<input data-e="p" data-k="'+k+'" inputmode="numeric" placeholder="Ex. 15000" value="'+(x.p||"")+'"></label>'+
+'<label>Ancien prix, facultatif<input data-e="o" data-k="'+k+'" inputmode="numeric" value="'+(x.o||"")+'"></label>'+
+'<label>Badge<select data-e="tag" data-k="'+k+'">'+["","Nouveau","Promo"].map(function(t){return '<option value="'+t+'"'+(t===x.tag?' selected':'')+'>'+(t||"Aucun")+'</option>'}).join("")+'</select></label>'+
+'<button class="btn" data-del="'+k+'" style="background:var(--t-pink);color:#c0364a;width:100%">Supprimer</button></div>';
+return;
+}
+var m=CM[x.c]||CM.Hauts;
+h+='<div class="card st"><div class="bn '+m[1]+'">'+(x.tag?'<span class="nw'+(x.tag==="Nouveau"?'':' or')+'">'+x.tag.toUpperCase()+'</span>':'')+
+'<svg class="i"><use href="#'+m[0]+'"/></svg><div class="lg"><svg class="i" style="color:var(--blue)"><use href="#'+m[0]+'"/></svg></div></div>'+
+'<div class="bd"><b>'+esc(x.n)+'</b><div class="sl">'+slug(x.n)+'</div><span class="cp">'+x.c+'</span>'+
+'<div class="pr">'+(x.p?'<strong>'+money(x.p)+'</strong>'+(x.o?' <s>'+fmt(x.o)+'</s>':''):'<strong>Prix à définir</strong>')+'</div>'+
+(x.p?'<button class="add" data-k="'+k+'">Ajouter au panier</button>':'<button class="add" disabled>Bientôt disponible</button>')+'</div></div>';
+});
+$("list").innerHTML=h||'<p class="sub">Aucun article trouvé.</p>';
+$("cnt").textContent=P.length+" articles";
 }
 function renderEv(){
-  document.querySelectorAll("[data-s]").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.s===evTab)});
-  document.querySelectorAll("[data-t]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.t===evTy)});
-  var h="";
-  E.forEach(function(e,i){
-    if(e.up!==evTab(evTy&&e.ty!==evTy)(evq&&(e.t+" "+e.l).toLowerCase().indexOf(evq)<0))return;
-    h+='<div class="card ev"><div class="dt"><div>'+e.dd+'<small>'+e.m+'</small></div></div><div style="flex:1;min-width:0"><b>'+e.t+'</b><span>'+e.h+' · '+e.l+'</span></div><button class="btn '+(e.r?'done':'blue')+'" data-b="'+i+'">'+(e.r?'Réservé':'Réserver')+'</button></div>';
-  });
-  $("evList").innerHTML=h||'<div class="card empty"><b>Aucun événement pour le moment</b><span>Les prochains événements Maison Koraa apparaîtront ici.</span></div>';
+document.querySelectorAll("[data-s]").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.s===evTab)});
+document.querySelectorAll("[data-t]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.t===evTy)});
+var h="";
+E.forEach(function(e,i){
+if(e.up!==evTab(evTy&&e.ty!==evTy)(evq&&(e.t+" "+e.l).toLowerCase().indexOf(evq)<0))return;
+h+='<div class="card ev"><div class="dt"><div>'+e.dd+'<small>'+e.m+'</small></div></div><div style="flex:1;min-width:0"><b>'+e.t+'</b><span>'+e.h+' · '+e.l+'</span></div><button class="btn '+(e.r?'done':'blue')+'" data-b="'+i+'">'+(e.r?'Réservé':'Réserver')+'</button></div>';
+});
+$("evList").innerHTML=h||'<div class="card empty"><b>Aucun événement pour le moment</b><span>Les prochains événements Maison Koraa apparaîtront ici.</span></div>';
 }
 function updCart(){
-  var c=0,t=0,h="";
-  Object.keys(items).forEach(function(k){
-    var q=items[k],x=P[k];if(!x||!x.p){delete items[k];return}
-    var m=CM[x.c]||CM.Hauts;c+=q;t+=x.p*q;
-    h+='<div class="card line"><div class="ic '+m[1]+'" style="color:var(--blue)"><svg class="i"><use href="#'+m[0]+'"/></svg></div><div><b>'+esc(x.n)+'</b><span>'+q+' × '+money(x.p)+'</span></div><button class="ib go" data-r="'+k+'" aria-label="Retirer '+esc(x.n)+'">✕</button></div>';
-  });
-  var d=promo?Math.round(t*0.2):0;
-  var n=$("count");n.hidden=!c;n.textContent=c;
-  $("cartList").innerHTML=h||'<p class="sub" style="text-align:center">Votre panier est vide.</p>';
-  $("nArt").textContent=c;$("red").textContent=fmt(d)+" F";$("tot").textContent=money(t-d);
-  $("tc").textContent="ARTICLES · "+c;$("promo").textContent=promo?"Retirer":"Appliquer";
-  return {t:t,d:d};
+var c=0,t=0,h="";
+Object.keys(items).forEach(function(k){
+var q=items[k],x=P[k];if(!x||!x.p){delete items[k];return}
+var m=CM[x.c]||CM.Hauts;c+=q;t+=x.p*q;
+h+='<div class="card line"><div class="ic '+m[1]+'" style="color:var(--blue)"><svg class="i"><use href="#'+m[0]+'"/></svg></div><div><b>'+esc(x.n)+'</b><span>'+q+' × '+money(x.p)+'</span></div><button class="ib go" data-r="'+k+'" aria-label="Retirer '+esc(x.n)+'">✕</button></div>';
+});
+var d=promo?Math.round(t*0.2):0;
+var n=$("count");n.hidden=!c;n.textContent=c;
+$("cartList").innerHTML=h||'<p class="sub" style="text-align:center">Votre panier est vide.</p>';
+$("nArt").textContent=c;$("red").textContent=fmt(d)+" F";$("tot").textContent=money(t-d);
+$("tc").textContent="ARTICLES · "+c;$("promo").textContent=promo?"Retirer":"Appliquer";
+return {t:t,d:d};
 }
+function pretty(d){return d.indexOf("237")===0&&d.length===12?"+237 "+d[3]+" "+d.slice(4,6)+" "+d.slice(6,8)+" "+d.slice(8,10)+" "+d.slice(10):"+"+d}
+function numRow(href,bg,svg,b,sp,ext){return '<a class="card line" href="'+href+'"'+(ext?' target="_blank" rel="noopener"':'')+'><div class="ic" style="background:'+bg+'"><svg class="i">'+svg+'</svg></div><div><b>'+b+'</b><span>'+sp+'</span></div><svg class="i go"><path d="m9 6 6 6-6 6"/></svg></a>'}
 function renderNums(){
-  var w=String(CAT.wa"").replace(/\D/g,""),t=String(CAT.tel"").replace(/\D/g,""),h="";
-  if(w)h+='<a class="card line" href="'+waLink("Bonjour Maison Koraa")+'" target="_blank" rel="noopener"><div class="ic" style="background:#25d366"><svg class="i"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/></svg></div><div><b>WhatsApp</b><span>+'+w+'</span></div><svg class="i go"><path d="m9 6 6 6-6 6"/></svg></a>';
-  if(t)h+='<a class="card line" href="tel:+'+t+'"><div class="ic" style="background:var(--blue)"><svg class="i"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg></div><div><b>Appeler</b><span>+'+t+'</span></div><svg class="i go"><path d="m9 6 6 6-6 6"/></svg></a>';
-  $("nums").innerHTML='<h2>Nos numéros</h2>'+(h?'<p class="sub">Appelez-nous ou écrivez-nous directement</p>'+h:'<p class="sub">Les numéros seront bientôt disponibles.</p>');
+var g=function(k){return String(CAT[k]||"").replace(/\D/g,"")},w=g("wa"),w2=g("wa2"),t=g("tel"),tg=g("tg"),h="";
+var WA='<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/>',hi=encodeURIComponent("Bonjour Maison Koraa");
+if(w)h+=numRow("https://wa.me/"+w+"?text="+hi,"#25d366",WA,"WhatsApp principal",pretty(w),1);
+if(w2)h+=numRow("https://wa.me/"+w2+"?text="+hi,"#25d366",WA,"WhatsApp",pretty(w2),1);
+if(t)h+=numRow("tel:+"+t,"var(--blue)",'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z"/>',"Appel rapide",pretty(t));
+if(tg)h+=numRow("https://t.me/+"+tg,"#0a8bd0",'<path d="m21 4-3 16-6-5-3 3v-5L21 4ZM9 13l12-9"/>',"Telegram",pretty(tg),1);
+$("nums").innerHTML='<h2>Nos numéros</h2>'+(h?'<p class="sub">Appelez-nous ou écrivez-nous directement</p>'+h:'<p class="sub">Les numéros seront bientôt disponibles.</p>');
 }
 var SC={blue:"var(--blue)",orange:"var(--orange)",green:"var(--green)",dark:"var(--navy)"};
 function openWa(t){window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener")}
 function shMsg(m){var e=$("stMsg");e.hidden=false;e.textContent=m}
 function sharePack(k){var x=CAT.statuts[k],u=location.href.split("#")[0];return {title:x.t,text:x.t+"\n"+x.d+"\nMaison Koraa : ",url:u}}
 function renderSt(){
-  var S=CAT.statuts,h="",b="";
-  S.forEach(function(x,k){
-    var col=SC[x.c]||SC.blue;
-    b+='<a class="bub" href="#statut"><span class="ring"><span class="in" style="background:'+col+'"><svg class="i"><use href="#shirt"/></svg></span></span><small>'+esc(x.t)+'</small></a>';
-    if(stEdit){
-      h+='<div class="card ed"><label>Titre<input data-st="'+k+'" data-sf="t" value="'+esc(x.t)+'"></label>'+
-      '<label>Texte<textarea data-st="'+k+'" data-sf="d">'+esc(x.d)+'</textarea></label>'+
-      '<label>Couleur<select data-st="'+k+'" data-sf="c">'+[["blue","Bleu"],["orange","Orange"],["green","Vert"],["dark","Sombre"]].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===x.c?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select></label>'+
-      '<button class="btn" data-sdel="'+k+'" style="background:var(--t-pink);color:#c0364a;width:100%">Supprimer</button></div>';
-    }else{
-      h+='<div class="card sc"><div class="sh" style="background:'+col+'"><b>'+esc(x.t)+'</b><p>'+esc(x.d)+'</p><em>MAISON KORAA</em></div>'+
-      '<div class="row"><button class="btn blue" data-sh="'+k+'">Partager</button><button class="btn" data-wa="'+k+'" style="background:#25d366;color:#fff">WhatsApp</button><button class="btn" data-cp="'+k+'" style="background:var(--t-blue);color:var(--blue)">Copier</button></div></div>';
-    }
-  });
-  $("stStrip").innerHTML=b;$("stSec").hidden=!S.length;
-  $("stList").innerHTML=h||'<div class="card empty"><b>Aucun statut pour le moment</b><span>Les projets de la marque apparaîtront ici.</span></div>';
+var S=CAT.statuts,h="",b="";
+S.forEach(function(x,k){
+var col=SC[x.c]||SC.blue;
+b+='<a class="bub" href="#statut"><span class="ring"><span class="in" style="background:'+col+'"><svg class="i"><use href="#shirt"/></svg></span></span><small>'+esc(x.t)+'</small></a>';
+if(stEdit){
+h+='<div class="card ed"><label>Titre<input data-st="'+k+'" data-sf="t" value="'+esc(x.t)+'"></label>'+
+'<label>Texte<textarea data-st="'+k+'" data-sf="d">'+esc(x.d)+'</textarea></label>'+
+'<label>Couleur<select data-st="'+k+'" data-sf="c">'+[["blue","Bleu"],["orange","Orange"],["green","Vert"],["dark","Sombre"]].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===x.c?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select></label>'+
+'<button class="btn" data-sdel="'+k+'" style="background:var(--t-pink);color:#c0364a;width:100%">Supprimer</button></div>';
+}else{
+h+='<div class="card sc"><div class="sh" style="background:'+col+'"><b>'+esc(x.t)+'</b><p>'+esc(x.d)+'</p><em>MAISON KORAA</em></div>'+
+'<div class="row"><button class="btn blue" data-sh="'+k+'">Partager</button><button class="btn" data-wa="'+k+'" style="background:#25d366;color:#fff">WhatsApp</button><button class="btn" data-cp="'+k+'" style="background:var(--t-blue);color:var(--blue)">Copier</button></div></div>';
+}
+});
+$("stStrip").innerHTML=b;$("stSec").hidden=!S.length;
+$("stList").innerHTML=h||'<div class="card empty"><b>Aucun statut pour le moment</b><span>Les projets de la marque apparaîtront ici.</span></div>';
 }
 function openDr(){$("dr").classList.add("open");$("menuBtn").setAttribute("aria-expanded","true")}
 function closeDr(){$("dr").classList.remove("open");$("menuBtn").setAttribute("aria-expanded","false")}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDr()});
 function doInstall(){
-  if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;$("inst").hidden=true}).catch(function(){});return}
-  var h=$("instHelp");h.hidden=false;
-  var ua=navigator.userAgent;
-  h.textContent=/iphone|ipad|ipod/i.test(ua)?"Sur iPhone : touchez le bouton Partager de Safari, puis « Sur l’écran d’accueil ».":(/android/i.test(ua)?"Sur Android : touchez les trois points de Chrome, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».":"Sur ordinateur : cliquez sur l’icône d’installation à droite de la barre d’adresse de Chrome ou Edge, puis sur « Installer ».");
+if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;$("inst").hidden=true}).catch(function(){});return}
+var h=$("instHelp");h.hidden=false;
+var ua=navigator.userAgent;
+h.textContent=/iphone|ipad|ipod/i.test(ua)?"Sur iPhone : touchez le bouton Partager de Safari, puis « Sur l’écran d’accueil ».":(/android/i.test(ua)?"Sur Android : touchez les trois points de Chrome, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».":"Sur ordinateur : cliquez sur l’icône d’installation à droite de la barre d’adresse de Chrome ou Edge, puis sur « Installer ».");
 }
 var sess=null;
 function adminOn(){
-  $("adm").hidden=false;$("stAdm").hidden=false;$("wa").value=CAT.wa"";$("tel").value=CAT.tel"";
-  if(sess){$("loginBox").hidden=true;$("okBox").hidden=false;$("who").textContent="Connecté : "+sess.email}
+$("adm").hidden=false;$("stAdm").hidden=false;$("wa").value=CAT.wa"";$("wa2").value=CAT.wa2"";$("tel").value=CAT.tel"";$("tg").value=CAT.tg"";
+if(sess){$("loginBox").hidden=true;$("okBox").hidden=false;$("who").textContent="Connecté : "+sess.email}
 }
 function adminOff(){
-  sess=null;$("adm").hidden=true;$("stAdm").hidden=true;$("loginBox").hidden=false;$("okBox").hidden=true;
-  $("apw").value="";if(edit)setEdit(false);if(stEdit){stEdit=false;$("stTog").textContent="Gérer les statuts";$("addSt").hidden=true;renderSt()}
+sess=null;$("adm").hidden=true;$("stAdm").hidden=true;$("loginBox").hidden=false;$("okBox").hidden=true;
+$("apw").value="";if(edit)setEdit(false);if(stEdit){stEdit=false;$("stTog").textContent="Gérer les statuts";$("addSt").hidden=true;renderSt()}
 }
 async function login(){
-  var em=$("aem").value.trim().toLowerCase(),pw=$("apw").value,m=$("amsg");m.hidden=false;
-  if(!em||!pw){m.textContent="Entrez votre e-mail et votre mot de passe.";return}
-  if(!SB.url||!SB.key){m.textContent="La connexion administrateur sera activée dès que Supabase sera relié au site.";return}
-  m.textContent="Connexion…";
-  try{
-    var r=await fetch(SB.url+"/auth/v1/token?grant_type=password",{method:"POST",headers:{"apikey":SB.key,"Content-Type":"application/json"},body:JSON.stringify({email:em,password:pw})});
-    var d=await r.json();
-    if(!r.ok||!d.access_token)throw new Error("auth");
-    var mail=String((d.user&&d.user.email)||em).toLowerCase();
-    var ok=(SB.admins||[]).some(function(x){return String(x).toLowerCase()===mail});
-    if(!ok){m.textContent="Ce compte n’est pas administrateur.";return}
-    sess={token:d.access_token,email:mail};m.hidden=true;$("apw").value="";adminOn();
-  }catch(e){m.textContent="Connexion impossible. Vérifiez votre e-mail et votre mot de passe."}
+var em=$("aem").value.trim().toLowerCase(),pw=$("apw").value,m=$("amsg");m.hidden=false;
+if(!em||!pw){m.textContent="Entrez votre e-mail et votre mot de passe.";return}
+if(!SB.url||!SB.key){m.textContent="La connexion administrateur sera activée dès que Supabase sera relié au site.";return}
+m.textContent="Connexion…";
+try{
+var r=await fetch(SB.url+"/auth/v1/token?grant_type=password",{method:"POST",headers:{"apikey":SB.key,"Content-Type":"application/json"},body:JSON.stringify({email:em,password:pw})});
+var d=await r.json();
+if(!r.ok||!d.access_token)throw new Error("auth");
+var mail=String((d.user&&d.user.email)||em).toLowerCase();
+var ok=(SB.admins||[]).some(function(x){return String(x).toLowerCase()===mail});
+if(!ok){m.textContent="Ce compte n’est pas administrateur.";return}
+sess={token:d.access_token,email:mail};m.hidden=true;$("apw").value="";adminOn();
+}catch(e){m.textContent="Connexion impossible. Vérifiez votre e-mail et votre mot de passe."}
 }
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="apw")login()});
 function setEdit(v){
-  edit=v;items={};updCart();
-  $("editTog").textContent=v?"Terminer la modification":"Modifier les articles";
-  $("addArt").hidden=!v;render();
+edit=v;items={};updCart();
+$("editTog").textContent=v?"Terminer la modification":"Modifier les articles";
+$("addArt").hidden=!v;render();
 }
 document.addEventListener("click",function(e){
-  var t=e.target,b;
-  if(b=t.closest('a[href^="#"]')){var hh=b.getAttribute("href").slice(1);if(hh.length){e.preventDefault();go(hh);if(b.closest(".dr-p"))closeDr();return}}
-  if(b=t.closest("[data-f]")){filter=b.dataset.f;render()}
-  if(b=t.closest(".add")){if(b.disabled)return;items[b.dataset.k]=(items[b.dataset.k]||0)+1;updCart();b.textContent="Ajouté";b.classList.add("ok");setTimeout(function(){b.textContent="Ajouter au panier";b.classList.remove("ok")},1400)}
-  if(b=t.closest("[data-r]")){delete items[b.dataset.r];updCart()}
-  if(b=t.closest("[data-b]")){E[b.dataset.b].r=!E[b.dataset.b].r;renderEv()}
-  if(b=t.closest("[data-t]")){evTy=evTy===b.dataset.t?"":b.dataset.t;renderEv()}
-  if(b=t.closest("[data-s]")){evTab=+b.dataset.s;renderEv()}
-  if(b=t.closest("[data-go]")){go(b.dataset.go)}
-  if(t.closest("[data-new]")){$("newc").hidden=!$("newc").hidden}
-  if(t.closest("#promo")){promo=!promo;updCart()}
-  if(t.closest("#clear")){items={};updCart();$("msg").hidden=true}
-  if(t.closest("#editTog")){setEdit(!edit)}
-  if(t.closest("#addArt")){P.push({n:"Nouvel article",c:"Hauts",p:null,o:null,tag:""});render()}
-  if(b=t.closest("[data-del]")){P.splice(+b.dataset.del,1);render()}
-  if(t.closest("#order")){
-    var c=Object.keys(items).length,msg=$("msg");msg.hidden=false;
-    if(!c){msg.textContent="Votre panier est vide. Ajoutez un article depuis la boutique.";return}
-    if(!CAT.wa){msg.textContent="La commande en ligne n’est pas encore ouverte. Merci de repasser bientôt.";return}
-    var r=updCart(),lines=Object.keys(items).map(function(k){return "- "+items[k]+" × "+P[k].n+" ("+money(P[k].p)+")"});
-    var txt="Bonjour Maison Koraa, je souhaite commander :\n"+lines.join("\n")+(r.d?"\nCode KORAA20 : -"+money(r.d):"")+"\nTotal : "+money(r.t-r.d);
-    window.open(waLink(txt),"_blank","noopener");
-    items={};updCart();msg.textContent="Votre commande est prête sur WhatsApp. Envoyez-la pour la confirmer.";
-  }
-  if(t.closest("#sendMsg")){
-    var v=$("mtxt").value.trim(),fb=$("mfb");fb.hidden=false;
-    if(!v){fb.textContent="Écrivez votre message avant d’envoyer.";return}
-    if(!CAT.wa){fb.textContent="L’envoi de messages n’est pas encore ouvert. Utilisez nos chaînes en attendant.";return}
-    window.open(waLink("Bonjour Maison Koraa, "+v),"_blank","noopener");fb.textContent="Message prêt sur WhatsApp. Envoyez-le pour terminer.";
-  }
-  if(t.closest("[data-save]")){saveAll()}
-  if(t.closest("#doLogin")){login()}
-  if(t.closest("#doLogout")){adminOff()}
-  if(t.closest("#stTog")){stEdit=!stEdit;$("stTog").textContent=stEdit?"Terminer la modification":"Gérer les statuts";$("addSt").hidden=!stEdit;renderSt()}
-  if(t.closest("#addSt")){CAT.statuts.push({t:"Nouveau statut",d:"Votre texte ici",c:"blue"});renderSt()}
-  if(b=t.closest("[data-sdel]")){CAT.statuts.splice(+b.dataset.sdel,1);renderSt()}
-  if(b=t.closest("[data-sh]")){var p=sharePack(+b.dataset.sh);if(navigator.share){navigator.share(p).catch(function(er){if(!er||er.name!=="AbortError")openWa(p.text+p.url)})}else{openWa(p.text+p.url)}}
-  if(b=t.closest("[data-wa]")){var q=sharePack(+b.dataset.wa);openWa(q.text+q.url)}
-  if(b=t.closest("[data-cp]")){var r=sharePack(+b.dataset.cp);try{navigator.clipboard.writeText(r.text+r.url).then(function(){shMsg("Lien copié. Collez-le où vous voulez.")},function(){shMsg("Copie impossible sur cet appareil.")})}catch(er){shMsg("Copie impossible sur cet appareil.")}}
-  if(t.closest("#menuBtn")){openDr()}
-  if(t.closest("[data-close]")){closeDr()}
-  if(t.closest("#instMenu")||t.closest("#inst")){doInstall()}
+var t=e.target,b;
+if(b=t.closest('a[href^="#"]')){var hh=b.getAttribute("href").slice(1);if(hh.length){e.preventDefault();go(hh);if(b.closest(".dr-p"))closeDr();return}}
+if(b=t.closest("[data-f]")){filter=b.dataset.f;render()}
+if(b=t.closest(".add")){if(b.disabled)return;items[b.dataset.k]=(items[b.dataset.k]||0)+1;updCart();b.textContent="Ajouté";b.classList.add("ok");setTimeout(function(){b.textContent="Ajouter au panier";b.classList.remove("ok")},1400)}
+if(b=t.closest("[data-r]")){delete items[b.dataset.r];updCart()}
+if(b=t.closest("[data-b]")){E[b.dataset.b].r=!E[b.dataset.b].r;renderEv()}
+if(b=t.closest("[data-t]")){evTy=evTy===b.dataset.t?"":b.dataset.t;renderEv()}
+if(b=t.closest("[data-s]")){evTab=+b.dataset.s;renderEv()}
+if(b=t.closest("[data-go]")){go(b.dataset.go)}
+if(t.closest("[data-new]")){$("newc").hidden=!$("newc").hidden}
+if(t.closest("#promo")){promo=!promo;updCart()}
+if(t.closest("#clear")){items={};updCart();$("msg").hidden=true}
+if(t.closest("#editTog")){setEdit(!edit)}
+if(t.closest("#addArt")){P.push({n:"Nouvel article",c:"Hauts",p:null,o:null,tag:""});render()}
+if(b=t.closest("[data-del]")){P.splice(+b.dataset.del,1);render()}
+if(t.closest("#order")){
+var c=Object.keys(items).length,msg=$("msg");msg.hidden=false;
+if(!c){msg.textContent="Votre panier est vide. Ajoutez un article depuis la boutique.";return}
+if(!CAT.wa){msg.textContent="La commande en ligne n’est pas encore ouverte. Merci de repasser bientôt.";return}
+var r=updCart(),lines=Object.keys(items).map(function(k){return "- "+items[k]+" × "+P[k].n+" ("+money(P[k].p)+")"});
+var txt="Bonjour Maison Koraa, je souhaite commander :\n"+lines.join("\n")+(r.d?"\nCode KORAA20 : -"+money(r.d):"")+"\nTotal : "+money(r.t-r.d);
+window.open(waLink(txt),"_blank","noopener");
+items={};updCart();msg.textContent="Votre commande est prête sur WhatsApp. Envoyez-la pour la confirmer.";
+}
+if(t.closest("#sendMsg")){
+var v=$("mtxt").value.trim(),fb=$("mfb");fb.hidden=false;
+if(!v){fb.textContent="Écrivez votre message avant d’envoyer.";return}
+if(!CAT.wa){fb.textContent="L’envoi de messages n’est pas encore ouvert. Utilisez nos chaînes en attendant.";return}
+window.open(waLink("Bonjour Maison Koraa, "+v),"_blank","noopener");fb.textContent="Message prêt sur WhatsApp. Envoyez-le pour terminer.";
+}
+if(t.closest("[data-save]")){saveAll()}
+if(t.closest("#doLogin")){login()}
+if(t.closest("#doLogout")){adminOff()}
+if(t.closest("#stTog")){stEdit=!stEdit;$("stTog").textContent=stEdit?"Terminer la modification":"Gérer les statuts";$("addSt").hidden=!stEdit;renderSt()}
+if(t.closest("#addSt")){CAT.statuts.push({t:"Nouveau statut",d:"Votre texte ici",c:"blue"});renderSt()}
+if(b=t.closest("[data-sdel]")){CAT.statuts.splice(+b.dataset.sdel,1);renderSt()}
+if(b=t.closest("[data-sh]")){var p=sharePack(+b.dataset.sh);if(navigator.share){navigator.share(p).catch(function(er){if(!er||er.name!=="AbortError")openWa(p.text+p.url)})}else{openWa(p.text+p.url)}}
+if(b=t.closest("[data-wa]")){var q=sharePack(+b.dataset.wa);openWa(q.text+q.url)}
+if(b=t.closest("[data-cp]")){var r=sharePack(+b.dataset.cp);try{navigator.clipboard.writeText(r.text+r.url).then(function(){shMsg("Lien copié. Collez-le où vous voulez.")},function(){shMsg("Copie impossible sur cet appareil.")})}catch(er){shMsg("Copie impossible sur cet appareil.")}}
+if(t.closest("#menuBtn")){openDr()}
+if(t.closest("[data-close]")){closeDr()}
+if(t.closest("#instMenu")||t.closest("#inst")){doInstall()}
 });
 document.addEventListener("input",function(e){
-  var el=e.target;
-  if(el.id==="wa"||el.id==="tel"){CAT[el.id]=el.value.replace(/\D/g,"");renderNums();return}
-  if(el.dataset&&el.dataset.st!==undefined){CAT.statuts[+el.dataset.st][el.dataset.sf]=el.value;return}
-  if(el.dataset&&el.dataset.e){
-    var f=el.dataset.e,v=el.value;
-    if(f==="p"f==="o"){v=parseInt(v.replace(/\D/g,""),10);if(isNaN(v)v<=0)v=null}
-    P[+el.dataset.k][f]=v;
-  }
+var el=e.target;
+if(el.id==="wa"el.id==="wa2"el.id==="tel"||el.id==="tg"){CAT[el.id]=el.value.replace(/\D/g,"");renderNums();return}
+if(el.dataset&&el.dataset.st!==undefined){CAT.statuts[+el.dataset.st][el.dataset.sf]=el.value;return}
+if(el.dataset&&el.dataset.e){
+var f=el.dataset.e,v=el.value;
+if(f==="p"f==="o"){v=parseInt(v.replace(/\D/g,""),10);if(isNaN(v)v<=0)v=null}
+P[+el.dataset.k][f]=v;
+}
 });
+function sbHead(tok){return {"apikey":SB.key,"Content-Type":"application/json","Authorization":"Bearer "+(tok||SB.key)}}
+async function sbLoad(){
+if(!SB.url||!SB.key)return;
+try{
+var r=await fetch(SB.url+"/rest/v1/catalogue?id=eq.1&select=data",{headers:sbHead()});
+var d=await r.json();
+if(r.ok&&d&&d[0]&&d[0].data&&d[0].data.items){CAT=d[0].data;if(!CAT.statuts)CAT.statuts=[];P=CAT.items;items={};render();renderSt();renderNums();updCart()}
+}catch(e){}
+}
+async function sbSave(){
+var h=sbHead(sess.token);h["Prefer"]="resolution=merge-duplicates,return=minimal";
+var r=await fetch(SB.url+"/rest/v1/catalogue?on_conflict=id",{method:"POST",headers:h,body:JSON.stringify([{id:1,data:CAT}])});
+if(!r.ok)throw new Error("save");
+}
 async function saveAll(){
-  var ms=document.querySelectorAll(".admmsg");
-  function say(x){ms.forEach(function(e){e.hidden=false;e.textContent=x})}
-  say("Enregistrement…");
-  try{
-    var a=await claude.use("artifact");if(!a)throw new Error("off");
-    CAT.items=P;
-    var json=JSON.stringify(CAT).replace(/</g,"\\u003c");
-    var html=SRC.replace(/(<script type="application\/json" id="catalog">)[\s\S]*?(<\/script>)/,function(_,x,y){return x+"\n"+json+"\n"+y});
-    await a.publish(html);
-    say("Enregistré. Les visiteurs voient vos changements.");
-  }catch(err){say(window.claude?"Enregistrement impossible. Réessayez.":"L’enregistrement pour tous sera disponible une fois Supabase relié au site.")}
+var ms=document.querySelectorAll(".admmsg");
+function say(x){ms.forEach(function(e){e.hidden=false;e.textContent=x})}
+say("Enregistrement…");
+try{
+CAT.items=P;
+var a=null;
+try{a=window.claude&&claude.use?await claude.use("artifact"):null}catch(e){}
+if(a){
+var json=JSON.stringify(CAT).replace(/</g,"\\u003c");
+var html=SRC.replace(/(<script type="application\/json" id="catalog">)[\s\S]*?(<\/script>)/,function(_,x,y){return x+"\n"+json+"\n"+y});
+await a.publish(html);
+}else if(SB.url&&SB.key){
+if(!sess){say("Connectez-vous d’abord dans l’espace administrateur.");return}
+await sbSave();
+}else{say("L’enregistrement pour tous sera disponible une fois Supabase relié au site.");return}
+say("Enregistré. Les visiteurs voient vos changements.");
+}catch(err){say("Enregistrement impossible. Réessayez.")}
 }
 if(window.claude&&claude.use){
-  Promise.all([claude.use("user"),claude.use("artifact")]).then(function(r){
-    if(!r[0]||!r[1])return;
-    return Promise.all([r[0].isOwner(),r[0].canEdit()]).then(function(v){
-      if(v[0]v[1]){$("adm").hidden=false;$("stAdm").hidden=false;$("wa").value=CAT.wa"";$("tel").value=CAT.tel||""}
-    });
-  }).catch(function(){});
+Promise.all([claude.use("user"),claude.use("artifact")]).then(function(r){
+if(!r[0]||!r[1])return;
+return Promise.all([r[0].isOwner(),r[0].canEdit()]).then(function(v){
+if(v[0]v[1]){$("adm").hidden=false;$("stAdm").hidden=false;$("wa").value=CAT.wa"";$("wa2").value=CAT.wa2"";$("tel").value=CAT.tel"";$("tg").value=CAT.tg||""}
+});
+}).catch(function(){});
 }
 $("q").oninput=function(){qry=this.value.toLowerCase().trim();render()};
 $("evq").oninput=function(){evq=this.value.toLowerCase().trim();renderEv()};
 $("cartBtn").onclick=function(){go("panier")};
 var V={accueil:"accueil",boutique:"boutique",produits:"boutique",evenements:"evenements",collection:"evenements",marque:"evenements",panier:"panier",messages:"messages",contact:"messages",statut:"statut",admin:"admin"};
 function route(n){
-  var v=V[n(location.hash"").slice(1)]||"accueil";
-  document.querySelectorAll(".view").forEach(function(s){s.hidden=s.id!=="v-"+v});
-  document.querySelectorAll(".nav a").forEach(function(a){
-    var on=a.dataset.v===v;a.classList.toggle("on",on);
-    a.querySelector(".lb").textContent=on?a.dataset.l:"";
-    if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
-  });
-  window.scrollTo(0,0);
+var h0=n(location.hash"").slice(1);if(!h0&&/\/admin\/?$/.test(location.pathname))h0="admin";var v=V[h0]||"accueil";
+document.querySelectorAll(".view").forEach(function(s){s.hidden=s.id!=="v-"+v});
+document.querySelectorAll(".nav a").forEach(function(a){
+var on=a.dataset.v===v;a.classList.toggle("on",on);
+a.querySelector(".lb").textContent=on?a.dataset.l:"";
+if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+});
+window.scrollTo(0,0);
 }
 function go(n){var v=V[n]||"accueil";try{if(location.hash!=="#"+v)history.pushState(null,"","#"+v)}catch(e){}route(v)}
 window.addEventListener("hashchange",function(){route()});
 window.addEventListener("popstate",function(){route()});
 function safe(f){try{f()}catch(e){}}
-safe(render);safe(renderEv);safe(updCart);safe(renderNums);safe(renderSt);route();
+safe(render);safe(renderEv);safe(updCart);safe(renderNums);safe(renderSt);route();window.__koraaOK=1;sbLoad();
 </script>
 <script>
 (function(){
-  function ic(n){var c=document.createElement("canvas");c.width=c.height=n;var x=c.getContext("2d");
-    x.fillStyle="#1457f5";x.fillRect(0,0,n,n);x.fillStyle="#fff";
-    x.font="900 "+Math.round(n*.58)+"px Roboto,Arial,sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText("K",n/2,n*.54);
-    x.fillStyle="#f5900f";x.beginPath();x.arc(n*.74,n*.3,n*.075,0,7);x.fill();return c.toDataURL("image/png")}
-  var a="",b="";
-  try{a=ic(192);b=ic(512);document.querySelector('link[rel="apple-touch-icon"]').href=a}catch(e){}
-  fetch("manifest.webmanifest",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("none")}).catch(function(){
-    try{
-      var old=document.querySelector('link[rel="manifest"]');if(old)old.remove();
-      var ico=document.querySelector('link[rel="icon"]');if(ico&&a){ico.type="image/png";ico.href=a}
-      var m={name:"Maison Koraa",short_name:"Koraa",lang:"fr",start_url:location.href.split("#")[0],display:"standalone",background_color:"#f6f8fc",theme_color:"#1457f5",
-        icons:[{src:a,sizes:"192x192",type:"image/png"},{src:b,sizes:"512x512",type:"image/png"}]};
-      var l=document.createElement("link");l.rel="manifest";
-      l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}));
-      document.head.appendChild(l);
-    }catch(e){}
-  });
-  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;$("inst").hidden=false});
-  window.addEventListener("appinstalled",function(){dp=null;$("inst").hidden=true});
-  if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+function ic(n){var c=document.createElement("canvas");c.width=c.height=n;var x=c.getContext("2d");
+x.fillStyle="#1457f5";x.fillRect(0,0,n,n);x.fillStyle="#fff";
+x.font="900 "+Math.round(n*.58)+"px Roboto,Arial,sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText("K",n/2,n*.54);
+x.fillStyle="#f5900f";x.beginPath();x.arc(n*.74,n*.3,n*.075,0,7);x.fill();return c.toDataURL("image/png")}
+var a="",b="";
+try{a=ic(192);b=ic(512);document.querySelector('link[rel="apple-touch-icon"]').href=a}catch(e){}
+fetch("manifest.webmanifest",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("none")}).catch(function(){
+try{
+var old=document.querySelector('link[rel="manifest"]');if(old)old.remove();
+var ico=document.querySelector('link[rel="icon"]');if(ico&&a){ico.type="image/png";ico.href=a}
+var m={name:"Maison Koraa",short_name:"Koraa",lang:"fr",start_url:location.href.split("#")[0],display:"standalone",background_color:"#f6f8fc",theme_color:"#1457f5",
+icons:[{src:a,sizes:"192x192",type:"image/png"},{src:b,sizes:"512x512",type:"image/png"}]};
+var l=document.createElement("link");l.rel="manifest";
+l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}));
+document.head.appendChild(l);
+}catch(e){}
+});
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;$("inst").hidden=false});
+window.addEventListener("appinstalled",function(){dp=null;$("inst").hidden=true});
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 })();
 </script>
 </body>
