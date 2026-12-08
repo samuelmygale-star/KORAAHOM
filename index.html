@@ -601,11 +601,11 @@ if(t.closest("#instMenu")||t.closest("#inst")){doInstall()}
 });
 document.addEventListener("input",function(e){
 var el=e.target;
-if(el.id==="wa"ou el.id==="wa2"el.id==="tel"||el.id==="tg"){CAT[el.id]=el.value.replace(/\D/g,"");renderNums();return}
+if(el.id==="wa"el.id==="wa2"el.id==="tel"||el.id==="tg"){CAT[el.id]=el.value.replace(/\D/g,"");renderNums();return}
 if(el.dataset&&el.dataset.st!==undefined){CAT.statuts[+el.dataset.st][el.dataset.sf]=el.value;}return}
 if(el.dataset&&el.dataset.e){
 var f=el.dataset.e,v=el.value;
-if(f==="p"ou f==="o"){v=parseInt(v.replace(/\D/g,""),10);if(isNaN(v)v<=0)v=null}
+if(f==="p"f==="o"){v=parseInt(v.replace(/\D/g,""),10);if(isNaN(v)v<=0)v=null}
 P[+el.dataset.k][f]=v;
 }
 });
