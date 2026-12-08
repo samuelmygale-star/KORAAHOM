@@ -522,7 +522,7 @@ h.textContent=/iphone|ipad|ipod/i.test(ua)?"Sur iPhone : touchez le bouton Parta
 }
 var sess=null;
 function adminOn(){
-id("adm").hidden=false;id("stAdm").hidden=false;id("wa").value=CAT.wa"";id("wa2").value=CAT.wa2"";id("tel").value=CAT.tel"";id("tg").value=CAT.tg"";
+id("adm").hidden=false;id("stAdm").hidden=false;id("wa").value=CAT.wa||"";id("wa2").value=CAT.wa2||"";id("tel").value=CAT.tel||"";id("tg").value=CAT.tg||"";
 if(sess){id("loginBox").hidden=true;id("okBox").hidden=false;id("who").textContent="Connecté : "+sess.email}
 }
 function adminOff(){
