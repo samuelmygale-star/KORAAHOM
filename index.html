@@ -13,7 +13,8 @@
 <link rel="apple-touch-icon" href="data:,">
 <title>Maison Koraa – Nouvelle marque de vêtements</title>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>:root{--bg:#f6f8fc;--card:#ffffff;--line:#dfe5f0;--ink:#0f172a;--muted:#7b86a0;--blue:#1457f5;--green:#94b223;--orange:#f5900f;--navy:#0f172a;--t-blue:#eaf1ff;--t-cream:#fdf1e0;--t-mint:#e8f5ec;--t-pink:#fce4e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
+<style>
+:root{--bg:#f6f8fc;--card:#ffffff;--line:#dfe5f0;--ink:#0f172a;--muted:#7b86a0;--blue:#1457f5;--green:#94b223;--orange:#f5900f;--navy:#0f172a;--t-blue:#eaf1ff;--t-cream:#fdf1e0;--t-mint:#e8f5ec;--t-pink:#fce4e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0f1d;--card:#131a2c;--line:#25304a;--ink:#f2f5fb;--muted:#93a0bd;--t-blue:#17264d;--t-cream:#3a2a12;--t-mint:#15301f;--t-pink:#3d1c22;color-scheme:dark}
 }
 :root[data-theme="dark"]{--bg:#0a0f1d;--card:#131a2c;--line:#25304a;--ink:#f2f5fb;--muted:#93a0bd;--t-blue:#17264d;--t-cream:#3a2a12;--t-mint:#15301f;--t-pink:#3d1c22;color-scheme:dark}
@@ -186,7 +187,6 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
 .sc .sh p{margin:0;font-size:18px}
 .sc .sh em{position:absolute;right:16px;bottom:10px;font-size:12px;font-weight:700;font-style:normal;letter-spacing:1px;opacity:.85}
 .sc .row .btn{padding:12px 6px;font-size:16px;flex:1 1 90px}
-
 </style>
 </head>
 <body>
@@ -522,7 +522,7 @@ h.textContent=/iphone|ipad|ipod/i.test(ua)?"Sur iPhone : touchez le bouton Parta
 }
 var sess=null;
 function adminOn(){
-id("adm").hidden=false;id("stAdm").hidden=false;id("wa").value=CAT.wa||"";id("wa2").value=CAT.wa2||"";id("tel").value=CAT.tel||"";id("tg").value=CAT.tg||"";
+id("adm").hidden=false;id("stAdm").hidden=false;id("wa").value=CAT.wa"";id("wa2").value=CAT.wa2"";id("tel").value=CAT.tel"";id("tg").value=CAT.tg"";
 if(sess){id("loginBox").hidden=true;id("okBox").hidden=false;id("who").textContent="Connecté : "+sess.email}
 }
 function adminOff(){
@@ -596,11 +596,11 @@ if(t.closest("#instMenu")||t.closest("#inst")){doInstall()}
 });
 document.addEventListener("input",function(e){
 var el=e.target;
-if(el.id==="wa"||el.id==="wa2"||el.id==="tel"||el.id==="tg"){CAT[el.id]=el.value.replace(/\D/g,"");renderNums();return}
+if(el.id==="wa"el.id==="wa2"el.id==="tel"||el.id==="tg"){CAT[el.id]=el.value.replace(/\D/g,"");renderNums();return}
 if(el.dataset&&el.dataset.st!==undefined){CAT.statuts[+el.dataset.st][el.dataset.sf]=el.value;return}
 if(el.dataset&&el.dataset.e){
 var f=el.dataset.e,v=el.value;
-if(f==="p"|| f==="o"){v=parseInt(v.replace(/\D/g,""),10);if(isNaN(v)|| v<=0)v=null}
+if(f==="p"  f==="o"){v=parseInt(v.replace(/\D/g,""),10);if(isNaN(v)  v<=0)v=null}
 P[+el.dataset.k][f]=v;
 }
 });
