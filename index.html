@@ -238,7 +238,7 @@ Pour ajouter un article, copiez une ligne { ... } et pensez à la virgule.
 <div class="dr-bg" data-close="1"></div>
 <aside class="dr-p" role="dialog" aria-label="Menu">
 <div class="dr-h"><div class="logo">Koraa<i></i><small>Maison de mode</small></div><button class="ib" data-close="1" aria-label="Fermer le menu">✕</button></div>
-<a class="dl" href="#accueil"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4v-9Z"/></svg></span>Accueil</a><a class="dl" href="#boutique"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><use href="#bag"/></svg></span>Boutique</a><a class="dl" href="#evenements"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 0 0 4v4h16v-4a2 2 0 0 1 0-4V6H4v2Z"/></svg></span>Événements</a><a class="dl" href="#panier"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12h5"/></svg></span>Panier</a><a class="dl" href="#messages"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><pathd="M4 5h16v11H9l-5 4V5Z"/></svg></span>Messages</a><a class="dl" href="#statut"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>Koraa Statut</a>
+<a class="dl" href="#accueil"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4v-9Z"/></svg></span>Accueil</a><a class="dl" href="#boutique"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><use href="#bag"/></svg></span>Boutique</a><a class="dl" href="#evenements"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 0 0 4v4h16v-4a2 2 0 0 1 0-4V6H4v2Z"/></svg></span>Événements</a><a class="dl" href="#panier"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12h5"/></svg></span>Panier</a><a class="dl" href="#messages"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></svg></span>Messages</a><a class="dl" href="#statut"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>Koraa Statut</a>
 <hr>
 <button class="btn blue" id="instMenu" style="width:100%">Télécharger l’application</button>
 <p class="sub" id="instHelp" hidden style="margin:12px 4px 0"></p>
@@ -399,7 +399,7 @@ Pour ajouter un article, copiez une ligne { ... } et pensez à la virgule.
 <nav class="nav" aria-label="Navigation principale">
 <a href="#accueil" data-v="accueil" data-l="Accueil" aria-label="Accueil"><svg class="i"><path d="M4 11 12 4l8 7v9H4v-9Z"/></svg><span class="lb"></span></a>
 <a href="#boutique" data-v="boutique" data-l="Boutique" aria-label="Boutique"><svg class="i"><use href="#bag"/></svg><span class="lb"></span></a>
-<a href="#evenements" data-v="evenements" data-l="Événements" aria-label="Événements"><svg class="i"><path d="M4 8a2 2 0 0 0 0 4v4h16v-4a2 2 00 1 0-4V6H4v2Z"/></svg><span class="lb"></span></a>
+<a href="#evenements" data-v="evenements" data-l="Événements" aria-label="Événements"><svg class="i"><path d="M4 8a2 2 0 0 0 0 4v4h16v-4a2 2 0 1 0-4V6H4v2Z"/></svg><span class="lb"></span></a>
 <a href="#panier" data-v="panier" data-l="Panier" aria-label="Panier"><svg class="i"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12h5"/></svg><span class="lb"></span></a>
 <a href="#messages" data-v="messages" data-l="Messages" aria-label="Messages"><svg class="i"><path d="M4 5h16v11H9l-5 4V5Z"/></svg><span class="lb"></span></a>
 </nav>
@@ -459,7 +459,7 @@ document.querySelectorAll("[data-s]").forEach(function(b){b.setAttribute("aria-p
 document.querySelectorAll("[data-t]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.t===evTy)});
 var h="";
 E.forEach(function(e,i){
-if(e.up!==evTab(evTy&&e.ty!==evTy)(evq&&(e.t+" "+e.l).toLowerCase().indexOf(evq)<0))return;
+if(!!e.up!==!!evTab||(evTy&&e.ty!==evTy)||(evq&&(e.t+" "+e.l).toLowerCase().indexOf(evq)<0))return;
 h+='<div class="card ev"><div class="dt"><div>'+e.dd+'<small>'+e.m+'</small></div></div><div style="flex:1;min-width:0"><b>'+e.t+'</b><span>'+e.h+' · '+e.l+'</span></div><button class="btn '+(e.r?'done':'blue')+'" data-b="'+i+'">'+(e.r?'Réservé':'Réserver')+'</button></div>';
 });
 id("evList").innerHTML=h||'<div class="card empty"><b>Aucun événement pour le moment</b><span>Les prochains événements Maison Koraa apparaîtront ici.</span></div>';
@@ -522,7 +522,7 @@ h.textContent=/iphone|ipad|ipod/i.test(ua)?"Sur iPhone : touchez le bouton Parta
 }
 var sess=null;
 function adminOn(){
-id("adm").hidden=false;id("stAdm").hidden=false;id("wa").value=CAT.wa"";id("wa2").value=CAT.wa2"";id("tel").value=CAT.tel"";id("tg").value=CAT.tg"";
+id("adm").hidden=false;id("stAdm").hidden=false;id("wa").value=CAT.wa||"";id("wa2").value=CAT.wa2||"";id("tel").value=CAT.tel||"";id("tg").value=CAT.tg||"";
 if(sess){id("loginBox").hidden=true;id("okBox").hidden=false;id("who").textContent="Connecté : "+sess.email}
 }
 function adminOff(){
@@ -596,11 +596,11 @@ if(t.closest("#instMenu")||t.closest("#inst")){doInstall()}
 });
 document.addEventListener("input",function(e){
 var el=e.target;
-if(el.id==="wa"el.id==="wa2"el.id==="tel"||el.id==="tg"){CAT[el.id]=el.value.replace(/\D/g,"");renderNums();return}
+if(el.id==="wa"||el.id==="wa2"||el.id==="tel"||el.id==="tg"){CAT[el.id]=el.value.replace(/\D/g,"");renderNums();return}
 if(el.dataset&&el.dataset.st!==undefined){CAT.statuts[+el.dataset.st][el.dataset.sf]=el.value;return}
 if(el.dataset&&el.dataset.e){
 var f=el.dataset.e,v=el.value;
-if(f==="p"  f==="o"){v=parseInt(v.replace(/\D/g,""),10);if(isNaN(v)  v<=0)v=null}
+if(f==="p"||f==="o"){v=parseInt(v.replace(/\D/g,""),10);if(isNaN(v)||v<=0)v=null}
 P[+el.dataset.k][f]=v;
 }
 });
@@ -635,7 +635,7 @@ id("evq").oninput=function(){evq=this.value.toLowerCase().trim();renderEv()};
 id("cartBtn").onclick=function(){go("panier")};
 var V={accueil:"accueil",boutique:"boutique",produits:"boutique",evenements:"evenements",collection:"evenements",marque:"evenements",panier:"panier",messages:"messages",contact:"messages",statut:"statut",admin:"admin"};
 function route(n){
-var h0=n(location.hash"").slice(1);if(!h0&&/\/admin\/?$/.test(location.pathname))h0="admin";var v=V[h0]||"accueil";
+var h0=(location.hash||"").slice(1);if(!h0&&/\/admin\/?$/.test(location.pathname))h0="admin";var v=V[h0]||"accueil";
 document.querySelectorAll(".view").forEach(function(s){s.hidden=s.id!=="v-"+v});
 document.querySelectorAll(".nav a").forEach(function(a){
 var on=a.dataset.v===v;a.classList.toggle("on",on);
