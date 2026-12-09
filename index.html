@@ -15,9 +15,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f8fc;--card:#ffffff;--line:#dfe5f0;--ink:#0f172a;--muted:#7b86a0;--blue:#1457f5;--green:#94b223;--orange:#f5900f;--navy:#0f172a;--t-blue:#eaf1ff;--t-cream:#fdf1e0;--t-mint:#e8f5ec;--t-pink:#fce4e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0f1d;--card:#131a2c;--line:#25304a;--ink:#f2f5fb;--muted:#93a0bd;--t-blue:#17264d;--t-cream:#3a2a12;--t-mint:#15301f;--t-pink:#3d1c22;color-scheme:dark}
-}
-:root[data-theme="dark"]{--bg:#0a0f1d;--card:#131a2c;--line:#25304a;--ink:#f2f5fb;--muted:#93a0bd;--t-blue:#17264d;--t-cream:#3a2a12;--t-mint:#15301f;--t-pink:#3d1c22;color-scheme:dark}
+:root[data-theme="dark"]{--bg:#182235;--card:#222f45;--line:#35445d;--ink:#f3f5fa;--muted:#b1bdd0;--t-blue:#2b3c5b;--t-cream:#51402e;--t-mint:#294638;--t-pink:#4c3039;color-scheme:dark}
+:root{transition:background-color 1.8s ease,color 1.8s ease}
+body,header,.card,.nav{transition:background-color 1.8s ease,color 1.8s ease,border-color 1.8s ease}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Roboto',system-ui,'Segoe UI',Arial,sans-serif;line-height:1.45;padding-bottom:110px}
@@ -187,6 +187,27 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
 .sc .sh p{margin:0;font-size:18px}
 .sc .sh em{position:absolute;right:16px;bottom:10px;font-size:12px;font-weight:700;font-style:normal;letter-spacing:1px;opacity:.85}
 .sc .row .btn{padding:12px 6px;font-size:16px;flex:1 1 90px}
+
+/* Extensions Maison Koraa : lookbook, favoris, avis, promotions, newsletter */
+.media-card{overflow:hidden;padding:0;margin-bottom:14px}
+.media-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--t-blue)}
+.media-card .mc-body{padding:14px}
+.media-card h3{margin:0 0 5px;font-size:19px}
+.media-card p{margin:0;color:var(--muted)}
+.fav-btn{border:1px solid var(--line);background:var(--card);color:var(--blue);border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer}
+.fav-btn[aria-pressed="true"]{background:var(--t-pink);color:#c0364a;border-color:var(--t-pink)}
+.rating{color:#f5900f;letter-spacing:2px;font-size:18px}
+.review{padding:15px;margin-bottom:12px}
+.review p{margin:6px 0 0;color:var(--muted)}
+.upload-preview{width:100%;max-height:220px;object-fit:contain;border:1px dashed var(--line);border-radius:14px;background:var(--bg);margin-top:8px}
+.admin-tools{display:grid;gap:12px}
+.admin-tools .ed{margin:0}
+.small-note{font-size:13px;color:var(--muted)}
+.form-control{display:block;width:100%;margin-top:5px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:12px 14px;font:400 16px 'Roboto',sans-serif}
+.promo-card{padding:0;overflow:hidden;margin-bottom:14px}
+.promo-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--t-blue)}
+.promo-card .mc-body{padding:14px}
+
 </style>
 </head>
 <body>
@@ -239,6 +260,12 @@ Pour ajouter un article, copiez une ligne { ... } et pensez à la virgule.
 <aside class="dr-p" role="dialog" aria-label="Menu">
 <div class="dr-h"><div class="logo">Koraa<i></i><small>Maison de mode</small></div><button class="ib" data-close="1" aria-label="Fermer le menu">✕</button></div>
 <a class="dl" href="#accueil"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4v-9Z"/></svg></span>Accueil</a><a class="dl" href="#boutique"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><use href="#bag"/></svg></span>Boutique</a><a class="dl" href="#evenements"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 0 0 4v4h16v-4a2 2 0 0 1 0-4V6H4v2Z"/></svg></span>Événements</a><a class="dl" href="#panier"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12h5"/></svg></span>Panier</a><a class="dl" href="#messages"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></svg></span>Messages</a><a class="dl" href="#statut"><span class="ic2"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>Koraa Statut</a>
+<a class="dl" href="#univers-cora"><span class="ic2">✦</span>Univers Cora</a>
+<a class="dl" href="#lookbook"><span class="ic2">✦</span>Lookbook</a>
+<a class="dl" href="#favoris"><span class="ic2">♡</span>Mes favoris</a>
+<a class="dl" href="#avis"><span class="ic2">★</span>Avis clients</a>
+<a class="dl" href="#promotions"><span class="ic2">%</span>Promotions</a>
+<a class="dl" href="#newsletter"><span class="ic2">✉</span>Newsletter</a>
 <hr>
 <button class="btn blue" id="instMenu" style="width:100%">Télécharger l’application</button>
 <p class="sub" id="instHelp" hidden style="margin:12px 4px 0"></p>
@@ -286,13 +313,17 @@ Pour ajouter un article, copiez une ligne { ... } et pensez à la virgule.
 <a class="card cat" href="#contact"><div class="tile t-pink"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></svg></div><b>Messages</b><span>WhatsApp &amp; Telegram</span></a>
 </div>
 </section>
+<section class="card" style="padding:18px">
+<h2>Un espace à part</h2><p class="sub">Découvrez l’univers exclusif de Maison Koraa.</p>
+<button class="btn blue" data-go="univers-cora" style="width:100%">✦ Univers Cora</button>
+</section>
 <section>
 <h2>Rejoignez-nous</h2>
 <p class="sub">Suivez nos chaînes et les nouveautés en direct</p>
 <a class="card line" href="https://whatsapp.com/channel/0029VbE7JCP5fM5hV1ZWQt1r" target="_blank" rel="noopener"><div class="ic" style="background:#25d366"><svg class="i"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/></svg></div><div><b>WhatsApp</b><span>Notre chaîne officielle</span></div><svg class="i go"><path d="m9 6 6 6-6 6"/></svg></a>
 <a class="card line" href="https://t.me/boost?c=5812445992" target="_blank" rel="noopener"><div class="ic" style="background:#0a8bd0"><svg class="i"><path d="m21 4-3 16-6-5-3 3v-5L21 4ZM9 13l12-9"/></svg></div><div><b>Telegram</b><span>Canal d’annonces</span></div><svg class="i go"><path d="m9 6 6 6-6 6"/></svg></a>
 </section>
-<footer>© 2026 Maison Koraa · Nom et contenus à remplacer par les vôtres · v4</footer>
+<footer>© 2026 Maison Koraa · Nom et contenus à remplacer par les vôtres · v5</footer>
 </div>
 <div class="view" id="v-boutique" hidden>
 <h1 class="pt" style="margin-top:18px">Boutique</h1>
@@ -336,9 +367,21 @@ Pour ajouter un article, copiez une ligne { ... } et pensez à la virgule.
 <button data-go="boutique" style="background:var(--green)"><svg class="i"><use href="#bag"/></svg>Boutique</button>
 <button id="clear" style="background:var(--orange)"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>Vider</button>
 </div>
-<div class="promo"><div class="gf"><svg class="i" viewBox="0 0 24 24"><path d="M4 9h16v4H4zM6 13v7h12v-7M12 9v11M12 9c-3 0-4-4-1-4 2 0 1 4 1 4Zm0 0c3 0 4-4 1-4-2 0-1 4-1 4Z"/></svg></div><div><b>Code KORAA20</b><span>-20 % sur votre première commande</span></div><button class="btn white" id="promo">Appliquer</button></div>
+<div class="promo"><div class="gf">%</div><div style="flex:1;min-width:0"><b>Code promotionnel</b><input id="promoCodeEntry" class="form-control" style="background:#fff;color:#14213d" placeholder="Ex. KORAA20"></div><button class="btn white" id="promo">Appliquer</button></div>
 <p class="sub" id="msg" hidden style="text-align:center"></p>
 <div id="cartList"></div>
+<div class="card adm" id="checkoutPanel" hidden style="margin-top:16px">
+<h2>Informations de livraison</h2><p class="sub">Vérifiez vos coordonnées avant de transmettre la commande à Maison Koraa.</p>
+<label>Nom complet<input id="buyerName" autocomplete="name" maxlength="100" placeholder="Votre nom"></label>
+<label>Numéro de téléphone / WhatsApp<input id="buyerPhone" type="tel" autocomplete="tel" maxlength="24" placeholder="Ex. 6XXXXXXXX"></label>
+<label>Ville<input id="buyerCity" maxlength="80" placeholder="Ex. Yaoundé"></label>
+<label>Quartier<input id="buyerDistrict" maxlength="100" placeholder="Votre quartier"></label>
+<label>Adresse précise de livraison<textarea id="buyerAddress" rows="2" maxlength="300" placeholder="Rue, repère ou indications utiles"></textarea></label>
+<div class="card" style="padding:12px;margin:12px 0"><b>Frais de livraison</b><p class="sub" style="margin:4px 0 0">Ils seront confirmés par la boutique selon votre ville et votre quartier. Ils ne sont pas ajoutés au total affiché tant que la boutique ne les a pas confirmés.</p></div>
+<div id="checkoutSummary" class="small-note" aria-live="polite"></div>
+<button class="btn blue" id="confirmOrder" style="width:100%;margin-top:12px">Confirmer et envoyer sur WhatsApp</button>
+<button class="btn" id="cancelCheckout" style="width:100%;margin-top:8px;background:var(--t-blue);color:var(--blue)">Modifier mon panier</button><p class="sub" id="checkoutFeedback" hidden></p>
+</div>
 </div>
 <div class="view" id="v-messages" hidden>
 <div class="ph sb"><h1 class="pt">Messages</h1><button class="plus" data-new="1" aria-label="Nouvelle conversation"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
@@ -388,11 +431,102 @@ Pour ajouter un article, copiez une ligne { ... } et pensez à la virgule.
 <button class="btn blue" id="doLogin" style="width:100%">Se connecter</button>
 <p class="sub" id="amsg" hidden style="margin:12px 0 0"></p>
 </div>
+
+<div class="card adm" id="extendedAdmin" hidden>
+  <h2>Contenus & médias</h2>
+  <p class="sub">Importez vos propres photos depuis votre appareil. Aucune image n'est générée automatiquement ni récupérée sur Internet.</p>
+  <details class="card ed"><summary><b>Configuration technique à effectuer une seule fois</b></summary><p class="small-note">Dans Supabase, créez un bucket public nommé <b>koraa-media</b>. Créez aussi les tables <b>koraa_reviews</b> (id uuid primary key default gen_random_uuid(), name text, rating int, comment text, status text default 'pending', created_at timestamptz default now()) et <b>koraa_newsletter</b> (id uuid primary key default gen_random_uuid(), email text unique, created_at timestamptz default now()). Activez RLS. Autorisez l'insertion publique des avis uniquement avec status = 'pending', l'insertion publique des e-mails et la lecture/modération des avis et abonnés uniquement pour votre compte administrateur. Les règles de stockage doivent autoriser votre administrateur à importer et supprimer des images.</p></details><p class="small-note">L'importation permanente nécessite Supabase Storage et un bucket public nommé <b>koraa-media</b>. Les photos doivent être au format JPG, PNG ou WebP et peser 5 Mo maximum.</p>
+  <div class="admin-tools">
+    <div class="card ed">
+      <h3>Ajouter au Lookbook</h3>
+      <label>Titre<input class="form-control" id="lbTitle" maxlength="80" placeholder="Ex. Collection Élégance"></label>
+      <label>Description<input class="form-control" id="lbCaption" maxlength="180" placeholder="Description courte"></label>
+      <label>Votre photo<input class="form-control" id="lbPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <button class="btn blue" id="addLookbook" style="width:100%">Importer et publier</button>
+      <div id="lbAdminList"></div>
+    </div>
+    <div class="card ed">
+      <h3>Créer une promotion</h3>
+      <label>Titre<input class="form-control" id="promoTitle" maxlength="80" placeholder="Ex. Offre spéciale"></label>
+      <label>Description<input class="form-control" id="promoDesc" maxlength="180" placeholder="Détails de l'offre"></label>
+      <label>Code promo<input class="form-control" id="promoCode" maxlength="24" placeholder="Ex. KORAA15"></label>
+      <label>Réduction en %<input class="form-control" id="promoPercent" type="number" min="1" max="80" value="15"></label>
+      <label>Photo de l'affiche (facultative)<input class="form-control" id="promoPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <button class="btn blue" id="addPromotion" style="width:100%">Créer la promotion</button>
+      <div id="promoAdminList"></div>
+    </div>
+    <div class="card ed">
+      <h3>Avis à modérer</h3>
+      <p class="small-note">Les avis restent masqués tant que vous ne les avez pas approuvés.</p>
+      <div id="reviewAdminList"></div>
+    </div>
+    <div class="card ed">
+      <h3>Inscriptions newsletter</h3>
+      <div id="newsletterAdminList"></div>
+    </div>
+  </div>
+  <button class="btn" data-save="1" style="background:var(--green);color:white;width:100%;margin-top:14px">Enregistrer les contenus pour tous</button>
+  <p class="sub admmsg" hidden style="margin-top:10px"></p>
+</div>
+
 <div class="card adm" id="okBox" hidden>
 <b style="font-size:18px" id="who"></b>
 <p class="sub" style="margin:6px 0 12px">Modifiez les articles dans Boutique et les statuts dans Koraa Statut.</p>
-<div class="row"><button class="btn blue" data-go="boutique">Boutique</button><button class="btn orange" data-go="statut">Statuts</button><button class="btn" id="doLogout" style="background:var(--t-pink);color:#c0364a">Se déconnecter</button></div>
+<div class="row"><button class="btn blue" data-go="boutique">Boutique</button><button class="btn orange" data-go="statut">Statuts</button><button class="btn" data-go="lookbook">Lookbook</button><button class="btn" data-go="promotions">Promotions</button><button class="btn" id="doLogout" style="background:var(--t-pink);color:#c0364a">Se déconnecter</button></div>
 </div>
+</div>
+
+<div class="view" id="v-univers-cora" hidden>
+<div class="ph"><button class="back" data-go="accueil" aria-label="Retour">‹</button><h1>Univers Cora</h1></div>
+<p class="sub">Un espace dédié aux inspirations, aux collections et à la communauté Maison Koraa.</p>
+<div class="grid">
+<a class="card cat" href="#lookbook"><div class="tile t-blue">✦</div><b>Lookbook</b><span>Nos photos officielles</span></a>
+<a class="card cat" href="#favoris"><div class="tile t-pink">♡</div><b>Favoris</b><span>Vos articles préférés</span></a>
+<a class="card cat" href="#avis"><div class="tile t-cream">★</div><b>Avis clients</b><span>Les expériences</span></a>
+<a class="card cat" href="#promotions"><div class="tile t-mint">%</div><b>Promotions</b><span>Nos offres</span></a>
+<a class="card cat" href="#newsletter"><div class="tile t-blue">✉</div><b>Newsletter</b><span>Nos nouveautés par e-mail</span></a>
+</div></div>
+<div class="view" id="v-lookbook" hidden>
+  <div class="ph"><button class="back" data-go="accueil" aria-label="Retour">‹</button><h1>Lookbook Koraa</h1></div>
+  <p class="sub">Les collections Maison Koraa en images réelles, sélectionnées et publiées par notre équipe.</p>
+  <div id="lookbookList"></div>
+  <div class="card empty" id="lookbookEmpty"><b>Le Lookbook arrive bientôt</b><span>Les photos officielles de nos collections seront publiées ici.</span></div>
+</div>
+<div class="view" id="v-favoris" hidden>
+  <div class="ph"><button class="back" data-go="boutique" aria-label="Retour">‹</button><h1>Mes favoris</h1></div>
+  <p class="sub">Retrouvez les articles que vous avez enregistrés sur cet appareil.</p>
+  <div class="grid p" id="favoritesList"></div>
+  <div class="card empty" id="favoritesEmpty"><b>Aucun favori enregistré</b><span>Appuyez sur ♡ dans la boutique pour garder un article.</span></div>
+</div>
+<div class="view" id="v-avis" hidden>
+  <div class="ph"><button class="back" data-go="accueil" aria-label="Retour">‹</button><h1>Avis clients</h1></div>
+  <p class="sub">Les avis publiés sont vérifiés avant leur affichage.</p>
+  <div id="reviewsList"></div>
+  <div class="card mf">
+    <h2>Donner votre avis</h2>
+    <label>Votre prénom<input class="form-control" id="reviewName" maxlength="50" placeholder="Prénom"></label>
+    <label>Votre note<select class="form-control" id="reviewRating"><option value="5">5 étoiles</option><option value="4">4 étoiles</option><option value="3">3 étoiles</option><option value="2">2 étoiles</option><option value="1">1 étoile</option></select></label>
+    <label>Votre commentaire<textarea class="form-control" id="reviewText" maxlength="700" placeholder="Parlez de votre expérience…"></textarea></label>
+    <button class="btn blue" id="submitReview" style="width:100%;margin-top:10px">Envoyer mon avis</button>
+    <p class="sub" id="reviewFeedback" hidden style="margin:10px 0 0"></p>
+  </div>
+</div>
+<div class="view" id="v-promotions" hidden>
+  <div class="ph"><button class="back" data-go="accueil" aria-label="Retour">‹</button><h1>Promotions</h1></div>
+  <p class="sub">Offres et codes promotionnels Maison Koraa.</p>
+  <div id="promotionsList"></div>
+  <div class="card empty" id="promotionsEmpty"><b>Aucune promotion supplémentaire</b><span>Revenez découvrir nos prochaines offres.</span></div>
+</div>
+<div class="view" id="v-newsletter" hidden>
+  <div class="ph"><button class="back" data-go="accueil" aria-label="Retour">‹</button><h1>Newsletter Koraa</h1></div>
+  <div class="card mf">
+    <h2>Restez au courant</h2>
+    <p class="sub">Recevez les annonces des nouvelles collections et des offres Maison Koraa.</p>
+    <label>Votre adresse e-mail<input class="form-control" id="newsletterEmail" type="email" autocomplete="email" placeholder="vous@exemple.com"></label>
+    <button class="btn blue" id="subscribeNewsletter" style="width:100%;margin-top:10px">M'inscrire</button>
+    <p class="small-note" style="margin-top:12px">Vous pourrez demander votre désinscription à tout moment.</p>
+    <p class="sub" id="newsletterFeedback" hidden></p>
+  </div>
 </div>
 </main>
 <a class="help" href="#messages" aria-label="Aide"><svg class="i" style="width:30px;height:30px"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 17v.01"/></svg></a>
@@ -408,7 +542,10 @@ var DEF={wa:"237657873026",wa2:"237640425445",tel:"237640425445",tg:"23765777931
 var CAT;try{CAT=JSON.parse(document.getElementById("catalog").textContent)}catch(e){CAT=null}
 if(!CAT||!CAT.items)CAT=DEF;
 if(!CAT.statuts)CAT.statuts=DEF.statuts;
-var P=CAT.items;
+if(!Array.isArray(CAT.lookbook))CAT.lookbook=[];
+if(!Array.isArray(CAT.promotions))CAT.promotions=[];
+if(!Array.isArray(CAT.reviews))CAT.reviews=[];
+var P=CAT.items;P.forEach(function(x){if(!Array.isArray(x.images))x.images=x.image?[x.image]:[];if(!Array.isArray(x.sizes))x.sizes=[];if(!Array.isArray(x.colors))x.colors=[];if(typeof x.stock!=="number")delete x.stock});
 var CM={Hauts:["shirt","t-blue"],Robes:["dress","t-cream"],Bas:["pants","t-mint"],Accessoires:["bag","t-pink"]};
 var CATS=["Hauts","Robes","Bas","Accessoires"];
 var E=[
@@ -417,12 +554,38 @@ var E=[
 {t:"Vente privée de fin d’année",dd:"31",m:"déc.",h:"10h",l:"En ligne",ty:"Vente privée",up:1}
 ];
 var filter="Tout",qry="",evq="",evTab=1,evTy="",items={},promo=false,edit=false,stEdit=false,dp=null;
+var activePromoPercent=0,appliedPromoCode="";
+var selectedVariants={};
+var favoriteKeys=[];try{favoriteKeys=JSON.parse(localStorage.getItem("koraa_favorites")||"[]")}catch(e){favoriteKeys=[]}
 function id(i){return document.getElementById(i)}
 function slug(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-")}
 function fmt(n){return n.toLocaleString("fr-FR")}
 function money(n){return fmt(n)+" FCFA"}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function waLink(t){return "https://wa.me/"+CAT.wa+"?text="+encodeURIComponent(t)}
+function favKey(x){return slug(x.n)+"|"+slug(x.c)}
+function isFav(x){return favoriteKeys.indexOf(favKey(x))!==-1}
+function saveFavs(){try{localStorage.setItem("koraa_favorites",JSON.stringify(favoriteKeys))}catch(e){}}
+function renderFavorites(){
+var h="";P.forEach(function(x,k){if(!isFav(x))return;var m=CM[x.c]||CM.Hauts;h+='<div class="card prod">'+(x.image?'<img src="'+esc(x.image)+'" alt="'+esc(x.n)+'" style="width:100%;aspect-ratio:1/1.05;object-fit:cover;border-radius:18px">':'<div class="tile '+m[1]+'"><svg class="i"><use href="#'+m[0]+'"/></svg></div>')+'<b>'+esc(x.n)+'</b><div class="pr">'+(x.p?'<strong>'+money(x.p)+'</strong>':'Prix à définir')+'</div><button class="add" data-k="'+k+'" '+(!x.p?'disabled':'')+'>Ajouter au panier</button><button class="fav-btn" data-fav-product="'+k+'" aria-pressed="true">♥ Retirer des favoris</button></div>'});id("favoritesList").innerHTML=h;id("favoritesEmpty").hidden=!!h;
+}
+function renderLookbook(){var h="",a="";(CAT.lookbook||[]).forEach(function(x,k){h+='<article class="card media-card">'+(x.image?'<img src="'+esc(x.image)+'" alt="'+esc(x.title)+'">':'')+'<div class="mc-body"><h3>'+esc(x.title)+'</h3><p>'+esc(x.caption||"")+'</p></div></article>';a+='<div class="card line"><div style="flex:1"><b>'+esc(x.title)+'</b><span>'+esc(x.caption||"")+'</span></div><button class="btn" data-lookbook-del="'+k+'" style="background:var(--t-pink);color:#c0364a">Supprimer</button></div>'});id("lookbookList").innerHTML=h;id("lookbookEmpty").hidden=!!h;id("lbAdminList").innerHTML=a;}
+function renderPromotions(){var h="",a="";(CAT.promotions||[]).forEach(function(x,k){h+='<article class="card promo-card">'+(x.image?'<img src="'+esc(x.image)+'" alt="'+esc(x.title)+'">':'')+'<div class="mc-body"><h3>'+esc(x.title)+'</h3><p>'+esc(x.description||"")+'</p><p><b>'+esc(x.percent)+' % de réduction</b> · Code : <b>'+esc(x.code)+'</b></p><button class="btn blue" data-use-promo="'+k+'">Utiliser ce code</button></div></article>';a+='<div class="card line"><div style="flex:1"><b>'+esc(x.title)+'</b><span>'+esc(x.code)+' · '+esc(x.percent)+' %</span></div><button class="btn" data-promo-del="'+k+'" style="background:var(--t-pink);color:#c0364a">Supprimer</button></div>'});id("promotionsList").innerHTML=h;id("promotionsEmpty").hidden=!!h;id("promoAdminList").innerHTML=a;}
+function renderReviews(){var h="";(CAT.reviews||[]).filter(function(x){return x.status==="approved"}).forEach(function(x){h+='<article class="card review"><b>'+esc(x.name)+'</b><div class="rating">'+"★".repeat(Math.max(1,Math.min(5,+x.rating||5)))+'</div><p>'+esc(x.comment)+'</p></article>'});id("reviewsList").innerHTML=h||'<div class="card empty"><b>Pas encore d’avis publié</b><span>Les avis vérifiés apparaîtront ici.</span></div>';}
+async function uploadAdminImage(file,folder){
+if(!file)throw new Error("Choisissez une photo.");if(!/^image\/(jpeg|png|webp)$/.test(file.type))throw new Error("Format accepté : JPG, PNG ou WebP.");if(file.size>5*1024*1024)throw new Error("La photo doit peser 5 Mo maximum.");
+if(!SB.url||!SB.key||!sess)throw new Error("La connexion Supabase et la session administrateur sont nécessaires pour importer une photo durablement.");
+var ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg",path=folder+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;
+var r=await fetch(SB.url+"/storage/v1/object/koraa-media/"+path,{method:"POST",headers:{"apikey":SB.key,"Authorization":"Bearer "+sess.token,"Content-Type":file.type,"x-upsert":"false"},body:file});if(!r.ok)throw new Error("Échec de l’importation. Vérifiez le bucket koraa-media et ses autorisations.");return SB.url+"/storage/v1/object/public/koraa-media/"+path;
+}
+async function addLookbook(){var t=id("lbTitle").value.trim(),c=id("lbCaption").value.trim(),f=id("lbPhoto").files[0];if(!t||!f){alert("Ajoutez un titre et une photo.");return}try{var u=await uploadAdminImage(f,"lookbook");CAT.lookbook.push({title:t,caption:c,image:u});id("lbTitle").value="";id("lbCaption").value="";id("lbPhoto").value="";renderLookbook();await saveAll()}catch(e){alert(e.message)}}
+async function addPromotion(){var t=id("promoTitle").value.trim(),d=id("promoDesc").value.trim(),code=id("promoCode").value.trim().toUpperCase(),pct=Math.max(1,Math.min(80,parseInt(id("promoPercent").value,10)||0)),f=id("promoPhoto").files[0];if(!t||!code||!pct){alert("Renseignez le titre, le code et le pourcentage.");return}try{var u=f?await uploadAdminImage(f,"promotions"):"";CAT.promotions.push({title:t,description:d,code:code,percent:pct,image:u});id("promoTitle").value="";id("promoDesc").value="";id("promoCode").value="";id("promoPhoto").value="";renderPromotions();await saveAll()}catch(e){alert(e.message)}}
+async function loadPublicReviews(){if(!SB.url||!SB.key)return;try{var r=await fetch(SB.url+"/rest/v1/koraa_reviews?status=eq.approved&select=name,rating,comment&order=created_at.desc",{headers:{"apikey":SB.key}});if(r.ok){CAT.reviews=await r.json();renderReviews()}}catch(e){}}
+async function sendReview(){var n=id("reviewName").value.trim(),c=id("reviewText").value.trim(),r=+id("reviewRating").value,fb=id("reviewFeedback");fb.hidden=false;if(!n||!c){fb.textContent="Renseignez votre prénom et votre commentaire.";return}if(!SB.url||!SB.key){fb.textContent="Les avis ne peuvent pas encore être envoyés : la base de données doit être configurée.";return}try{var res=await fetch(SB.url+"/rest/v1/koraa_reviews",{method:"POST",headers:{"apikey":SB.key,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({name:n,rating:r,comment:c,status:"pending"})});if(!res.ok)throw new Error();fb.textContent="Merci. Votre avis a été envoyé et sera publié après vérification.";id("reviewName").value="";id("reviewText").value=""}catch(e){fb.textContent="Envoi impossible. Vérifiez la configuration de la table des avis."}}
+async function subscribeNewsletter(){var em=id("newsletterEmail").value.trim().toLowerCase(),fb=id("newsletterFeedback");fb.hidden=false;if(!/^\S+@\S+\.\S+$/.test(em)){fb.textContent="Entrez une adresse e-mail valide.";return}if(!SB.url||!SB.key){fb.textContent="Les inscriptions seront activées après la configuration de la base de données.";return}try{var res=await fetch(SB.url+"/rest/v1/koraa_newsletter",{method:"POST",headers:{"apikey":SB.key,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({email:em})});if(!res.ok&&res.status!==409)throw new Error();fb.textContent="Inscription enregistrée. Merci de suivre Maison Koraa !";id("newsletterEmail").value=""}catch(e){fb.textContent="Inscription impossible. Cette adresse est peut-être déjà enregistrée."}}
+async function loadAdminLists(){if(!SB.url||!SB.key||!sess)return;try{var h={"apikey":SB.key,"Authorization":"Bearer "+sess.token};var rr=await fetch(SB.url+"/rest/v1/koraa_reviews?select=*&order=created_at.desc",{headers:h});if(rr.ok){var a=await rr.json();id("reviewAdminList").innerHTML=a.map(function(x){return '<div class="card review"><b>'+esc(x.name)+'</b> · '+"★".repeat(+x.rating||5)+'<p>'+esc(x.comment)+'</p><div class="row"><button class="btn blue" data-review-approve="'+esc(x.id)+'">Approuver</button><button class="btn" data-review-delete="'+esc(x.id)+'" style="background:var(--t-pink);color:#c0364a">Supprimer</button></div></div>'}).join("")||'<p class="small-note">Aucun avis reçu.</p>'}var nr=await fetch(SB.url+"/rest/v1/koraa_newsletter?select=email,created_at&order=created_at.desc",{headers:h});if(nr.ok){var ns=await nr.json();id("newsletterAdminList").innerHTML=ns.map(function(x){return '<div class="card line"><b>'+esc(x.email)+'</b></div>'}).join("")||'<p class="small-note">Aucune inscription.</p>'}}catch(e){}}
+async function moderateReview(idv,action){if(!sess||!SB.url||!SB.key)return;try{var r=await fetch(SB.url+"/rest/v1/koraa_reviews?id=eq."+encodeURIComponent(idv),{method:action==="approve"?"PATCH":"DELETE",headers:{"apikey":SB.key,"Authorization":"Bearer "+sess.token,"Content-Type":"application/json","Prefer":"return=minimal"},body:action==="approve"?JSON.stringify({status:"approved"}):undefined});if(!r.ok)throw new Error();await loadAdminLists();if(action==="approve"){var q=await fetch(SB.url+"/rest/v1/koraa_reviews?status=eq.approved&select=name,rating,comment,status",{headers:{"apikey":SB.key}});if(q.ok){var arr=await q.json();CAT.reviews=arr;renderReviews()}}}catch(e){alert("Impossible de modifier cet avis. Vérifiez les autorisations Supabase.")}}
+
 function render(){
 var cs=["Tout"].concat(CATS);
 id("chips").innerHTML=edit?"":cs.map(function(c){
@@ -441,18 +604,33 @@ h+='<div class="card ed"><label>Nom<input data-e="n" data-k="'+k+'" value="'+esc
 '<label>Prix (FCFA)<input data-e="p" data-k="'+k+'" inputmode="numeric" placeholder="Ex. 15000" value="'+(x.p||"")+'"></label>'+
 '<label>Ancien prix, facultatif<input data-e="o" data-k="'+k+'" inputmode="numeric" value="'+(x.o||"")+'"></label>'+
 '<label>Badge<select data-e="tag" data-k="'+k+'">'+["","Nouveau","Promo"].map(function(t){return '<option value="'+t+'"'+(t===x.tag?' selected':'')+'>'+(t||"Aucun")+'</option>'}).join("")+'</select></label>'+
+'<label>Description détaillée<textarea data-e="description" data-k="'+k+'" rows="3" placeholder="Matière, coupe, conseils…">'+esc(x.description||"")+'</textarea></label>'+
+'<label>Tailles disponibles (séparées par des virgules)<input data-e="sizes" data-k="'+k+'" value="'+esc((x.sizes||[]).join(", "))+'" placeholder="S, M, L, XL"></label>'+
+'<label>Couleurs disponibles (séparées par des virgules)<input data-e="colors" data-k="'+k+'" value="'+esc((x.colors||[]).join(", "))+'" placeholder="Noir, blanc, beige"></label>'+
+'<label>Stock disponible<input data-e="stock" data-k="'+k+'" type="number" min="0" step="1" value="'+(x.stock==null?'':x.stock)+'"></label>'+
+'<label>Photos réelles du produit (importez-en plusieurs)<input type="file" accept="image/jpeg,image/png,image/webp" multiple data-product-photo="'+k+'"></label>'+
+((x.images&&x.images.length)?x.images.map(function(im){return '<img class="upload-preview" src="'+esc(im)+'" alt="Photo du produit">'}).join(""):(x.image?'<img class="upload-preview" src="'+esc(x.image)+'" alt="Aperçu du produit">':''))+
 '<button class="btn" data-del="'+k+'" style="background:var(--t-pink);color:#c0364a;width:100%">Supprimer</button></div>';
 return;
 }
 var m=CM[x.c]||CM.Hauts;
 h+='<div class="card st"><div class="bn '+m[1]+'">'+(x.tag?'<span class="nw'+(x.tag==="Nouveau"?'':' or')+'">'+x.tag.toUpperCase()+'</span>':'')+
-'<svg class="i"><use href="#'+m[0]+'"/></svg><div class="lg"><svg class="i" style="color:var(--blue)"><use href="#'+m[0]+'"/></svg></div></div>'+
+(x.image?'<img src="'+esc(x.image)+'" alt="'+esc(x.n)+'" style="width:100%;height:100%;object-fit:cover;border-radius:20px">':'<svg class="i"><use href="#'+m[0]+'"/></svg><div class="lg"><svg class="i" style="color:var(--blue)"><use href="#'+m[0]+'"/></svg></div>')+'</div>'+
+((x.images&&x.images.length>1)?'<div style="display:flex;gap:6px;overflow:auto;margin:6px 0">'+x.images.map(function(im){return '<img src="'+esc(im)+'" alt="'+esc(x.n)+'" style="width:58px;height:58px;object-fit:cover;border-radius:10px;flex:none">'}).join("")+'</div>':'')+
 '<div class="bd"><b>'+esc(x.n)+'</b><div class="sl">'+slug(x.n)+'</div><span class="cp">'+x.c+'</span>'+
+(x.description?'<p class="sub" style="margin:6px 0">'+esc(x.description)+'</p>':'')+
+((x.sizes&&x.sizes.length)?'<p class="small-note"><b>Tailles :</b> '+x.sizes.map(esc).join(' · ')+'</p>':'')+
+((x.colors&&x.colors.length)?'<p class="small-note"><b>Couleurs :</b> '+x.colors.map(esc).join(' · ')+'</p>':'')+
+((x.sizes&&x.sizes.length)?'<label class="small-note">Choisir la taille<select data-variant-size="'+k+'"><option value="">Sélectionner</option>'+x.sizes.map(function(v){return '<option>'+esc(v)+'</option>'}).join('')+'</select></label>':'')+
+((x.colors&&x.colors.length)?'<label class="small-note">Choisir la couleur<select data-variant-color="'+k+'"><option value="">Sélectionner</option>'+x.colors.map(function(v){return '<option>'+esc(v)+'</option>'}).join('')+'</select></label>':'')+
+'<p class="small-note">'+(x.stock===undefined||x.stock===null?'Disponibilité à confirmer':(+x.stock>0?'En stock : '+x.stock:'Rupture de stock'))+'</p>'+
 '<div class="pr">'+(x.p?'<strong>'+money(x.p)+'</strong>'+(x.o?' <s>'+fmt(x.o)+'</s>':''):'<strong>Prix à définir</strong>')+'</div>'+
-(x.p?'<button class="add" data-k="'+k+'">Ajouter au panier</button>':'<button class="add" disabled>Bientôt disponible</button>')+'</div></div>';
+(x.p&&(x.stock===undefined||x.stock===null||+x.stock>0)?'<button class="add" data-k="'+k+'">Ajouter au panier</button>':'<button class="add" disabled>'+(x.p?'Rupture de stock':'Bientôt disponible')+'</button>')+
+'<button class="fav-btn" data-fav-product="'+k+'" aria-pressed="'+(isFav(x)?'true':'false')+'">'+(isFav(x)?'♥ En favori':'♡ Ajouter aux favoris')+'</button></div></div>';
 });
 id("list").innerHTML=h||'<p class="sub">Aucun article trouvé.</p>';
 id("cnt").textContent=P.length+" articles";
+renderFavorites();
 }
 function renderEv(){
 document.querySelectorAll("[data-s]").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.s===evTab)});
@@ -469,15 +647,16 @@ var c=0,t=0,h="";
 Object.keys(items).forEach(function(k){
 var q=items[k],x=P[k];if(!x||!x.p){delete items[k];return}
 var m=CM[x.c]||CM.Hauts;c+=q;t+=x.p*q;
-h+='<div class="card line"><div class="ic '+m[1]+'" style="color:var(--blue)"><svg class="i"><use href="#'+m[0]+'"/></svg></div><div><b>'+esc(x.n)+'</b><span>'+q+' × '+money(x.p)+'</span></div><button class="ib go" data-r="'+k+'" aria-label="Retirer '+esc(x.n)+'">✕</button></div>';
+var vv=selectedVariants[k]||{};h+='<div class="card line"><div class="ic '+m[1]+'" style="color:var(--blue)"><svg class="i"><use href="#'+m[0]+'"/></svg></div><div><b>'+esc(x.n)+'</b><span>'+q+' × '+money(x.p)+(vv.size?' · Taille '+esc(vv.size):'')+(vv.color?' · '+esc(vv.color):'')+'</span></div><button class="ib go" data-r="'+k+'" aria-label="Retirer '+esc(x.n)+'">✕</button></div>';
 });
-var d=promo?Math.round(t*0.2):0;
+var d=activePromoPercent?Math.round(t*activePromoPercent/100):0;
 var n=id("count");n.hidden=!c;n.textContent=c;
 id("cartList").innerHTML=h||'<p class="sub" style="text-align:center">Votre panier est vide.</p>';
 id("nArt").textContent=c;id("red").textContent=fmt(d)+" F";id("tot").textContent=money(t-d);
-id("tc").textContent="ARTICLES · "+c;id("promo").textContent=promo?"Retirer":"Appliquer";
+id("tc").textContent="ARTICLES · "+c;id("promo").textContent=activePromoPercent?"Retirer":"Appliquer";
 return {t:t,d:d};
 }
+function applyPromoCode(){var code=(id("promoCodeEntry").value||"").trim().toUpperCase();if(!code){activePromoPercent=0;appliedPromoCode="";updCart();return}if(code==="KORAA20"){activePromoPercent=20;appliedPromoCode=code;updCart();return}var x=(CAT.promotions||[]).find(function(p){return String(p.code).toUpperCase()===code});if(x){activePromoPercent=+x.percent||0;appliedPromoCode=code;updCart()}else{activePromoPercent=0;appliedPromoCode="";updCart();alert("Code promotionnel invalide ou expiré.")}}
 function pretty(d){return d.indexOf("237")===0&&d.length==12?"+237 "+d[3]+" "+d.slice(4,6)+" "+d.slice(6,8)+" "+d.slice(8,10)+" "+d.slice(10):"+"+d}
 function numRow(href,bg,svg,b,sp,ext){return '<a class="card line" href="'+href+'"'+(ext?' target="_blank" rel="noopener"':'')+'><div class="ic" style="background:'+bg+'"><svg class="i">'+svg+'</svg></div><div><b>'+b+'</b><span>'+sp+'</span></div><svg class="i go"><path d="m9 6 6 6-6 6"/></svg></a>'}
 function renderNums(){
@@ -522,11 +701,11 @@ h.textContent=/iphone|ipad|ipod/i.test(ua)?"Sur iPhone : touchez le bouton Parta
 }
 var sess=null;
 function adminOn(){
-id("adm").hidden=false;id("stAdm").hidden=false;id("wa").value=CAT.wa||"";id("wa2").value=CAT.wa2||"";id("tel").value=CAT.tel||"";id("tg").value=CAT.tg||"";
+id("adm").hidden=false;id("stAdm").hidden=false;id("extendedAdmin").hidden=false;renderLookbook();renderPromotions();loadAdminLists();id("wa").value=CAT.wa||"";id("wa2").value=CAT.wa2||"";id("tel").value=CAT.tel||"";id("tg").value=CAT.tg||"";
 if(sess){id("loginBox").hidden=true;id("okBox").hidden=false;id("who").textContent="Connecté : "+sess.email}
 }
 function adminOff(){
-sess=null;id("adm").hidden=true;id("stAdm").hidden=true;id("loginBox").hidden=false;id("okBox").hidden=true;
+sess=null;id("adm").hidden=true;id("stAdm").hidden=true;id("extendedAdmin").hidden=true;id("loginBox").hidden=false;id("okBox").hidden=true;
 id("apw").value="";if(edit)setEdit(false);if(stEdit){stEdit=false;id("stTog").textContent="Gérer les statuts";id("addSt").hidden=true;renderSt()}
 }
 async function login(){
@@ -554,26 +733,34 @@ document.addEventListener("click",function(e){
 var t=e.target,b;
 if(b=t.closest('a[href^="#"]')){var hh=b.getAttribute("href").slice(1);if(hh.length){e.preventDefault();go(hh);if(b.closest(".dr-p"))closeDr();return}}
 if(b=t.closest("[data-f]")){filter=b.dataset.f;render()}
-if(b=t.closest(".add")){if(b.disabled)return;items[b.dataset.k]=(items[b.dataset.k]||0)+1;updCart();b.textContent="Ajouté";b.classList.add("ok");setTimeout(function(){b.textContent="Ajouter au panier";b.classList.remove("ok")},1400)}
+if(b=t.closest(".add")){if(b.disabled)return;var pk=b.dataset.k,card=b.closest(".st"),sz=card&&card.querySelector("[data-variant-size]"),cl=card&&card.querySelector("[data-variant-color]");if((sz&&!sz.value)||(cl&&!cl.value)){alert("Choisissez la taille et la couleur avant d’ajouter cet article.");return}selectedVariants[pk]={size:sz?sz.value:"",color:cl?cl.value:""};items[pk]=(items[pk]||0)+1;updCart();b.textContent="Ajouté";b.classList.add("ok");setTimeout(function(){b.textContent="Ajouter au panier";b.classList.remove("ok")},1400)}
 if(b=t.closest("[data-r]")){delete items[b.dataset.r];updCart()}
 if(b=t.closest("[data-b]")){E[b.dataset.b].r=!E[b.dataset.b].r;renderEv()}
 if(b=t.closest("[data-t]")){evTy=evTy===b.dataset.t?"":b.dataset.t;renderEv()}
 if(b=t.closest("[data-s]")){evTab=+b.dataset.s;renderEv()}
 if(b=t.closest("[data-go]")){go(b.dataset.go)}
 if(t.closest("[data-new]")){id("newc").hidden=!id("newc").hidden}
-if(t.closest("#promo")){promo=!promo;updCart()}
+if(t.closest("#promo")){if(activePromoPercent){activePromoPercent=0;appliedPromoCode="";id("promoCodeEntry").value="";updCart()}else{applyPromoCode()}}
 if(t.closest("#clear")){items={};updCart();id("msg").hidden=true}
 if(t.closest("#editTog")){setEdit(!edit)}
-if(t.closest("#addArt")){P.push({n:"Nouvel article",c:"Hauts",p:null,o:null,tag:""});render()}
+if(t.closest("#addArt")){P.push({n:"Nouvel article",c:"Hauts",p:null,o:null,tag:"",description:"",sizes:[],colors:[],stock:null,images:[]});render()}
 if(b=t.closest("[data-del]")){P.splice(+b.dataset.del,1);render()}
 if(t.closest("#order")){
 var c=Object.keys(items).length,msg=id("msg");msg.hidden=false;
 if(!c){msg.textContent="Votre panier est vide. Ajoutez un article depuis la boutique.";return}
 if(!CAT.wa){msg.textContent="La commande en ligne n’est pas encore ouverte. Merci de repasser bientôt.";return}
-var r=updCart(),lines=Object.keys(items).map(function(k){return "- "+items[k]+" × "+P[k].n+" ("+money(P[k].p)+")"});
-var txt="Bonjour Maison Koraa, je souhaite commander :\n"+lines.join("\n")+(r.d?"\nCode KORAA20 : -"+money(r.d):"")+"\nTotal : "+money(r.t-r.d);
-window.open(waLink(txt),"_blank","noopener");
-items={};updCart();msg.textContent="Votre commande est prête sur WhatsApp. Envoyez-la pour la confirmer.";
+var r=updCart();id("checkoutPanel").hidden=false;id("checkoutFeedback").hidden=true;
+id("checkoutSummary").textContent="Articles : "+c+" · Sous-total après réduction : "+money(r.t-r.d)+" · Livraison : à confirmer par la boutique.";
+id("checkoutPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+if(t.closest("#cancelCheckout")){id("checkoutPanel").hidden=true}
+if(t.closest("#confirmOrder")){
+var fb=id("checkoutFeedback"),name=id("buyerName").value.trim(),phone=id("buyerPhone").value.trim(),city=id("buyerCity").value.trim(),district=id("buyerDistrict").value.trim(),address=id("buyerAddress").value.trim();fb.hidden=false;
+if(!name||!phone||!city||!district||!address){fb.textContent="Complétez tous les champs de livraison avant de continuer.";return}
+if(!Object.keys(items).length){fb.textContent="Votre panier est vide.";return}
+var total=updCart(),lines=Object.keys(items).map(function(k){var x=P[k];var vv=selectedVariants[k]||{};return "- "+items[k]+" × "+x.n+" ("+money(x.p)+")"+(vv.size?" · Taille : "+vv.size:"")+(vv.color?" · Couleur : "+vv.color:"")});
+var txt="Bonjour Maison Koraa, je confirme ma commande :\n"+lines.join("\n")+(total.d?"\nCode "+appliedPromoCode+" : -"+money(total.d):"")+"\nSous-total : "+money(total.t-total.d)+"\nFrais de livraison : à confirmer selon la destination.\n\nCLIENT\nNom : "+name+"\nTéléphone : "+phone+"\nVille : "+city+"\nQuartier : "+district+"\nAdresse : "+address;
+window.open(waLink(txt),"_blank","noopener");fb.textContent="Votre récapitulatif a été préparé dans WhatsApp. Vérifiez-le puis envoyez-le à la boutique pour confirmer la commande.";
 }
 if(t.closest("#sendMsg")){
 var v=id("mtxt").value.trim(),fb=id("mfb");fb.hidden=false;
@@ -590,10 +777,23 @@ if(b=t.closest("[data-sdel]")){CAT.statuts.splice(+b.dataset.sdel,1);renderSt()}
 if(b=t.closest("[data-sh]")){var p=sharePack(+b.dataset.sh);if(navigator.share){navigator.share(p).catch(function(er){if(!er||er.name!=="AbortError")openWa(p.text+p.url)})}else{openWa(p.text+p.url)}}
 if(b=t.closest("[data-wa]")){var q=sharePack(+b.dataset.wa);openWa(q.text+q.url)}
 if(b=t.closest("[data-cp]")){var r=sharePack(+b.dataset.cp);try{navigator.clipboard.writeText(r.text+r.url).then(function(){shMsg("Lien copié. Collez-le où vous voulez.")},function(){shMsg("Copie impossible sur cet appareil.")})}catch(er){shMsg("Copie impossible sur cet appareil.")}}
+
+if(b=t.closest("[data-fav-product]")){var ix=+b.dataset.favProduct,px=P[ix];if(px){var fk=favKey(px),at=favoriteKeys.indexOf(fk);if(at<0)favoriteKeys.push(fk);else favoriteKeys.splice(at,1);saveFavs();render();renderFavorites()}}
+if(b=t.closest("[data-lookbook-del]")){CAT.lookbook.splice(+b.dataset.lookbookDel,1);renderLookbook()}
+if(b=t.closest("[data-promo-del]")){CAT.promotions.splice(+b.dataset.promoDel,1);renderPromotions()}
+if(b=t.closest("[data-use-promo]")){var pr=CAT.promotions[+b.dataset.usePromo];if(pr){go("panier");id("promoCodeEntry").value=pr.code;applyPromoCode()}}
+if(b=t.closest("[data-review-approve]")){moderateReview(b.dataset.reviewApprove,"approve")}
+if(b=t.closest("[data-review-delete]")){moderateReview(b.dataset.reviewDelete,"delete")}
+if(t.closest("#addLookbook")){addLookbook()}
+if(t.closest("#addPromotion")){addPromotion()}
+if(t.closest("#submitReview")){sendReview()}
+if(t.closest("#subscribeNewsletter")){subscribeNewsletter()}
 if(t.closest("#menuBtn")){openDr()}
 if(t.closest("[data-close]")){closeDr()}
 if(t.closest("#instMenu")||t.closest("#inst")){doInstall()}
 });
+
+document.addEventListener("change",async function(e){var el=e.target;if(el&&el.dataset&&el.dataset.productPhoto!==undefined){var k=+el.dataset.productPhoto,files=Array.from(el.files||[]);if(!files.length)return;try{var urls=[];for(var i=0;i<files.length;i++)urls.push(await uploadAdminImage(files[i],"products"));P[k].images=(P[k].images||[]).concat(urls);if(!P[k].image)P[k].image=urls[0];render();var m=document.querySelector("#adm .admmsg");if(m){m.hidden=false;m.textContent=urls.length+" photo(s) importée(s). Cliquez sur Enregistrer pour tous pour publier les changements."}}catch(err){alert(err.message);el.value=""}}});
 document.addEventListener("input",function(e){
 var el=e.target;
 if(el.id==="wa"||el.id==="wa2"||el.id==="tel"||el.id==="tg"){CAT[el.id]=el.value.replace(/\D/g,"");renderNums();return}
@@ -601,6 +801,8 @@ if(el.dataset&&el.dataset.st!==undefined){CAT.statuts[+el.dataset.st][el.dataset
 if(el.dataset&&el.dataset.e){
 var f=el.dataset.e,v=el.value;
 if(f==="p"||f==="o"){v=parseInt(v.replace(/\D/g,""),10);if(isNaN(v)||v<=0)v=null}
+if(f==="sizes"||f==="colors")v=v.split(",").map(function(z){return z.trim()}).filter(Boolean);
+if(f==="stock")v=Math.max(0,parseInt(v,10)||0);
 P[+el.dataset.k][f]=v;
 }
 });
@@ -610,7 +812,7 @@ if(!SB.url||!SB.key)return;
 try{
 var r=await fetch(SB.url+"/rest/v1/catalogue?id=eq.1&select=data",{headers:sbHead()});
 var d=await r.json();
-if(r.ok&&d&&d[0]&&d[0].data&&d[0].data.items){CAT=d[0].data;if(!CAT.statuts)CAT.statuts=[];P=CAT.items;items={};render();renderSt();renderNums();updCart()}
+if(r.ok&&d&&d[0]&&d[0].data&&d[0].data.items){CAT=d[0].data;if(!CAT.statuts)CAT.statuts=[];if(!Array.isArray(CAT.lookbook))CAT.lookbook=[];if(!Array.isArray(CAT.promotions))CAT.promotions=[];if(!Array.isArray(CAT.reviews))CAT.reviews=[];P=CAT.items;items={};render();renderSt();renderNums();updCart();renderLookbook();renderPromotions();renderReviews();renderFavorites()}
 }catch(e){}
 }
 async function sbSave(){
@@ -633,7 +835,20 @@ say("Enregistré. Les visiteurs voient vos changements.");
 id("q").oninput=function(){qry=this.value.toLowerCase().trim();render()};
 id("evq").oninput=function(){evq=this.value.toLowerCase().trim();renderEv()};
 id("cartBtn").onclick=function(){go("panier")};
-var V={accueil:"accueil",boutique:"boutique",produits:"boutique",evenements:"evenements",collection:"evenements",marque:"evenements",panier:"panier",messages:"messages",contact:"messages",statut:"statut",admin:"admin"};
+var V={accueil:"accueil","univers-cora":"univers-cora",boutique:"boutique",produits:"boutique",evenements:"evenements",collection:"evenements",marque:"evenements",panier:"panier",messages:"messages",contact:"messages",statut:"statut",admin:"admin",lookbook:"lookbook",favoris:"favoris",avis:"avis",promotions:"promotions",newsletter:"newsletter"};
+function applyTimePalette(){
+var h=new Date().getHours(),root=document.documentElement;
+var palettes=[
+{from:5,to:8,bg:"#f4eee7",card:"#fffaf4",line:"#e8dcd0",ink:"#302a26",muted:"#82766d",blue:"#315f9d",tb:"#e7eef8",tc:"#f8ead8",tm:"#e8f1e8",tp:"#f7e7e4"},
+{from:9,to:16,bg:"#f7f8fb",card:"#ffffff",line:"#e1e6ef",ink:"#172033",muted:"#78849a",blue:"#1457f5",tb:"#eaf1ff",tc:"#fdf1e0",tm:"#e8f5ec",tp:"#fce4e4"},
+{from:17,to:19,bg:"#f4ece7",card:"#fffaf7",line:"#e8d8cf",ink:"#352923",muted:"#88766c",blue:"#285a91",tb:"#e7edf5",tc:"#f8e4d2",tm:"#e8f0e7",tp:"#f7e3e1"},
+{from:20,to:23,bg:"#182235",card:"#222f45",line:"#35445d",ink:"#f3f5fa",muted:"#b1bdd0",blue:"#83aaff",tb:"#2b3c5b",tc:"#51402e",tm:"#294638",tp:"#4c3039"},
+{from:0,to:4,bg:"#182235",card:"#222f45",line:"#35445d",ink:"#f3f5fa",muted:"#b1bdd0",blue:"#83aaff",tb:"#2b3c5b",tc:"#51402e",tm:"#294638",tp:"#4c3039"}];
+var p=palettes.find(function(x){return h>=x.from&&h<=x.to})||palettes[1];root.dataset.theme=(h>=20||h<=4)?"dark":"light";
+Object.keys({bg:1,card:1,line:1,ink:1,muted:1,blue:1}).forEach(function(k){root.style.setProperty("--"+k,p[k])});
+root.style.setProperty("--t-blue",p.tb);root.style.setProperty("--t-cream",p.tc);root.style.setProperty("--t-mint",p.tm);root.style.setProperty("--t-pink",p.tp);
+}
+applyTimePalette();setInterval(applyTimePalette,60000);
 function route(n){
 var h0=(location.hash||"").slice(1);if(!h0&&/\/admin\/?$/.test(location.pathname))h0="admin";var v=V[h0]||"accueil";
 document.querySelectorAll(".view").forEach(function(s){s.hidden=s.id!=="v-"+v});
@@ -648,7 +863,7 @@ function go(n){var v=V[n]||"accueil";try{if(location.hash!=="#"+v)history.pushSt
 window.addEventListener("hashchange",function(){route()});
 window.addEventListener("popstate",function(){route()});
 function safe(f){try{f()}catch(e){}}
-safe(render);safe(renderEv);safe(updCart);safe(renderNums);safe(renderSt);route();window.__koraaOK=1;sbLoad();
+safe(render);safe(renderEv);safe(updCart);safe(renderNums);safe(renderSt);safe(renderLookbook);safe(renderPromotions);safe(renderReviews);safe(renderFavorites);route();window.__koraaOK=1;sbLoad();loadPublicReviews();
 </script>
 <script>
 (function(){
