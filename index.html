@@ -256,7 +256,7 @@ function koraaErr(t){var b=document.getElementById("errbar");if(b){b.hidden=fals
 window.onerror=function(m,u,l){koraaErr("Erreur : "+m+" (ligne "+l+")")};
 setTimeout(function(){if(!window.__koraaOK)koraaErr("Le site n’a pas démarré. Le fichier index.html est peut-être incomplet : vérifiez qu’il se termine par </html>.")},2500);
 </script>
-<script>var SB={url:"https://owemqwtaujtkuyvlanrf.supabase.co",key:"sb_publishable_1_DY9SpDvvvBZOQB9JeHCQ_0ieyxuz1",admins:[]};</script>
+<!-- Les droits administrateur sont vérifiés par Supabase dans la table protégée koraa_admins. -->\n<script>var SB={url:"",key:""};</script>
 <!--
 === VOS PRIX ET VOS NUMEROS ===
 wa  : numéro WhatsApp des commandes, avec l’indicatif, sans + (ex. 237600000000)
@@ -480,6 +480,19 @@ Pour ajouter un article, copiez une ligne { ... } et pensez à la virgule.
   <h2>Contenus & médias</h2>
   <p class="sub">Importez plusieurs photos à la fois depuis votre appareil. Pour remplacer une photo, supprimez son entrée puis importez la nouvelle version.</p>
   <details class="card ed"><summary><b>Configuration technique à effectuer une seule fois</b></summary><p class="small-note">Dans Supabase, créez un bucket public nommé <b>koraa-media</b>. Créez aussi les tables <b>koraa_reviews</b> (id uuid primary key default gen_random_uuid(), name text, rating int, comment text, status text default 'pending', created_at timestamptz default now()) et <b>koraa_newsletter</b> (id uuid primary key default gen_random_uuid(), email text unique, created_at timestamptz default now()). Activez RLS. Autorisez l'insertion publique des avis uniquement avec status = 'pending', l'insertion publique des e-mails et la lecture/modération des avis et abonnés uniquement pour votre compte administrateur. Les règles de stockage doivent autoriser votre administrateur à importer et supprimer des images.</p></details><p class="small-note">L'importation permanente nécessite Supabase Storage et un bucket public nommé <b>koraa-media</b>. Les photos doivent être au format JPG, PNG ou WebP et peser 5 Mo maximum.</p>
+  <div class="card ed" id="koraaAdminAccess" style="margin:14px 0">
+    <h3>Gestion des accès administrateur</h3>
+    <p class="small-note">Réservé à l’administrateur principal. Les visiteurs ne peuvent pas créer de compte administrateur.</p>
+    <label>Adresse e-mail du nouvel administrateur
+      <input class="form-control" id="koraaAdminEmail" type="email" autocomplete="off" placeholder="adresse@exemple.com">
+    </label>
+    <div class="row">
+      <button class="btn blue" id="koraaAdminAdd" type="button">Inviter / ajouter</button>
+      <button class="btn" id="koraaAdminRefresh" type="button">Actualiser la liste</button>
+    </div>
+    <div id="koraaAdminFeedback" class="small-note" role="status" aria-live="polite"></div>
+    <div id="koraaAdminList" aria-live="polite"></div>
+  </div>
   <div class="admin-tools">
     <div class="card ed">
       <h3>Ajouter au Lookbook</h3>
@@ -763,9 +776,52 @@ var ua=navigator.userAgent;
 h.textContent=/iphone|ipad|ipod/i.test(ua)?"Sur iPhone : touchez le bouton Partager de Safari, puis « Sur l’écran d’accueil ».":(/android/i.test(ua)?"Sur Android : touchez les trois points de Chrome, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».":"Sur ordinateur : cliquez sur l’icône d’installation à droite de la barre d’adresse de Chrome ou Edge, puis sur « Installer ».");
 }
 var sess=null;
+async function callKoraaAdminFunction(payload){
+if(!sess||!SB.url||!SB.key)throw new Error("Connectez-vous et configurez Supabase.");
+var r=await fetch(SB.url+"/functions/v1/manage-koraa-admins",{
+method:"POST",
+headers:{"apikey":SB.key,"Authorization":"Bearer "+sess.token,"Content-Type":"application/json"},
+body:JSON.stringify(payload)
+});
+var data={};try{data=await r.json()}catch(e){}
+if(!r.ok)throw new Error(data.error||"Opération refusée. Vérifiez le déploiement de la fonction Supabase.");
+return data;
+}
+async function refreshKoraaAdmins(){
+var box=id("koraaAdminList"),fb=id("koraaAdminFeedback");
+if(!box||!sess)return;
+fb.textContent="Chargement des accès…";
+try{
+var data=await callKoraaAdminFunction({action:"list"});
+var rows=Array.isArray(data.admins)?data.admins:[];
+box.innerHTML=rows.map(function(a){
+var safeEmail=esc(a.email||"Compte sans e-mail");
+var isPrimary=a.role==="primary_admin";
+return '<div class="card line" style="margin-top:8px"><div style="flex:1"><b>'+safeEmail+'</b><span>'+(isPrimary?'Administrateur principal':'Administrateur secondaire')+'</span></div>'+(isPrimary?'':'<button class="btn" type="button" data-koraa-admin-remove="'+esc(a.user_id)+'" data-koraa-admin-email="'+safeEmail+'" style="background:var(--t-pink);color:#c0364a">Retirer</button>')+'</div>';
+}).join("")||'<p class="small-note">Aucun accès administrateur trouvé.</p>';
+fb.textContent="Liste actualisée.";
+}catch(e){fb.textContent=e.message}
+}
+async function addKoraaAdmin(){
+var field=id("koraaAdminEmail"),fb=id("koraaAdminFeedback"),email=field.value.trim().toLowerCase();
+if(!email||!/^\S+@\S+\.\S+$/.test(email)){fb.textContent="Saisissez une adresse e-mail valide.";return}
+fb.textContent="Envoi de l’invitation…";
+try{var result=await callKoraaAdminFunction({action:"add",email:email});fb.textContent=result.message||"Invitation envoyée. Le compte sera administrateur après acceptation.";field.value="";await refreshKoraaAdmins()}
+catch(e){fb.textContent=e.message}
+}
+async function removeKoraaAdmin(userId){
+if(!userId||!confirm("Retirer les droits administrateur de ce compte ?"))return;
+var fb=id("koraaAdminFeedback");fb.textContent="Retrait des droits…";
+try{var result=await callKoraaAdminFunction({action:"remove",user_id:userId});fb.textContent=result.message||"Droits retirés.";await refreshKoraaAdmins()}
+catch(e){fb.textContent=e.message}
+}
 function adminOn(){
 id("adm").hidden=false;id("stAdm").hidden=false;id("extendedAdmin").hidden=false;renderLookbook();renderPromotions();renderEventAdmin();loadAdminLists();id("wa").value=CAT.wa||"";id("wa2").value=CAT.wa2||"";id("tel").value=CAT.tel||"";id("tg").value=CAT.tg||"";
-if(sess){id("loginBox").hidden=true;id("okBox").hidden=false;id("who").textContent="Connecté : "+sess.email}
+if(sess){
+id("loginBox").hidden=true;id("okBox").hidden=false;id("who").textContent="Connecté : "+sess.email;
+var accessPanel=id("koraaAdminAccess");
+if(accessPanel){accessPanel.hidden=sess.role!=="primary_admin";if(sess.role==="primary_admin")refreshKoraaAdmins()}
+}
 }
 function adminOff(){
 sess=null;id("adm").hidden=true;id("stAdm").hidden=true;id("extendedAdmin").hidden=true;id("loginBox").hidden=false;id("okBox").hidden=true;
@@ -779,12 +835,16 @@ m.textContent="Connexion…";
 try{
 var r=await fetch(SB.url+"/auth/v1/token?grant_type=password",{method:"POST",headers:{"apikey":SB.key,"Content-Type":"application/json"},body:JSON.stringify({email:em,password:pw})});
 var d=await r.json();
-if(!r.ok||!d.access_token)throw new Error("auth");
-var mail=String((d.user&&d.user.email)||em).toLowerCase();
-var ok=(SB.admins||[]).some(function(x){return String(x).toLowerCase()===mail});
-if(!ok){m.textContent="Ce compte n’est pas administrateur.";return}
-sess={token:d.access_token,email:mail};m.hidden=true;id("apw").value="";adminOn();
-}catch(e){m.textContent="Connexion impossible. Vérifiez votre e-mail et votre mot de passe."}
+if(!r.ok||!d.access_token||!d.user||!d.user.id)throw new Error("auth");
+var mail=String(d.user.email||em).toLowerCase();
+var check=await fetch(SB.url+"/rest/v1/koraa_admins?user_id=eq."+encodeURIComponent(d.user.id)+"&select=user_id,role",{headers:{"apikey":SB.key,"Authorization":"Bearer "+d.access_token}});
+if(!check.ok)throw new Error("role_check");
+var roles=await check.json();
+if(!Array.isArray(roles)||roles.length!==1){m.textContent="Ce compte n’a pas les droits administrateur.";return}
+sess={token:d.access_token,email:mail,userId:d.user.id,role:roles[0].role};m.hidden=true;id("apw").value="";adminOn();
+}catch(e){
+m.textContent=e&&e.message==="role_check"?"Impossible de vérifier les droits administrateur. Vérifiez la configuration SQL Supabase.":"Connexion impossible. Vérifiez votre e-mail et votre mot de passe.";
+}
 }
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="apw")login()});
 function setEdit(v){
@@ -843,6 +903,9 @@ window.open(waLink("Bonjour Maison Koraa, "+v),"_blank","noopener");fb.textConte
 if(t.closest("[data-save]")){saveAll()}
 if(t.closest("#doLogin")){login()}
 if(t.closest("#doLogout")){adminOff()}
+if(t.closest("#koraaAdminAdd")){addKoraaAdmin()}
+if(t.closest("#koraaAdminRefresh")){refreshKoraaAdmins()}
+if(b=t.closest("[data-koraa-admin-remove]")){removeKoraaAdmin(b.dataset.koraaAdminRemove)}
 if(t.closest("#stTog")){stEdit=!stEdit;id("stTog").textContent=stEdit?"Terminer la modification":"Gérer les statuts";id("addSt").hidden=!stEdit;renderSt()}
 if(t.closest("#addSt")){CAT.statuts.push({t:"Nouveau statut",d:"Votre texte ici",c:"blue"});renderSt()}
 if(b=t.closest("[data-sdel]")){CAT.statuts.splice(+b.dataset.sdel,1);renderSt()}
