@@ -226,6 +226,27 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
 /* Collection éditoriale */
 .home-collection{margin:22px 0}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}.section-head h2{margin:4px 0}.collection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.collection-tile{overflow:hidden;padding:0}.collection-tile img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#e8e8e8}.collection-tile .mc-body{padding:10px}.collection-tile h3{font-size:15px;margin:0 0 4px}.collection-tile p{font-size:12px;margin:0;color:var(--muted)}.collection-tile .tag{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:5px}.event-admin{display:grid;gap:10px}.event-admin label{display:grid;gap:5px;font-size:13px;font-weight:600}.event-admin input,.event-admin select,.event-admin textarea{width:100%;padding:11px;border:1px solid var(--line,#ddd);border-radius:12px;background:#fff;color:#172033}.event-admin textarea{min-height:75px}.ev img{width:86px;height:100px;object-fit:cover;border-radius:12px;margin-right:10px}
 
+
+/* Mode nuit : les couleurs de marque restent identiques, seuls les fonds et contrastes neutres s'adaptent. */
+:root[data-theme="dark"]{--bg:#050505;--card:#111111;--line:#303030;--ink:#f5f5f5;--muted:#b8b8b8;--navy:#090909;--t-blue:#17243b;--t-cream:#38291b;--t-mint:#173222;--t-pink:#3a2027;color-scheme:dark}
+:root[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+:root[data-theme="dark"] header,:root[data-theme="dark"] .nav,:root[data-theme="dark"] .dr-p{background:var(--card);border-color:var(--line)}
+:root[data-theme="dark"] input,:root[data-theme="dark"] textarea,:root[data-theme="dark"] select,:root[data-theme="dark"] .form-control{background:#191919!important;color:var(--ink)!important;border-color:#3b3b3b!important}
+:root[data-theme="dark"] .event-admin input,:root[data-theme="dark"] .event-admin select,:root[data-theme="dark"] .event-admin textarea{background:#191919;color:var(--ink);border-color:#3b3b3b}
+:root[data-theme="dark"] .chip{background:var(--card);color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .seg{background:var(--t-blue)}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{background:#242424;color:var(--ink)}
+:root[data-theme="dark"] .outl button{background:var(--card);color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .btn.white{background:#fff;color:#5d7a0a}
+:root[data-theme="dark"] .nav a svg.i{fill:currentColor;stroke:currentColor;stroke-width:1.7}
+:root[data-theme="dark"] .nav a:not(.on) svg.i{opacity:.95}
+/* Les icônes principales sont pleines plutôt que de simples contours. */
+.nav a svg.i{fill:currentColor;stroke:currentColor;stroke-width:1.7}
+.nav a svg.i path,.nav a svg.i rect,.nav a svg.i circle{fill:currentColor}
+.nav a svg.i path{stroke:currentColor}
+#themeToggle{width:100%;justify-content:flex-start;background:var(--t-blue);color:var(--blue);margin-top:12px}
+:root[data-theme="dark"] #themeToggle{background:#202b3d;color:#dce8ff}
+
 </style>
 </head>
 <body>
@@ -235,7 +256,7 @@ function koraaErr(t){var b=document.getElementById("errbar");if(b){b.hidden=fals
 window.onerror=function(m,u,l){koraaErr("Erreur : "+m+" (ligne "+l+")")};
 setTimeout(function(){if(!window.__koraaOK)koraaErr("Le site n’a pas démarré. Le fichier index.html est peut-être incomplet : vérifiez qu’il se termine par </html>.")},2500);
 </script>
-<script>var SB={url:"https://owemqwtaujtkuyvlanrf.supabase.co",key:"sb_publishable_1_DY9SpDvvvBZOQB9JeHCQ_0ieyxuz1",admins:[]};</script>
+<script>var SB={url:"",key:"",admins:[]};</script>
 <!--
 === VOS PRIX ET VOS NUMEROS ===
 wa  : numéro WhatsApp des commandes, avec l’indicatif, sans + (ex. 237600000000)
@@ -286,6 +307,7 @@ Pour ajouter un article, copiez une ligne { ... } et pensez à la virgule.
 <a class="dl" href="#newsletter"><span class="ic2">✉</span>Newsletter</a>
 <hr>
 <button class="btn blue" id="instMenu" style="width:100%">Télécharger l’application</button>
+<button class="btn" id="themeToggle" type="button" aria-pressed="false">☾ &nbsp; Activer le mode nuit</button>
 <p class="sub" id="instHelp" hidden style="margin:12px 4px 0"></p>
 </aside>
 </div>
@@ -901,9 +923,19 @@ var palettes=[
 ];
 var p=palettes.find(function(x){return h>=x.from&&h<=x.to})||palettes[2];
 root.dataset.daypart=p.part;
-root.style.setProperty("--bg",p.bg);
+root.style.setProperty("--bg",root.dataset.theme==="dark"?"#050505":p.bg);
 }
-applyTimePalette();setInterval(applyTimePalette,60000);
+function setKoraaTheme(dark){
+var root=document.documentElement,btn=document.getElementById("themeToggle");
+root.dataset.theme=dark?"dark":"light";
+try{localStorage.setItem("koraa_theme",dark?"dark":"light")}catch(e){}
+if(btn){btn.setAttribute("aria-pressed",dark?"true":"false");btn.textContent=dark?"☀  Désactiver le mode nuit":"☾  Activer le mode nuit"}
+applyTimePalette();
+}
+var savedKoraaTheme="light";try{savedKoraaTheme=localStorage.getItem("koraa_theme")||"light"}catch(e){}
+var themeButton=document.getElementById("themeToggle");
+if(themeButton)themeButton.addEventListener("click",function(){setKoraaTheme(document.documentElement.dataset.theme!=="dark")});
+applyTimePalette();setKoraaTheme(savedKoraaTheme==="dark");setInterval(applyTimePalette,60000);
 function route(n){
 var h0=(location.hash||"").slice(1);if(!h0&&/\/admin\/?$/.test(location.pathname))h0="admin";var v=V[h0]||"accueil";
 document.querySelectorAll(".view").forEach(function(s){s.hidden=s.id!=="v-"+v});
