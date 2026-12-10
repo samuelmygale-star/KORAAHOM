@@ -478,6 +478,24 @@ Pour ajouter un article, copiez une ligne { ... } et pensez à la virgule.
 
 <div class="card adm" id="extendedAdmin" hidden>
   <h2>Contenus & médias</h2>
+  <div class="card ed" id="koraaPageBuilder" style="margin:14px 0">
+    <h3>Pages, menu et textes du site</h3>
+    <p class="small-note">Créez des pages supplémentaires, modifiez leur titre et leur texte, ou masquez-les du menu. Les pages et textes enregistrés sont stockés dans le catalogue Supabase du site.</p>
+    <label>Page à modifier
+      <select id="koraaPageSelect" class="form-control"><option value="">Choisir une page existante</option></select>
+    </label>
+    <label>Titre de la page<input id="koraaPageTitle" class="form-control" maxlength="80" placeholder="Titre visible"></label>
+    <label>Texte / contenu<textarea id="koraaPageBody" class="form-control" rows="5" maxlength="12000" placeholder="Un paragraphe par ligne."></textarea></label>
+    <label>Texte d’introduction (facultatif)<input id="koraaPageIntro" class="form-control" maxlength="300" placeholder="Courte introduction"></label>
+    <div class="row" style="flex-wrap:wrap">
+      <button class="btn blue" id="koraaPageSave" type="button">Enregistrer cette page</button>
+      <button class="btn" id="koraaPageNew" type="button">Nouvelle page</button>
+      <button class="btn" id="koraaPageDelete" type="button" style="background:var(--t-pink);color:#c0364a">Supprimer la page créée</button>
+    </div>
+    <div id="koraaPageFeedback" class="small-note" role="status" aria-live="polite"></div>
+    <div id="koraaPageList"></div>
+  </div>
+
   <p class="sub">Importez plusieurs photos à la fois depuis votre appareil. Pour remplacer une photo, supprimez son entrée puis importez la nouvelle version.</p>
   <details class="card ed"><summary><b>Configuration technique à effectuer une seule fois</b></summary><p class="small-note">Dans Supabase, créez un bucket public nommé <b>koraa-media</b>. Créez aussi les tables <b>koraa_reviews</b> (id uuid primary key default gen_random_uuid(), name text, rating int, comment text, status text default 'pending', created_at timestamptz default now()) et <b>koraa_newsletter</b> (id uuid primary key default gen_random_uuid(), email text unique, created_at timestamptz default now()). Activez RLS. Autorisez l'insertion publique des avis uniquement avec status = 'pending', l'insertion publique des e-mails et la lecture/modération des avis et abonnés uniquement pour votre compte administrateur. Les règles de stockage doivent autoriser votre administrateur à importer et supprimer des images.</p></details><p class="small-note">L'importation permanente nécessite Supabase Storage et un bucket public nommé <b>koraa-media</b>. Les photos doivent être au format JPG, PNG ou WebP et peser 5 Mo maximum.</p>
   <div class="card ed" id="koraaAdminAccess" style="margin:14px 0">
@@ -628,6 +646,8 @@ if(!CAT.statuts)CAT.statuts=DEF.statuts;
 if(!Array.isArray(CAT.lookbook))CAT.lookbook=[];if(!Array.isArray(CAT.events))CAT.events=[];
 if(!Array.isArray(CAT.promotions))CAT.promotions=[];if(!Array.isArray(CAT.events))CAT.events=[];
 if(!Array.isArray(CAT.reviews))CAT.reviews=[];
+if(!Array.isArray(CAT.customPages))CAT.customPages=[];
+if(!CAT.pageContent||typeof CAT.pageContent!=="object")CAT.pageContent={};
 var P=CAT.items;P.forEach(function(x){if(!Array.isArray(x.images))x.images=x.image?[x.image]:[];if(!Array.isArray(x.sizes))x.sizes=[];if(!Array.isArray(x.colors))x.colors=[];if(typeof x.stock!=="number")delete x.stock});
 var CM={Hauts:["shirt","t-blue"],Robes:["dress","t-cream"],Bas:["pants","t-mint"],Accessoires:["bag","t-pink"]};
 var CATS=["Hauts","Robes","Bas","Accessoires"];
@@ -711,13 +731,90 @@ id("list").innerHTML=h||'<p class="sub">Aucun article trouvé.</p>';
 id("cnt").textContent=P.length+" articles";
 renderFavorites();
 }
+
+var koraaEditingPage=null;
+var KORAA_STATIC_PAGES={
+  "accueil":{title:"Accueil",selectors:["#v-accueil #stSec > .sub","#homeCollection .section-head .sub"]},
+  "univers-cora":{title:"Univers Cora",selectors:["#v-univers-cora > .sub"]},
+  "boutique":{title:"Boutique",selectors:["#v-boutique > .p.sub","#v-boutique > .sub"]},
+  "evenements":{title:"Événements",selectors:["#v-evenements > .sub"]},
+  "lookbook":{title:"Lookbook",selectors:["#v-lookbook > .sub"]},
+  "avis":{title:"Avis clients",selectors:["#v-avis > .sub"]},
+  "promotions":{title:"Promotions",selectors:["#v-promotions > .sub"]},
+  "newsletter":{title:"Newsletter",selectors:["#v-newsletter .mf > .sub"]}
+};
+function pageSlug(v){return String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,36)}
+function customPageById(pid){return CAT.customPages.find(function(p){return p.id===pid})}
+function refreshKoraaPageEditor(){
+ var sel=id("koraaPageSelect"),list=id("koraaPageList");if(!sel||!list)return;
+ var val=sel.value;sel.innerHTML='<option value="">Choisir une page existante</option>';
+ Object.keys(KORAA_STATIC_PAGES).forEach(function(k){var o=document.createElement("option");o.value="static:"+k;o.textContent=KORAA_STATIC_PAGES[k].title+" (page du site)";sel.appendChild(o)});
+ CAT.customPages.forEach(function(p){var o=document.createElement("option");o.value="custom:"+p.id;o.textContent=p.title+" (page créée)";sel.appendChild(o)});
+ if(val)sel.value=val;
+ list.innerHTML=CAT.customPages.map(function(p){return '<div class="card line"><div style="flex:1"><b>'+esc(p.title)+'</b><span>#'+esc(p.slug)+'</span></div><button class="btn" data-page-edit="'+esc(p.id)+'">Modifier</button><button class="btn" data-page-hide="'+esc(p.id)+'">'+(p.hidden?'Afficher dans le menu':'Masquer du menu')+'</button></div>'}).join("")||'<p class="small-note">Aucune page supplémentaire créée.</p>';
+}
+function loadKoraaPageEditor(key){
+ var title=id("koraaPageTitle"),body=id("koraaPageBody"),intro=id("koraaPageIntro"),sel=id("koraaPageSelect");if(!title||!body||!intro)return;
+ koraaEditingPage=key||null;
+ if(!key){sel.value="";title.value="";body.value="";intro.value="";return}
+ sel.value=key;
+ if(key.indexOf("static:")===0){
+  var slug=key.slice(7),cfg=KORAA_STATIC_PAGES[slug],saved=CAT.pageContent[slug]||{};
+  title.value=saved.title||cfg.title;
+  intro.value=saved.intro||"";
+  body.value=saved.body||cfg.selectors.map(function(q){var el=document.querySelector(q);return el?el.textContent.trim():""}).filter(Boolean).join("\n");
+ }else{
+  var pg=customPageById(key.slice(7));if(!pg)return;
+  title.value=pg.title||"";body.value=pg.body||"";intro.value=pg.intro||"";
+ }
+}
+function renderCustomPages(){
+ CAT.customPages.forEach(function(pg){
+  var view=id("v-custom-"+pg.id);if(!view){view=document.createElement("div");view.className="view";view.id="v-custom-"+pg.id;view.hidden=true;id("v-newsletter").after(view)}
+  view.innerHTML='<div class="ph"><button class="back" data-go="accueil" aria-label="Retour">‹</button><h1>'+esc(pg.title)+'</h1></div>'+(pg.intro?'<p class="sub">'+esc(pg.intro)+'</p>':'')+'<div class="card" style="padding:18px;line-height:1.7">'+String(pg.body||"").split(/\n{2,}|\n/).filter(Boolean).map(function(t){return '<p>'+esc(t)+'</p>'}).join("")+'</div>';
+ });
+}
+function saveKoraaPage(){
+ var title=id("koraaPageTitle").value.trim(),body=id("koraaPageBody").value.trim(),intro=id("koraaPageIntro").value.trim(),key=koraaEditingPage;
+ if(!title){id("koraaPageFeedback").textContent="Le titre est obligatoire.";return}
+ if(!key){
+  var slug=pageSlug(title);if(!slug){id("koraaPageFeedback").textContent="Choisissez un titre valide.";return}
+  var base=slug,n=2;while(CAT.customPages.some(function(p){return p.slug===slug}))slug=base+"-"+n++;
+  var pg={id:"p"+Date.now().toString(36),slug:slug,title:title,body:body,intro:intro,hidden:false};CAT.customPages.push(pg);key="custom:"+pg.id;koraaEditingPage=key;
+ }else if(key.indexOf("static:")===0){
+  CAT.pageContent[key.slice(7)]={title:title,body:body,intro:intro};
+ }else{
+  var pg=customPageById(key.slice(7));if(!pg)return;
+  pg.title=title;pg.body=body;pg.intro=intro;
+ }
+ renderCustomPages();renderCustomPageLinks();refreshKoraaPageEditor();if(key)id("koraaPageSelect").value=key;
+ id("koraaPageFeedback").textContent="Modifications préparées. Cliquez sur « Enregistrer les contenus pour tous » pour les publier.";
+}
+function applyKoraaStaticContent(){
+ Object.keys(CAT.pageContent||{}).forEach(function(k){
+  var cfg=KORAA_STATIC_PAGES[k],data=CAT.pageContent[k];if(!cfg||!data)return;
+  cfg.selectors.forEach(function(q,i){var el=document.querySelector(q);if(el&&data.body){var lines=data.body.split("\n").filter(Boolean);if(lines[i]!==undefined)el.textContent=lines[i]}});
+  var h=document.querySelector("#v-"+k+" h1");if(h&&data.title)h.textContent=data.title;
+  var intro=document.querySelector("#v-"+k+" > .sub, #v-"+k+" .mf > .sub");if(intro&&data.intro)intro.textContent=data.intro;
+ });
+}
+function renderCustomPageLinks(){
+ document.querySelectorAll("[data-koraa-custom-links]").forEach(function(el){el.remove()});
+ var pages=CAT.customPages.filter(function(p){return !p.hidden});
+ if(!pages.length)return;
+ var drawer=document.querySelector(".drawer aside, aside.drawer, .dr-p aside, .dr-links");
+ var aside=document.querySelector("aside");
+ if(aside){var wrap=document.createElement("div");wrap.dataset.koraaCustomLinks="1";wrap.innerHTML=pages.map(function(p){return '<a class="dl" href="#'+esc("page-"+p.slug)+'"><span class="ic2">✦</span>'+esc(p.title)+'</a>'}).join("");aside.insertBefore(wrap,aside.querySelector("hr"))}
+ pages.forEach(function(p){V["page-"+p.slug]="custom-"+p.id});
+}
 function eventDate(e){return e.date?new Date(e.date+"T00:00:00"):null}
 function renderEv(){
 var h="";E.forEach(function(e,i){var d=eventDate(e),future=d?d.getTime()>=new Date(new Date().toDateString()).getTime():false;if(!!future!==!!evTab||(evTy&&e.ty!==evTy)||(evq&&(String(e.t+" "+e.l+" "+(e.desc||"")).toLowerCase().indexOf(evq)<0)))return;var dateLabel=d?d.toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"}):"Date à définir";h+='<div class="card ev">'+(e.image?'<img src="'+esc(e.image)+'" alt="Affiche '+esc(e.t)+'">':'')+'<div class="dt"><div>'+dateLabel+'</div></div><div style="flex:1;min-width:0"><b>'+esc(e.t)+'</b><span>'+(esc(e.h||"Heure à définir"))+' · '+esc(e.l||"Lieu à définir")+'</span>'+(e.desc?'<p>'+esc(e.desc)+'</p>':'')+'</div><span class="small-note">'+esc(e.ty||"Autre")+'</span></div>';});
 id("evList").innerHTML=h||'<div class="card empty"><b>Aucun événement dans cette liste</b><span>Les événements seront publiés ici après leur création dans l’administration.</span></div>';
 }
-function renderEventAdmin(){var el=id("eventAdminList");if(!el)return;el.innerHTML=E.map(function(e,i){return '<div class="card line"><div style="flex:1"><b>'+esc(e.t)+'</b><span>'+esc(e.date||"Date non définie")+' · '+esc(e.l||"")+'</span></div><button class="btn" data-event-del="'+i+'" style="background:var(--t-pink);color:#c0364a">Supprimer</button></div>'}).join("")||'<p class="small-note">Aucun événement publié.</p>';}
-async function addEventAdmin(){var t=id("evTitleAdmin").value.trim(),date=id("evDateAdmin").value;if(!t||!date){alert("Le nom et la date de l’événement sont obligatoires.");return}try{var f=id("evPhotoAdmin").files[0],img=f?await uploadAdminImage(f,"events"):"";var d=new Date(date+"T00:00:00");E.push({t:t,desc:id("evDescAdmin").value.trim(),date:date,dd:String(d.getDate()).padStart(2,"0"),m:d.toLocaleDateString("fr-FR",{month:"short"}),h:id("evTimeAdmin").value||"Heure à définir",l:id("evPlaceAdmin").value.trim(),ty:id("evTypeAdmin").value,up:d.getTime()>=new Date(new Date().toDateString()).getTime()?1:0,image:img});CAT.events=E;["evTitleAdmin","evDescAdmin","evDateAdmin","evTimeAdmin","evPlaceAdmin","evPhotoAdmin"].forEach(function(k){id(k).value=""});renderEv();renderEventAdmin();await saveAll()}catch(e){alert(e.message)}}
+var editingEventIndex=-1;
+function renderEventAdmin(){var el=id("eventAdminList");if(!el)return;el.innerHTML=E.map(function(e,i){return '<div class="card line"><div style="flex:1"><b>'+esc(e.t)+'</b><span>'+esc(e.date||"Date non définie")+' · '+esc(e.l||"")+'</span></div><button class="btn" data-event-edit="'+i+'">Modifier</button><button class="btn" data-event-del="'+i+'" style="background:var(--t-pink);color:#c0364a">Supprimer</button></div>'}).join("")||'<p class="small-note">Aucun événement publié.</p>'; }
+async function addEventAdmin(){var t=id("evTitleAdmin").value.trim(),date=id("evDateAdmin").value;if(!t||!date){alert("Le nom et la date de l’événement sont obligatoires.");return}try{var f=id("evPhotoAdmin").files[0],img=f?await uploadAdminImage(f,"events"):"",d=new Date(date+"T00:00:00"),obj={t:t,desc:id("evDescAdmin").value.trim(),date:date,dd:String(d.getDate()).padStart(2,"0"),m:d.toLocaleDateString("fr-FR",{month:"short"}),h:id("evTimeAdmin").value||"Heure à définir",l:id("evPlaceAdmin").value.trim(),ty:id("evTypeAdmin").value,up:d.getTime()>=new Date(new Date().toDateString()).getTime()?1:0,image:img};if(editingEventIndex>=0){if(!img)obj.image=E[editingEventIndex].image||"";E[editingEventIndex]=obj;editingEventIndex=-1;id("addEventAdmin").textContent="Publier l’événement"}else E.push(obj);CAT.events=E;["evTitleAdmin","evDescAdmin","evDateAdmin","evTimeAdmin","evPlaceAdmin","evPhotoAdmin"].forEach(function(k){id(k).value=""});renderEv();renderEventAdmin();await saveAll()}catch(e){alert(e.message)}}
 function updCart(){
 var c=0,t=0,h="";
 Object.keys(items).forEach(function(k){
@@ -921,6 +1018,12 @@ if(b=t.closest("[data-review-approve]")){moderateReview(b.dataset.reviewApprove,
 if(b=t.closest("[data-review-delete]")){moderateReview(b.dataset.reviewDelete,"delete")}
 if(t.closest("#addLookbook")){addLookbook()}
 if(t.closest("#addEventAdmin")){addEventAdmin()}
+if(t.closest("#koraaPageNew")){loadKoraaPageEditor(null);koraaEditingPage=null;id("koraaPageTitle").focus()}
+if(t.closest("#koraaPageSave")){saveKoraaPage()}
+if(t.closest("#koraaPageDelete")){if(koraaEditingPage&&koraaEditingPage.indexOf("custom:")===0&&confirm("Supprimer définitivement cette page ?")){CAT.customPages=CAT.customPages.filter(function(p){return p.id!==koraaEditingPage.slice(7)});koraaEditingPage=null;loadKoraaPageEditor(null);renderCustomPages();refreshKoraaPageEditor();id("koraaPageFeedback").textContent="Page supprimée. Enregistrez les contenus pour publier la suppression."}else{id("koraaPageFeedback").textContent="Sélectionnez une page créée pour la supprimer."}}
+if(b=t.closest("[data-page-edit]")){loadKoraaPageEditor("custom:"+b.dataset.pageEdit)}
+if(b=t.closest("[data-page-hide]")){var pg=customPageById(b.dataset.pageHide);if(pg){pg.hidden=!pg.hidden;refreshKoraaPageEditor();renderCustomPageLinks();id("koraaPageFeedback").textContent="Visibilité modifiée. Enregistrez les contenus pour publier."}}
+if(b=t.closest("[data-event-edit]")){var ev=E[+b.dataset.eventEdit];if(ev){id("evTitleAdmin").value=ev.t||"";id("evDescAdmin").value=ev.desc||"";id("evDateAdmin").value=ev.date||"";id("evTimeAdmin").value=ev.h&&ev.h!=="Heure à définir"?ev.h:"";id("evPlaceAdmin").value=ev.l||"";id("evTypeAdmin").value=ev.ty||"Autre";editingEventIndex=+b.dataset.eventEdit;id("addEventAdmin").textContent="Enregistrer les modifications";id("evTitleAdmin").scrollIntoView({behavior:"smooth",block:"center"})}}
 if(b=t.closest("[data-event-del]")){var ei=+b.dataset.eventDel;if(confirm("Supprimer cet événement ?")){E.splice(ei,1);CAT.events=E;renderEv();renderEventAdmin();saveAll()}}
 if(t.closest("#addPromotion")){addPromotion()}
 if(t.closest("#submitReview")){sendReview()}
@@ -930,7 +1033,7 @@ if(t.closest("[data-close]")){closeDr()}
 if(t.closest("#instMenu")||t.closest("#inst")){doInstall()}
 });
 
-document.addEventListener("change",async function(e){var el=e.target;if(el&&el.dataset&&el.dataset.productPhoto!==undefined){var k=+el.dataset.productPhoto,files=Array.from(el.files||[]);if(!files.length)return;try{var urls=[];for(var i=0;i<files.length;i++)urls.push(await uploadAdminImage(files[i],"products"));P[k].images=(P[k].images||[]).concat(urls);if(!P[k].image)P[k].image=urls[0];render();var m=document.querySelector("#adm .admmsg");if(m){m.hidden=false;m.textContent=urls.length+" photo(s) importée(s). Cliquez sur Enregistrer pour tous pour publier les changements."}}catch(err){alert(err.message);el.value=""}}});
+document.addEventListener("change",async function(e){var el=e.target;if(el&&el.id==="koraaPageSelect"){loadKoraaPageEditor(el.value||null);return}if(el&&el.dataset&&el.dataset.productPhoto!==undefined){var k=+el.dataset.productPhoto,files=Array.from(el.files||[]);if(!files.length)return;try{var urls=[];for(var i=0;i<files.length;i++)urls.push(await uploadAdminImage(files[i],"products"));P[k].images=(P[k].images||[]).concat(urls);if(!P[k].image)P[k].image=urls[0];render();var m=document.querySelector("#adm .admmsg");if(m){m.hidden=false;m.textContent=urls.length+" photo(s) importée(s). Cliquez sur Enregistrer pour tous pour publier les changements."}}catch(err){alert(err.message);el.value=""}}});
 document.addEventListener("input",function(e){
 var el=e.target;
 if(el.id==="wa"||el.id==="wa2"||el.id==="tel"||el.id==="tg"){CAT[el.id]=el.value.replace(/\D/g,"");renderNums();return}
@@ -962,7 +1065,7 @@ var ms=document.querySelectorAll(".admmsg");
 function say(x){ms.forEach(function(e){e.hidden=false;e.textContent=x})}
 say("Enregistrement…");
 try{
-CAT.items=P;CAT.events=E;
+CAT.items=P;CAT.events=E;CAT.customPages=CAT.customPages||[];CAT.pageContent=CAT.pageContent||{};
 if(!SB.url||!SB.key){say("L’enregistrement pour tous sera disponible une fois Supabase relié au site.");return}
 if(!sess){say("Connectez-vous d’abord dans l’espace administrateur.");return}
 await sbSave();
@@ -1001,6 +1104,7 @@ if(themeButton)themeButton.addEventListener("click",function(){setKoraaTheme(doc
 applyTimePalette();setKoraaTheme(savedKoraaTheme==="dark");setInterval(applyTimePalette,60000);
 function route(n){
 var h0=(location.hash||"").slice(1);if(!h0&&/\/admin\/?$/.test(location.pathname))h0="admin";var v=V[h0]||"accueil";
+if(h0.indexOf("page-")===0){var pg=CAT.customPages.find(function(x){return x.slug===h0.slice(5)});if(pg)v="custom-"+pg.id;}
 document.querySelectorAll(".view").forEach(function(s){s.hidden=s.id!=="v-"+v});
 document.querySelectorAll(".nav a").forEach(function(a){
 var on=a.dataset.v===v;a.classList.toggle("on",on);
@@ -1013,7 +1117,7 @@ function go(n){var v=V[n]||"accueil";try{if(location.hash!=="#"+v)history.pushSt
 window.addEventListener("hashchange",function(){route()});
 window.addEventListener("popstate",function(){route()});
 function safe(f){try{f()}catch(e){}}
-safe(render);safe(renderEv);safe(updCart);safe(renderNums);safe(renderSt);safe(renderLookbook);safe(renderEventAdmin);safe(renderPromotions);safe(renderReviews);safe(renderFavorites);route();window.__koraaOK=1;sbLoad();loadPublicReviews();
+safe(render);safe(renderEv);safe(renderCustomPages);safe(applyKoraaStaticContent);safe(renderCustomPageLinks);safe(refreshKoraaPageEditor);safe(updCart);safe(renderNums);safe(renderSt);safe(renderLookbook);safe(renderEventAdmin);safe(renderPromotions);safe(renderReviews);safe(renderFavorites);route();window.__koraaOK=1;sbLoad();loadPublicReviews();
 </script>
 <script>
 (function(){
